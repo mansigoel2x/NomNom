@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Nom Nom - Your Order
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="style.css">
+
+</head>
+
+
+<body>
+
+
+<nav class="navbar">
+
+    <div class="logo">
+        NOM NOM
+    </div>
+
+    <div class="nav-links">
+
+        <a href="index.html">
+            Home
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<section class="order-section">
+
+
+    <div class="order-card">
+
+
+        <h1>
+            Your Order 🛒
+        </h1>
+
+
+        <div class="order-food">
+
+
+            <h2 id="orderFoodName">
+                Food Name
+            </h2>
+
+
+            <p>
+                🍴 Restaurant:
+                <span id="orderRestaurant"></span>
+            </p>
+
+
+            <p>
+                💰 Food Price:
+                ₹<span id="orderFoodPrice"></span>
+            </p>
+
+
+            <p>
+                🚚 Delivery Charge:
+                ₹<span id="orderDeliveryCharge"></span>
+            </p>
+
+        </div>
+
+
+        <hr>
+
+
+        <h3>
+            Quantity
+        </h3>
+
+
+        <div class="quantity-control">
+
+            <button id="minusBtn">
+                −
+            </button>
+
+            <span id="quantity">
+                1
+            </span>
+
+            <button id="plusBtn">
+                +
+            </button>
+
+        </div>
+
+
+        <!-- Customer information -->
+
+        <div class="checkout-form">
+
+
+            <label>
+                Your Name
+            </label>
+
+            <input
+                type="text"
+                id="customerName"
+                placeholder="Enter your name">
+
+
+            <label>
+                Phone Number
+            </label>
+
+            <input
+                type="tel"
+                id="customerPhone"
+                placeholder="Enter your phone number">
+
+
+            <label>
+                Delivery Address
+            </label>
+
+            <textarea
+                id="customerAddress"
+                placeholder="Enter your complete delivery address"
+                rows="4"></textarea>
+
+        </div>
+
+
+        <!-- Summary -->
+
+        <div class="order-summary">
+
+            <h2>
+                Order Summary
+            </h2>
+
+
+            <div class="summary-box">
+
+                <p>
+                    Food
+                    <span>
+                        ₹<span id="summaryFood"></span>
+                    </span>
+                </p>
+
+
+                <p>
+                    Delivery
+                    <span>
+                        ₹<span id="summaryDelivery"></span>
+                    </span>
+                </p>
+
+
+                <p>
+                    Quantity
+                    <span id="summaryQuantity">
+                        1
+                    </span>
+                </p>
+
+
+                <hr>
+
+
+                <p class="summary-total">
+
+                    Total
+
+                    <span>
+                        ₹<span id="orderTotal"></span>
+                    </span>
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <button
+            id="placeOrderBtn"
+            class="place-order-btn">
+
+            PLACE ORDER
+
+        </button>
+
+
+    </div>
+
+</section>
+
+
+
+<script>
+
+const order =
+    JSON.parse(
+        localStorage.getItem("nomNomOrder")
+    );
+
+
+let quantity = 1;
+
+
+if (!order) {
+
+    document.getElementById(
+        "orderFoodName"
+    ).innerText =
+        "No order selected";
+
+}
+
+
+else {
+
+
+    document.getElementById(
+        "orderFoodName"
+    ).innerText =
+        order.name;
+
+
+    document.getElementById(
+        "orderRestaurant"
+    ).innerText =
+        order.restaurant;
+
+
+    document.getElementById(
+        "orderFoodPrice"
+    ).innerText =
+        order.price;
+
+
+    document.getElementById(
+        "orderDeliveryCharge"
+    ).innerText =
+        order.deliveryCharge;
+
+
+    updateTotal();
+
+}
+
+
+
+function updateTotal() {
+
+    if (!order) {
+        return;
+    }
+
+
+    const foodTotal =
+        order.price * quantity;
+
+
+    const total =
+        foodTotal +
+        Number(order.deliveryCharge);
+
+
+    document.getElementById(
+        "orderTotal"
+    ).innerText =
+        total;
+
+
+    document.getElementById(
+        "summaryFood"
+    ).innerText =
+        foodTotal;
+
+
+    document.getElementById(
+        "summaryDelivery"
+    ).innerText =
+        order.deliveryCharge;
+
+
+    document.getElementById(
+        "summaryQuantity"
+    ).innerText =
+        quantity;
+
+}
+
+
+
+document.getElementById(
+    "plusBtn"
+).addEventListener(
+    "click",
+    function() {
+
+        quantity++;
+
+        document.getElementById(
+            "quantity"
+        ).innerText =
+            quantity;
+
+        updateTotal();
+
+    }
+);
+
+
+
+document.getElementById(
+    "minusBtn"
+).addEventListener(
+    "click",
+    function() {
+
+        if (quantity > 1) {
+
+            quantity--;
+
+            document.getElementById(
+                "quantity"
+            ).innerText =
+                quantity;
+
+            updateTotal();
+
+        }
+
+    }
+);
+
+
+
+document.getElementById(
+    "placeOrderBtn"
+).addEventListener(
+    "click",
+    async function() {
+
+
+        if (!order) {
+            return;
+        }
+
+
+        const name =
+            document.getElementById(
+                "customerName"
+            ).value.trim();
+
+
+        const phone =
+            document.getElementById(
+                "customerPhone"
+            ).value.trim();
+
+
+        const address =
+            document.getElementById(
+                "customerAddress"
+            ).value.trim();
+
+
+        if (name === "") {
+
+            alert(
+                "Please enter your name."
+            );
+
+            return;
+
+        }
+
+
+        if (phone === "") {
+
+            alert(
+                "Please enter your phone number."
+            );
+
+            return;
+
+        }
+
+
+        if (address === "") {
+
+            alert(
+                "Please enter your delivery address."
+            );
+
+            return;
+
+        }
+
+
+        const orderData = {
+
+            customer_name:
+                name,
+
+            customer_phone:
+                phone,
+
+            delivery_address:
+                address,
+
+            food_id:
+                order.foodId,
+
+            food_name:
+                order.name,
+
+            restaurant:
+                order.restaurant,
+
+            quantity:
+                quantity,
+
+            food_price:
+                order.price,
+
+            delivery_charge:
+                order.deliveryCharge,
+
+            total:
+                (order.price * quantity)
+                +
+                Number(order.deliveryCharge),
+
+            delivery_time:
+                order.deliveryTime + " min"
+
+        };
+
+
+        try {
+
+
+            const response =
+                await fetch(
+                    "http://localhost:3000/orders",
+                    {
+
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+
+                        body:
+                            JSON.stringify(
+                                orderData
+                            )
+
+                    }
+                );
+
+
+            const data =
+                await response.json();
+
+
+            if (!data.success) {
+
+                alert(
+                    "Could not place order."
+                );
+
+                return;
+
+            }
+
+
+            const confirmedOrder = {
+
+                order_id:
+                    data.order.order_id,
+
+                name:
+                    data.order.food_name,
+
+                restaurant:
+                    data.order.restaurant,
+
+                quantity:
+                    data.order.quantity,
+
+                total:
+                    Number(
+                        data.order.total
+                    ),
+
+                deliveryTime:
+                    data.order.delivery_time,
+
+                orderStatus:
+                    data.order.order_status
+
+            };
+
+
+            localStorage.setItem(
+                "nomNomConfirmedOrder",
+                JSON.stringify(
+                    confirmedOrder
+                )
+            );
+
+
+            window.location.href =
+                "confirmation.html";
+
+
+        }
+
+        catch (error) {
+
+            console.error(error);
+
+            alert(
+                "Server error. Make sure Node.js is running."
+            );
+
+        }
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

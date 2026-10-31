@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Nom Nom - Order Confirmed
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="style.css">
+
+</head>
+
+
+<body>
+
+
+<nav class="navbar">
+
+    <div class="logo">
+        NOM NOM
+    </div>
+
+    <div class="nav-links">
+
+        <a href="index.html">
+            Home
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<section class="confirmation-section">
+
+
+    <div class="confirmation-card">
+
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+
+        <h1>
+            Order Confirmed!
+        </h1>
+
+
+        <p
+            id="orderIdDisplay"
+            class="order-id">
+        </p>
+
+
+        <p class="thank-you">
+            Your food is on its way 🍽️
+        </p>
+
+
+        <div class="confirmation-details">
+
+
+            <h2 id="confirmedFoodName">
+                Food Name
+            </h2>
+
+
+            <p>
+                🍴 Restaurant:
+                <span id="confirmedRestaurant"></span>
+            </p>
+
+
+            <p>
+                📦 Quantity:
+                <span id="confirmedQuantity"></span>
+            </p>
+
+
+            <p>
+                💰 Total:
+                ₹<span id="confirmedTotal"></span>
+            </p>
+
+
+            <p>
+                🚚 Estimated Delivery:
+                <span id="confirmedDelivery"></span>
+            </p>
+
+
+        </div>
+
+
+        <p class="confirmation-message">
+            Preparing your order.
+            We'll have it delivered to you soon.
+        </p>
+
+
+        <!-- Delivery Tracking -->
+
+        <div class="tracking-section">
+
+
+            <h3>
+                Delivery Status
+            </h3>
+
+
+            <div class="tracking-step active">
+
+                <div class="tracking-dot">
+                    ✓
+                </div>
+
+                <div class="tracking-info">
+
+                    <strong>
+                        Order Placed
+                    </strong>
+
+                    <span>
+                        Your order has been received
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="tracking-line"></div>
+
+
+            <div class="tracking-step active">
+
+                <div class="tracking-dot">
+                    ✓
+                </div>
+
+                <div class="tracking-info">
+
+                    <strong>
+                        Preparing Your Food
+                    </strong>
+
+                    <span>
+                        The restaurant is preparing your order
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="tracking-line"></div>
+
+
+            <div class="tracking-step">
+
+                <div class="tracking-dot">
+                    3
+                </div>
+
+                <div class="tracking-info">
+
+                    <strong>
+                        Out for Delivery
+                    </strong>
+
+                    <span>
+                        Your food will be on its way soon
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="tracking-line"></div>
+
+
+            <div class="tracking-step">
+
+                <div class="tracking-dot">
+                    4
+                </div>
+
+                <div class="tracking-info">
+
+                    <strong>
+                        Delivered
+                    </strong>
+
+                    <span>
+                        Enjoy your meal!
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Estimated Delivery -->
+
+        <div class="delivery-estimate">
+
+
+            <div class="delivery-icon">
+                🚚
+            </div>
+
+
+            <div>
+
+                <span>
+                    Estimated Delivery
+                </span>
+
+                <strong id="deliveryEstimate">
+                    25–35 min
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="home-button"
+            onclick="window.location.href='index.html'">
+
+            BACK TO HOME
+
+        </button>
+
+
+    </div>
+
+</section>
+
+
+
+<script>
+
+
+const confirmedOrder =
+    JSON.parse(
+        localStorage.getItem(
+            "nomNomConfirmedOrder"
+        )
+    );
+
+
+if (confirmedOrder) {
+
+
+    document.getElementById(
+        "confirmedFoodName"
+    ).innerText =
+        confirmedOrder.name;
+
+
+    document.getElementById(
+        "confirmedRestaurant"
+    ).innerText =
+        confirmedOrder.restaurant;
+
+
+    document.getElementById(
+        "confirmedQuantity"
+    ).innerText =
+        confirmedOrder.quantity;
+
+
+    document.getElementById(
+        "confirmedTotal"
+    ).innerText =
+        "₹" +
+        confirmedOrder.total;
+
+
+    document.getElementById(
+        "confirmedDelivery"
+    ).innerText =
+        confirmedOrder.deliveryTime;
+
+
+    document.getElementById(
+        "deliveryEstimate"
+    ).innerText =
+        confirmedOrder.deliveryTime;
+
+
+    document.getElementById(
+        "orderIdDisplay"
+    ).innerText =
+        "Order #" +
+        String(
+            confirmedOrder.order_id
+        ).padStart(6, "0");
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

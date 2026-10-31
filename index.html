@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nom Nom | Discover Your Next Favourite</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            NOM<span>NOM.</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#results">Explore</a>
+        </div>
+
+        <a href="#results" class="nav-cta">
+            Discover Food ↗
+        </a>
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">
+                GOOD FOOD. GOOD MOOD.
+            </span>
+
+            <h1>
+                Your cravings.<br>
+                <span>Your kind of food.</span>
+            </h1>
+
+            <p>
+                Discover delicious food that matches your taste,
+                budget and mood. Your next favourite meal is
+                just a search away.
+            </p>
+
+            <div class="search-box">
+                <span>⌕</span>
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="What are you craving today?"
+                >
+            </div>
+
+            <button id="findFoodBtn" class="hero-button">
+                EXPLORE FOOD <span>→</span>
+            </button>
+
+        </div>
+
+        <div class="hero-visual">
+            <img
+                src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=900"
+                alt="Freshly prepared pizza"
+            >
+
+            <div class="floating-card">
+                <span>✦ TODAY'S PICK</span>
+                <strong>Made for your cravings.</strong>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- CATEGORIES -->
+
+    <section class="categories-section" id="categories">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">EXPLORE BY TASTE</span>
+                <h2>What sounds good?</h2>
+            </div>
+        </div>
+
+        <div class="category-list">
+
+            <button class="category-item" data-cuisine="indian">
+                <span>🍛</span>
+                Indian
+            </button>
+
+            <button class="category-item" data-cuisine="italian">
+                <span>🍕</span>
+                Italian
+            </button>
+
+            <button class="category-item" data-cuisine="chinese">
+                <span>🥡</span>
+                Chinese
+            </button>
+
+            <button class="category-item" data-cuisine="fast-food">
+                <span>🍔</span>
+                Fast Food
+            </button>
+
+            <button class="category-item" data-cuisine="all">
+                <span>🍽️</span>
+                Everything
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- FILTERS -->
+
+    <section class="discovery-section">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">YOUR FOOD, YOUR RULES</span>
+                <h2>Find your perfect match.</h2>
+                <p>Choose what matters to you.</p>
+            </div>
+        </div>
+
+        <div class="filters">
+
+            <div class="filter">
+                <label for="cuisine">Cuisine</label>
+                <select id="cuisine">
+                    <option value="all">All cuisines</option>
+                    <option value="indian">Indian</option>
+                    <option value="italian">Italian</option>
+                    <option value="chinese">Chinese</option>
+                    <option value="fast-food">Fast Food</option>
+                </select>
+            </div>
+
+            <div class="filter">
+                <label for="budget">Your budget</label>
+                <select id="budget">
+                    <option value="all">Any budget</option>
+                    <option value="200">Under ₹200</option>
+                    <option value="500">Under ₹500</option>
+                    <option value="1000">Under ₹1000</option>
+                </select>
+            </div>
+
+            <div class="filter">
+                <label for="diet">Food preference</label>
+                <select id="diet">
+                    <option value="all">Everything</option>
+                    <option value="vegetarian">Vegetarian</option>
+                    <option value="non-vegetarian">Non-Vegetarian</option>
+                </select>
+            </div>
+
+            <div class="filter">
+                <label for="rating">Minimum rating</label>
+                <select id="rating">
+                    <option value="0">Any rating</option>
+                    <option value="4">4+ stars</option>
+                    <option value="4.5">4.5+ stars</option>
+                </select>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOD RESULTS -->
+
+    <section class="results-section" id="results">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">HANDPICKED FOR YOU</span>
+                <h2>Discover deliciousness.</h2>
+            </div>
+        </div>
+
+        <p class="results-hint">
+            Explore our food collection and find something you love.
+        </p>
+
+    </section>
+
+
+    <!-- FOOD DETAILS MODAL -->
+
+    <div id="foodModal" class="food-modal">
+
+        <div class="food-modal-content">
+
+            <button class="close-modal" onclick="closeModal()">
+                &times;
+            </button>
+
+            <span class="eyebrow">FOOD DETAILS</span>
+
+            <h2 id="modalFoodName">Food Name</h2>
+
+            <p>🍽 Cuisine: <span id="modalCuisine"></span></p>
+            <p>💰 Price: ₹<span id="modalPrice"></span></p>
+            <p>🥗 Diet: <span id="modalDiet"></span></p>
+            <p>⭐ Rating: <span id="modalRating"></span></p>
+            <p>🏪 Restaurant: <span id="modalRestaurant"></span></p>
+            <p>🚚 Delivery: <span id="modalDelivery"></span></p>
+
+            <button onclick="closeModal()" class="details-btn">
+                CLOSE
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+        <a href="index.html" class="logo">
+            NOM<span>NOM.</span>
+        </a>
+
+        <p>Discover food. Follow your cravings.</p>
+
+        <span>© 2026 Nom Nom. All rights reserved.</span>
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
