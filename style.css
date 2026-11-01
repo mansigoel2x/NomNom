@@ -2062,3 +2062,126 @@ body {
         flex-wrap: wrap;
     }
 }
+/* =========================================
+   DSA RECOMMENDATION MODES
+========================================= */
+
+.recommendation-panel {
+    margin: 25px 0 30px;
+    padding: 30px;
+    background: #fff3e8;
+    border: 1px solid #f0dfcf;
+    border-radius: 18px;
+    text-align: left;
+}
+
+.recommendation-heading h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.recommendation-heading p {
+    color: #77716b;
+    font-size: 13px;
+}
+
+.recommendation-modes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 24px;
+}
+
+.recommendation-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 20px;
+    background: white;
+    border: 1px solid #eee4da;
+    border-radius: 13px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    transition: 0.25s;
+}
+
+.recommendation-btn > span {
+    font-size: 25px;
+    color: #ff891f;
+}
+
+.recommendation-btn strong {
+    font-size: 14px;
+    color: #22201e;
+}
+
+.recommendation-btn small {
+    color: #77716b;
+    font-size: 11px;
+}
+
+.recommendation-btn:hover,
+.recommendation-btn.active {
+    border-color: #ff891f;
+    background: #fffaf5;
+    transform: translateY(-3px);
+}
+
+.recommendation-status {
+    margin-top: 18px;
+    font-size: 12px;
+    color: #77716b;
+}
+
+@media (max-width: 700px) {
+    .recommendation-modes {
+        grid-template-columns: 1fr;
+    }
+
+    .recommendation-panel {
+        padding: 20px;
+    }
+}
+/* DSA RECOMMENDATION SCORE */
+
+.food-card-labels {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.dsa-score {
+    background: #fff0e2;
+    color: #d96d0c;
+    border: 1px solid #ffdfc2;
+    border-radius: 20px;
+    padding: 6px 9px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+}
+/* DSA Recommendation Explanation */
+
+.dsa-explanation {
+    margin: 0 0 13px;
+    padding: 10px 12px;
+    background: #fffaf5;
+    border-left: 3px solid #ff891f;
+    border-radius: 7px;
+    color: #77716b;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.dsa-explanation strong {
+    display: block;
+    margin-bottom: 3px;
+    color: #d96d0c;
+    font-size: 10px;
+    letter-spacing: 0.3px;
+}

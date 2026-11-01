@@ -15,10 +15,16 @@ const rating = document.getElementById("rating");
 
 const resultContainer = document.getElementById("results");
 
+
 // 2. FOOD DATA
 
 let foods = [];
 let currentSort = "default";
+
+// DSA recommendation system
+let activeRecommendationMode = null;
+let recommendedFoods = null;
+
 
 // 3. INITIALIZE FOOD GRID AND SORTING
 
@@ -26,6 +32,7 @@ const foodGrid = document.createElement("div");
 foodGrid.className = "food-grid";
 
 const sortContainer = document.createElement("div");
+
 sortContainer.className = "sort-container";
 
 sortContainer.innerHTML = `
@@ -102,9 +109,170 @@ async function loadFoods() {
 }
 
 
+// =========================================
+// DSA RECOMMENDATION API
+// =========================================
+
+async function getRecommendations(mode) {
+
+    activeRecommendationMode = mode;
+
+    const status = document.getElementById("recommendationStatus");
+
+    const buttons = document.querySelectorAll(".recommendation-btn");
+
+    // Highlight selected recommendation mode
+
+    buttons.forEach(function(button) {
+
+        button.classList.toggle(
+            "active",
+            button.dataset.mode === mode
+        );
+
+    });
+
+    status.textContent =
+        "Our DSA engine is finding your best matches...";
+
+    try {
+
+        const params = new URLSearchParams();
+
+        params.set("mode", mode);
+
+        params.set(
+            "budget",
+            budget.value === "all" ? 0 : budget.value
+        );
+
+        params.set("minRating", rating.value);
+
+        const selectedCuisine = cuisine.value;
+        const selectedDiet = diet.value;
+
+        // Convert cuisine into backend format
+
+        params.set(
+            "cuisine",
+            selectedCuisine === "all"
+                ? "All"
+                : selectedCuisine === "fast-food"
+                    ? "Fast Food"
+                    : selectedCuisine.charAt(0).toUpperCase() +
+                      selectedCuisine.slice(1)
+        );
+
+        // Convert diet into backend format
+
+        params.set(
+            "diet",
+            selectedDiet === "all"
+                ? "All"
+                : selectedDiet
+                    .split("-")
+                    .map(word =>
+                        word.charAt(0).toUpperCase() +
+                        word.slice(1)
+                    )
+                    .join("-")
+        );
+
+        params.set("maxDeliveryTime", 0);
+
+        // Call Node.js recommendation API
+
+        const response = await fetch(
+            `http://localhost:3000/recommendations?${params.toString()}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Recommendation request failed");
+        }
+
+        const data = await response.json();
+
+        if (
+            !data.success ||
+            !Array.isArray(data.recommendations)
+        ) {
+            throw new Error("Invalid recommendation data");
+        }
+
+        recommendedFoods = data.recommendations;
+
+        status.textContent =
+            `${recommendedFoods.length} recommendations found using ${
+                mode === "value"
+                    ? "Best Overall Value"
+                    : mode === "rating"
+                        ? "Highest Rated"
+                        : "Budget Friendly"
+            }.`;
+
+        // Display C++ ranked recommendations
+
+        displayResults(recommendedFoods);
+
+    }
+
+    catch (error) {
+
+        console.error("Recommendation error:", error);
+
+        recommendedFoods = null;
+
+        status.textContent =
+            "Could not load recommendations. Please check that your backend is running.";
+
+    }
+
+}
+
+
+// =========================================
+// RECOMMENDATION BUTTON EVENTS
+// =========================================
+
+document.querySelectorAll(".recommendation-btn")
+    .forEach(function(button) {
+
+        button.addEventListener("click", function() {
+
+            const mode = button.dataset.mode;
+
+            getRecommendations(mode);
+
+        });
+
+    });
+
+
 // 5. APPLY ALL FILTERS
 
 function applyFilters() {
+
+    // Manual search/filtering returns to normal food collection
+
+    activeRecommendationMode = null;
+    recommendedFoods = null;
+
+    const status = document.getElementById("recommendationStatus");
+
+    if (status) {
+
+        status.textContent =
+            "Showing food based on your search and filters. Select a recommendation mode to use the DSA engine.";
+
+    }
+
+    document.querySelectorAll(".recommendation-btn")
+        .forEach(function(button) {
+
+            button.classList.remove("active");
+
+        });
+
 
     const searchValue = searchInput.value
         .toLowerCase()
@@ -192,7 +360,9 @@ function applyFilters() {
     if (currentSort === "price-low") {
 
         filteredFoods.sort(function(a, b) {
+
             return Number(a.price) - Number(b.price);
+
         });
 
     }
@@ -200,7 +370,9 @@ function applyFilters() {
     else if (currentSort === "price-high") {
 
         filteredFoods.sort(function(a, b) {
+
             return Number(b.price) - Number(a.price);
+
         });
 
     }
@@ -208,7 +380,9 @@ function applyFilters() {
     else if (currentSort === "rating") {
 
         filteredFoods.sort(function(a, b) {
+
             return Number(b.rating) - Number(a.rating);
+
         });
 
     }
@@ -216,14 +390,129 @@ function applyFilters() {
     else if (currentSort === "delivery") {
 
         filteredFoods.sort(function(a, b) {
+
             return Number(a.delivery_time) -
                    Number(b.delivery_time);
+
         });
 
     }
 
 
     displayResults(filteredFoods);
+
+}
+
+
+// =========================================
+// DSA RECOMMENDATION EXPLANATION
+// =========================================
+
+function getRecommendationExplanation(food) {
+
+    const customerRating = Number(food.rating || 0).toFixed(1);
+
+    const totalCost =
+        Number(food.price || 0) +
+        Number(food.delivery_charge || 0);
+
+    if (activeRecommendationMode === "rating") {
+
+        return `Ranked using its customer rating of ${customerRating}/5. Rating is the deciding factor in this mode.`;
+
+    }
+
+    if (activeRecommendationMode === "budget") {
+
+        return `Ranked by affordability and customer rating. Total cost including delivery: ₹${totalCost.toFixed(0)}.`;
+
+    }
+
+    if (activeRecommendationMode === "value") {
+
+        return `Ranked using rating, affordability and delivery speed. Total cost including delivery: ₹${totalCost.toFixed(0)}; delivery time: ${Number(food.delivery_time || 0)} minutes.`;
+
+    }
+
+    return "";
+
+}
+
+
+// Show the score components used by the selected recommendation mode
+
+function getRecommendationScoreDetails(food) {
+
+    const ratingScore = Number(food.rating_score);
+    const priceScore = Number(food.price_score);
+    const deliveryScore = Number(food.delivery_score);
+
+    function formatScore(value) {
+
+        return Number.isFinite(value)
+            ? `${value.toFixed(0)}/100`
+            : "N/A";
+
+    }
+
+    let components = [];
+
+    if (activeRecommendationMode === "rating") {
+
+        components = [
+            ["Rating", formatScore(ratingScore)]
+        ];
+
+    }
+
+    else if (activeRecommendationMode === "budget") {
+
+        components = [
+            ["Affordability", formatScore(priceScore)],
+            ["Rating", formatScore(ratingScore)]
+        ];
+
+    }
+
+    else if (activeRecommendationMode === "value") {
+
+        components = [
+            ["Rating", formatScore(ratingScore)],
+            ["Affordability", formatScore(priceScore)],
+            ["Delivery", formatScore(deliveryScore)]
+        ];
+
+    }
+
+    if (components.length === 0) {
+        return "";
+    }
+
+    return `
+        <div class="dsa-score-details"
+             style="display:flex; flex-wrap:wrap; gap:6px; margin:0 0 14px;">
+
+            ${components.map(function(component) {
+
+                return `
+                    <span style="
+                        display:inline-block;
+                        padding:6px 8px;
+                        border-radius:7px;
+                        background:#fff3e8;
+                        color:#8a4b18;
+                        font-size:10px;
+                        line-height:1.4;
+                    ">
+                        ${component[0]}:
+                        <strong>${component[1]}</strong>
+                    </span>
+                `;
+
+            }).join("")}
+
+        </div>
+    `;
 
 }
 
@@ -245,8 +534,9 @@ function displayResults(results) {
     count.id = "resultCount";
     count.className = "result-count";
 
-    count.textContent =
-        `Showing ${results.length} of ${foods.length} food items`;
+    count.textContent = activeRecommendationMode
+        ? `Showing ${results.length} DSA-recommended food items`
+        : `Showing ${results.length} of ${foods.length} food items`;
 
     sortContainer.insertAdjacentElement("afterend", count);
 
@@ -275,16 +565,19 @@ function displayResults(results) {
         // Food image
 
         const imageContent = food.image
+
             ? `
                 <img
                     src="${escapeHTML(food.image)}"
                     alt="${escapeHTML(food.name)}"
                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                 >
+
                 <div class="food-fallback" style="display:none">
                     🍽️
                 </div>
               `
+
             : `
                 <div class="food-fallback">
                     🍽️
@@ -306,9 +599,42 @@ function displayResults(results) {
 
             <div class="food-card-content">
 
-                <span class="food-cuisine">
-                    ${escapeHTML(food.cuisine)}
-                </span>
+                <div class="food-card-labels">
+
+                    <span class="food-cuisine">
+                        ${escapeHTML(food.cuisine)}
+                    </span>
+
+                    ${
+                        activeRecommendationMode !== null &&
+                        food.score !== undefined &&
+                        food.score !== null &&
+                        Number.isFinite(Number(food.score))
+
+                            ? `
+                                <span class="dsa-score">
+                                    DSA SCORE:
+                                    ${Number(food.score).toFixed(0)}/100
+                                </span>
+                              `
+
+                            : ""
+                    }
+
+                </div>
+
+                ${
+                    activeRecommendationMode !== null
+                        ? `
+                            <p class="dsa-explanation">
+                                <strong>Why this match?</strong>
+                                ${escapeHTML(getRecommendationExplanation(food))}
+                            </p>
+
+                            ${getRecommendationScoreDetails(food)}
+                          `
+                        : ""
+                }
 
                 <h3>
                     ${escapeHTML(food.name)}
@@ -386,6 +712,7 @@ function escapeHTML(value) {
 
     return String(value ?? "").replace(
         /[&<>"']/g,
+
         function(character) {
 
             const entities = {
@@ -461,6 +788,7 @@ categoryButtons.forEach(function(button) {
             button.dataset.cuisine;
 
         cuisine.value = selectedCategory;
+
 
         // Highlight selected category
 
