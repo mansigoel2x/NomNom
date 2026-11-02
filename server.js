@@ -1,4 +1,6 @@
 
+const { spawn } = require("child_process");
+const path = require("path");
 require("dotenv").config();
 
 const express = require("express");
@@ -65,6 +67,129 @@ app.get("/foods", async (req, res) => {
 
     }
 
+});
+
+
+// GET PERSONALIZED RECOMMENDATIONS
+app.get("/recommendations", async (req, res) => {
+    try {
+
+        // 1. Get user preferences from the URL
+        const preferences = {
+            mode: req.query.mode || "value",
+            budget: Number(req.query.budget) || 0,
+            minRating: Number(req.query.minRating) || 0,
+            cuisine: req.query.cuisine || "All",
+            diet: req.query.diet || "All",
+            maxDeliveryTime: Number(req.query.maxDeliveryTime) || 0
+        };
+
+        // Validate recommendation mode
+        if (!["value", "rating", "budget"].includes(preferences.mode)) {
+            return res.status(400).json({
+                error: "Invalid recommendation mode"
+            });
+        }
+
+        // 2. Fetch actual food records from MySQL
+        const sql = `
+            SELECT
+                foods.food_id,
+                foods.name,
+                foods.cuisine,
+                foods.price,
+                foods.diet,
+                foods.rating,
+                foods.image,
+                restaurants.name AS restaurant,
+                restaurants.location,
+                restaurants.delivery_time,
+                restaurants.delivery_charge
+            FROM foods
+            JOIN restaurants
+            ON foods.restaurant_id = restaurants.restaurant_id
+        `;
+
+        const [foods] = await db.execute(sql);
+
+        // 3. Start the C++ recommendation engine
+        const enginePath = path.join(
+            __dirname,
+            "dsa-engine",
+            "recommendation.exe"
+        );
+
+        const cpp = spawn(enginePath, [], {
+            cwd: __dirname
+        });
+
+        let output = "";
+        let errorOutput = "";
+
+        cpp.stdout.on("data", data => {
+            output += data.toString();
+        });
+
+        cpp.stderr.on("data", data => {
+            errorOutput += data.toString();
+        });
+
+        cpp.on("error", error => {
+            console.error("C++ engine error:", error);
+
+            if (!res.headersSent) {
+                res.status(500).json({
+                    error: "Could not start C++ recommendation engine"
+                });
+            }
+        });
+
+        cpp.on("close", code => {
+
+            if (res.headersSent) return;
+
+            if (code !== 0) {
+                console.error(errorOutput);
+
+                return res.status(500).json({
+                    error: "C++ recommendation engine failed"
+                });
+            }
+
+            try {
+                const recommendations = JSON.parse(output);
+
+                res.json({
+                    success: true,
+                    mode: preferences.mode,
+                    count: recommendations.length,
+                    recommendations
+                });
+
+            } catch (error) {
+                console.error("Invalid C++ output:", error);
+
+                res.status(500).json({
+                    error: "Could not read C++ recommendation results"
+                });
+            }
+        });
+
+        // 4. Send MySQL records and user preferences to C++
+        cpp.stdin.write(JSON.stringify({
+            foods,
+            preferences
+        }));
+
+        cpp.stdin.end();
+
+    } catch (error) {
+        console.error("Recommendation API error:", error);
+
+        res.status(500).json({
+            error: "Could not generate recommendations"
+        });
+    }
 });
 
 // POST ORDERS
