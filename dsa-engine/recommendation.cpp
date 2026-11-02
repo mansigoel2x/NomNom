@@ -1,4 +1,5 @@
 
+#include <limits>
 #include <iostream>
 #include <string>
 #include <queue>
@@ -102,7 +103,9 @@ double calculateScore(
     Food& food,
     const string& mode,
     double maxPrice,
-    double maxDeliveryTime
+    double maxDeliveryTime,
+    double minCost,
+    double maxCost
 ) {
 
     // 1. Rating score out of 100
@@ -113,22 +116,37 @@ double calculateScore(
 
     // 2. Affordability score
 
+
     if (maxPrice > 0) {
 
-        food.price_score = max(
-            0.0,
-            (1.0 - food.total_cost / maxPrice) * 100.0
-        );
+    // Budget-based affordability
+    food.price_score = max(
+        0.0,
+        (1.0 - food.total_cost / maxPrice) * 100.0
+    );
+
+}
+
+else {
+
+    // Relative affordability when no budget is specified
+
+    if (maxCost > minCost) {
+
+        food.price_score =
+            ((maxCost - food.total_cost) /
+            (maxCost - minCost)) * 100.0;
 
     }
 
     else {
 
-        // No budget specified
+        // All eligible foods have the same cost
         food.price_score = 100.0;
 
     }
 
+}
 
     // 3. Delivery score
 
@@ -245,7 +263,13 @@ int main() {
             vector<Food>,
             CompareFood
         > pq;
+        
+        // Store foods that pass all filters
+vector<Food> eligibleFoods;
 
+// Track minimum and maximum total cost
+double minCost = numeric_limits<double>::max();
+double maxCost = numeric_limits<double>::lowest();
 
         // Process every food record dynamically
 
@@ -366,23 +390,38 @@ int main() {
             // Calculate individual scores
             // and final recommendation score
 
-            food.score = calculateScore(
-                food,
-                mode,
-                maxBudget,
-                maxDeliveryTime
-            );
+            // Store food after it passes all filters
 
+eligibleFoods.push_back(food);
 
-            // Insert into priority queue
+// Update minimum and maximum total cost
 
-            pq.push(food);
+minCost = min(minCost, food.total_cost);
+
+maxCost = max(maxCost, food.total_cost);
 
         }
 
+        // Calculate scores after finding the cost range
 
+for (Food& food : eligibleFoods) {
+
+    food.score = calculateScore(
+        food,
+        mode,
+        maxBudget,
+        maxDeliveryTime,
+        minCost,
+        maxCost
+    );
+
+    // Insert scored food into priority queue
+
+    pq.push(food);
+
+}
         // Prepare JSON response
-
+        
         json result = json::array();
 
 
