@@ -153,17 +153,16 @@
                     <option value="fast-food">Fast Food</option>
                 </select>
             </div>
-
             <div class="filter">
-                <label for="budget">Your budget</label>
-                <select id="budget">
-                    <option value="all">Any budget</option>
-                    <option value="200">Under ₹200</option>
-                    <option value="500">Under ₹500</option>
-                    <option value="1000">Under ₹1000</option>
-                </select>
-            </div>
-
+    <label for="budget">Your maximum budget (₹)</label>
+    <input
+        type="number"
+        id="budget"
+        min="1"
+        step="1"
+        placeholder="Enter budget (e.g. 180)"
+    >
+</div>
             <div class="filter">
                 <label for="diet">Food preference</label>
                 <select id="diet">

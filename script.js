@@ -141,10 +141,10 @@ async function getRecommendations(mode) {
 
         params.set("mode", mode);
 
-        params.set(
-            "budget",
-            budget.value === "all" ? 0 : budget.value
-        );
+       params.set(
+    "budget",
+    budget.value.trim() === "" ? 0 : Number(budget.value)
+);
 
         params.set("minRating", rating.value);
 
@@ -280,11 +280,10 @@ function applyFilters() {
 
     const cuisineValue = cuisine.value;
 
-    const budgetValue =
-        budget.value === "all"
-            ? Infinity
-            : Number(budget.value);
-
+   const budgetValue =
+    budget.value.trim() === ""
+        ? Infinity
+        : Number(budget.value);
     const dietValue = diet.value;
 
     const ratingValue = Number(rating.value);
@@ -326,10 +325,11 @@ function applyFilters() {
 
 
         // Budget filter
+       const totalCost =
+    Number(food.price) + Number(food.delivery_charge);
 
-        const matchesBudget =
-            Number(food.price) <= budgetValue;
-
+const matchesBudget =
+    totalCost <= budgetValue;
 
         // Diet filter
 

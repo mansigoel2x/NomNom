@@ -105,13 +105,17 @@ double calculateScore(
     double maxPrice,
     double maxDeliveryTime,
     double minCost,
-    double maxCost
+    double maxCost,
+    double minDelivery,
+    double maxDelivery
 ) {
 
     // 1. Rating score out of 100
-
-    food.rating_score =
-        (food.rating / 5.0) * 100.0;
+    
+ food.rating_score = max(
+    0.0,
+    min(100.0, (food.rating / 5.0) * 100.0)
+);
 
 
     // 2. Affordability score
@@ -148,24 +152,39 @@ else {
 
 }
 
-    // 3. Delivery score
+   // 3. Delivery score
 
-    if (maxDeliveryTime > 0) {
+if (maxDeliveryTime > 0) {
 
-        food.delivery_score = max(
-            0.0,
-            (1.0 - food.delivery_time / maxDeliveryTime) * 100.0
-        );
+    // Delivery score based on user's time limit
+
+    food.delivery_score = max(
+        0.0,
+        (1.0 - food.delivery_time / maxDeliveryTime) * 100.0
+    );
+
+}
+
+else {
+
+    // Relative delivery score when no time limit is specified
+
+    if (maxDelivery > minDelivery) {
+
+        food.delivery_score =
+            ((maxDelivery - food.delivery_time) /
+            (maxDelivery - minDelivery)) * 100.0;
 
     }
 
     else {
 
-        // No delivery time limit specified
+        // All eligible foods have the same delivery time
         food.delivery_score = 100.0;
 
     }
 
+}
 
     // 4. Calculate final recommendation score
 
@@ -270,6 +289,10 @@ vector<Food> eligibleFoods;
 // Track minimum and maximum total cost
 double minCost = numeric_limits<double>::max();
 double maxCost = numeric_limits<double>::lowest();
+
+// Track minimum and maximum delivery time
+double minDelivery = numeric_limits<double>::max();
+double maxDelivery = numeric_limits<double>::lowest();
 
         // Process every food record dynamically
 
@@ -400,20 +423,28 @@ minCost = min(minCost, food.total_cost);
 
 maxCost = max(maxCost, food.total_cost);
 
+// Update minimum and maximum delivery time
+
+minDelivery = min(minDelivery, food.delivery_time);
+
+maxDelivery = max(maxDelivery, food.delivery_time);
+
         }
 
         // Calculate scores after finding the cost range
 
 for (Food& food : eligibleFoods) {
 
-    food.score = calculateScore(
-        food,
-        mode,
-        maxBudget,
-        maxDeliveryTime,
-        minCost,
-        maxCost
-    );
+   food.score = calculateScore(
+    food,
+    mode,
+    maxBudget,
+    maxDeliveryTime,
+    minCost,
+    maxCost,
+    minDelivery,
+    maxDelivery
+);
 
     // Insert scored food into priority queue
 
