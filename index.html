@@ -3,6 +3,7 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -23,11 +24,19 @@
             NOM<span>NOM.</span>
         </a>
 
-        <div class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="#categories">Categories</a>
-            <a href="#results">Explore</a>
-        </div>
+       
+<div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#results">Explore</a>
+   <a href="#" onclick="openCart(); return false;">
+    Cart 🛒 (<span id="cartCount">0</span>)
+</a>
+    <a href="wishlist.html">Wishlist ❤️</a>
+    <a href="tracking.html">Track Order 🚚</a>
+   <a href="reviews.html">Reviews ⭐</a> 
+</div>
+
 
         <a href="#results" class="nav-cta">
             Discover Food ↗
@@ -39,51 +48,41 @@
 
     <section class="hero">
 
-        <div class="hero-content">
+    <div class="hero-content">
 
-            <span class="eyebrow">
-                GOOD FOOD. GOOD MOOD.
-            </span>
+        <span class="eyebrow">GOOD FOOD. GOOD MOOD.</span>
 
-            <h1>
-                Your cravings.<br>
-                <span>Your kind of food.</span>
-            </h1>
+        <h1>
+            Your cravings.<br>
+            <span>Your kind of food.</span>
+        </h1>
 
-            <p>
-                Discover delicious food that matches your taste,
-                budget and mood. Your next favourite meal is
-                just a search away.
-            </p>
+        <p>
+            Discover delicious food that matches your taste,
+            budget and mood. Your next favourite meal is
+            just a search away.
+        </p>
+<div class="search-box">
+    <span>⌕</span>
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search your favourite food..."
+    >
+</div>
 
-            <div class="search-box">
-                <span>⌕</span>
-                <input
-                    type="text"
-                    id="searchInput"
-                    placeholder="What are you craving today?"
-                >
-            </div>
+<button class="hero-button" id="findFoodBtn">
+    EXPLORE FOOD →
+</button>
 
-            <button id="findFoodBtn" class="hero-button">
-                EXPLORE FOOD <span>→</span>
-            </button>
+</div>
 
-        </div>
+<div class="hero-visual">
+    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=900"
+         alt="Freshly prepared pizza">
+</div>
 
-        <div class="hero-visual">
-            <img
-                src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=900"
-                alt="Freshly prepared pizza"
-            >
-
-            <div class="floating-card">
-                <span>✦ TODAY'S PICK</span>
-                <strong>Made for your cravings.</strong>
-            </div>
-        </div>
-
-    </section>
+</section>
 
 
     <!-- CATEGORIES -->
@@ -127,7 +126,61 @@
         </div>
 
     </section>
+<!-- TODAY'S SPECIAL -->
+<section class="special-section" id="specials">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">DON'T MISS OUT</span>
+            <h2>Today's Special ✨</h2>
+            <p>Our special picks for your cravings.</p>
+        </div>
+    </div>
 
+    <div id="specialFoodGrid" class="food-grid">
+        <p>Loading today's specials...</p>
+    </div>
+</section>
+
+<!-- MOOD BASED DISCOVERY -->
+<section class="mood-section" id="moodDiscovery">
+
+    <div class="section-heading">
+        <span class="eyebrow">WHAT'S YOUR MOOD TODAY?</span>
+        <h2>Food for every mood ✨</h2>
+        <p>Choose your mood and discover something delicious.</p>
+    </div>
+
+    <div class="mood-grid">
+
+        <button class="mood-card" data-mood="comfort">
+            <span>🍝</span>
+            <h3>Comfort Food</h3>
+            <p>Something cozy</p>
+        </button>
+
+        <button class="mood-card" data-mood="spicy">
+            <span>🌶️</span>
+            <h3>Spicy Cravings</h3>
+            <p>Bring the heat</p>
+        </button>
+
+        <button class="mood-card" data-mood="healthy">
+            <span>🥗</span>
+            <h3>Healthy Mood</h3>
+            <p>Fresh and light</p>
+        </button>
+
+        <button class="mood-card" data-mood="sweet">
+            <span>🍫</span>
+            <h3>Sweet Cravings</h3>
+            <p>Something sweet</p>
+        </button>
+
+    </div>
+
+    <div id="moodResults"></div>
+
+</section>
 
     <!-- FILTERS -->
 
@@ -144,19 +197,21 @@
         <div class="filters">
 
             <div class="filter">
-                <label for="cuisine">Cuisine</label>
-                <select id="cuisine">
+                <label for="discoveryCuisine">Cuisine</label>
+                <select id="discoveryCuisine">
                     <option value="all">All cuisines</option>
                     <option value="indian">Indian</option>
                     <option value="italian">Italian</option>
                     <option value="chinese">Chinese</option>
                     <option value="fast-food">Fast Food</option>
-                </select>
+                 <option value="dessert">Dessert</option>
+        <option value="healthy">Healthy</option>
+     </select>
             </div>
 
             <div class="filter">
-                <label for="budget">Your budget</label>
-                <select id="budget">
+                <label for="discoveryBudget">Your budget</label>
+                <select id="discoveryBudget">
                     <option value="all">Any budget</option>
                     <option value="200">Under ₹200</option>
                     <option value="500">Under ₹500</option>
@@ -165,8 +220,8 @@
             </div>
 
             <div class="filter">
-                <label for="diet">Food preference</label>
-                <select id="diet">
+                <label for="discoveryDiet">Food preference</label>
+                <select id="discoveryDiet">
                     <option value="all">Everything</option>
                     <option value="vegetarian">Vegetarian</option>
                     <option value="non-vegetarian">Non-Vegetarian</option>
@@ -186,6 +241,365 @@
 
     </section>
 
+<!-- Coupons Section -->
+<section class="coupon-section">
+    <h2>🎁 Coupons & Offers</h2>
+
+    <div class="coupon-box">
+        <input
+            type="text"
+            id="couponCode"
+            placeholder="Enter Coupon Code"
+        >
+
+        <button onclick="applyCouponUI()">
+            Apply Coupon
+        </button>
+
+        <p id="couponMessage"></p>
+    </div>
+</section>
+
+<!-- FOOD CUSTOMIZATION POPUP -->
+<div id="customModal" class="food-modal">
+    <div class="food-modal-content">
+        <button class="close-modal" onclick="closeCustomization()">&times;</button>
+
+        <span class="eyebrow">MAKE IT YOURS</span>
+        <h2 id="customFoodName">Customize Your Food</h2>
+
+        <label for="foodSize">Choose Size</label>
+        <select id="foodSize">
+            <option value="0">Regular</option>
+            <option value="50">Medium (+₹50)</option>
+            <option value="100">Large (+₹100)</option>
+        </select>
+
+        <h3>Extra Toppings</h3>
+
+        <label>
+            <input type="checkbox" class="custom-extra" value="40">
+            Extra Cheese (+₹40)
+        </label>
+
+        <label>
+            <input type="checkbox" class="custom-extra" value="50">
+            Extra Paneer (+₹50)
+        </label>
+
+        <label>
+            <input type="checkbox" class="custom-extra" value="30">
+            Extra Toppings (+₹30)
+        </label>
+
+        <label for="spiceLevel">Spice Level</label>
+        <select id="spiceLevel">
+            <option>Mild</option>
+            <option>Medium</option>
+            <option>Spicy</option>
+        </select>
+
+        <p>Total Extra: ₹<span id="extraPrice">0</span></p>
+
+        <button id="addCustomizedFood" class="details-btn">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<!-- CART POPUP -->
+<div id="cartModal" class="food-modal">
+
+    <div class="food-modal-content">
+
+        <button class="close-modal" onclick="closeCart()">
+            &times;
+        </button>
+
+        <h2>🛒 Your Cart</h2>
+
+        <!-- CART ITEMS -->
+        <div id="cartItems"></div>
+
+        <!-- COUPON SECTION -->
+        <div class="coupon-section">
+
+            <h3>🎟️ Apply Coupon</h3>
+
+            <input
+                type="text"
+                id="couponCode"
+                placeholder="Enter coupon code"
+            >
+
+            <button onclick="applyCouponUI()">
+                Apply Coupon
+            </button>
+
+            <p id="couponMessage"></p>
+
+        </div>
+
+        <!-- CART TOTAL -->
+        <div class="cart-total">
+
+            <p>
+                Subtotal: ₹<span id="cartSubtotal">0</span>
+            </p>
+
+            <p>
+                Delivery: ₹<span id="cartDelivery">0</span>
+            </p>
+
+            <p>
+                Discount: ₹<span id="cartDiscount">0</span>
+            </p>
+
+            <h3>
+                Total: ₹<span id="cartTotal">0</span>
+            </h3>
+
+        </div>
+
+        <button onclick="closeCart()">
+            Continue Shopping
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- CUSTOMIZATION POPUP -->
+<div id="customModal" class="food-modal">
+
+    <div class="food-modal-content">
+
+        <button class="close-modal" onclick="closeCustomization()">
+            &times;
+        </button>
+
+        <h2>🍕 Customize Your Food</h2>
+
+        <h3 id="customFoodName"></h3>
+
+        <!-- FOOD SIZE -->
+        <label for="foodSize">Select Size:</label>
+
+        <select id="foodSize">
+
+            <option value="0">Regular (Free)</option>
+
+            <option value="50">Large (+₹50)</option>
+
+            <option value="100">Extra Large (+₹100)</option>
+
+        </select>
+
+
+        <!-- EXTRA TOPPINGS -->
+        <h3>Choose Extra Toppings:</h3>
+
+        <label>
+            <input
+                type="checkbox"
+                class="custom-extra"
+                value="30"
+            >
+            Extra Cheese (+₹30)
+        </label>
+
+        <br>
+
+        <label>
+            <input
+                type="checkbox"
+                class="custom-extra"
+                value="20"
+            >
+            Extra Olives (+₹20)
+        </label>
+
+        <br>
+
+        <label>
+            <input
+                type="checkbox"
+                class="custom-extra"
+                value="25"
+            >
+            Extra Mushroom (+₹25)
+        </label>
+
+        <br>
+
+        <label>
+            <input
+                type="checkbox"
+                class="custom-extra"
+                value="20"
+            >
+            Extra Corn (+₹20)
+        </label>
+
+
+        <!-- SPICE LEVEL -->
+        <h3>Select Spice Level:</h3>
+
+        <select id="spiceLevel">
+
+            <option value="Mild">Mild</option>
+
+            <option value="Medium">Medium</option>
+
+            <option value="Hot">Hot</option>
+
+        </select>
+
+
+        <!-- EXTRA PRICE -->
+        <h3>
+            Extra Price: ₹<span id="extraPrice">0</span>
+        </h3>
+
+
+        <!-- ADD TO CART -->
+        <button id="addCustomizedFood">
+            🛒 Add Customized Food to Cart
+        </button>
+
+    </div>
+
+</div>
+
+<!-- PHASE 2: DISCOVERY HUB -->
+
+<section class="discovery-hub" id="discoveryHub">
+
+    <div class="section-heading">
+        <span class="eyebrow">EXPLORE WITH NOMNOM</span>
+        <h2>Discover Your Next Craving ✨</h2>
+        <p>Smart ways to find your favourite food.</p>
+    </div>
+
+    <div class="discovery-grid">
+
+        <button class="discovery-card" data-feature="surprise">
+            <span>🎲</span>
+            <h3>Surprise Me</h3>
+            <p>Discover something unexpected.</p>
+        </button>
+
+        <button class="discovery-card" data-feature="saver">
+            <span>💰</span>
+            <h3>Smart Saver</h3>
+            <p>Find the best value for money.</p>
+        </button>
+
+        <button class="discovery-card" data-feature="preferences">
+            <span>❤️</span>
+            <h3>Your Preferences</h3>
+            <p>Food that matches your taste.</p>
+        </button>
+
+        <button class="discovery-card" data-feature="popular">
+            <span>🔥</span>
+            <h3>Popular Food</h3>
+            <p>Explore top-rated dishes.</p>
+        </button>
+
+        <button class="discovery-card" data-feature="similar">
+            <span>🍜</span>
+            <h3>Similar Items</h3>
+            <p>Find dishes like your favourites.</p>
+        </button>
+
+        <button class="discovery-card" data-feature="gems">
+            <span>💎</span>
+            <h3>Hidden Gems</h3>
+            <p>Discover underrated restaurants.</p>
+        </button>
+
+    </div>
+
+    <div id="discoveryResults"></div>
+
+</section>
+
+<!-- SMART RECOMMENDATIONS -->
+
+<section class="smart-recommendations">
+
+    <div class="section-heading">
+        <span class="eyebrow">POWERED BY DSA</span>
+        <h2>✨ Smart Recommendations</h2>
+        <p>Discover food that matches your budget and preferences.</p>
+    </div>
+
+<div class="recommendation-filters">
+
+    <!-- BUDGET -->
+    <div class="filter">
+        <label for="recommendBudget">Your Budget</label>
+        <select id="recommendBudget">
+            <option value="all">Any Budget</option>
+            <option value="200">Under ₹200</option>
+            <option value="500">Under ₹500</option>
+            <option value="1000">Under ₹1000</option>
+        </select>
+    </div>
+
+    <!-- CUISINE -->
+    <div class="filter">
+        <label for="recommendCuisine">Cuisine</label>
+        <select id="recommendCuisine">
+            <option value="all">All Cuisines</option>
+            <option value="indian">Indian</option>
+            <option value="italian">Italian</option>
+            <option value="chinese">Chinese</option>
+            <option value="fast-food">Fast Food</option>
+            <option value="dessert">Dessert</option>
+            <option value="healthy">Healthy</option>
+        </select>
+    </div>
+
+    <!-- FOOD PREFERENCE -->
+    <div class="filter">
+        <label for="recommendDiet">Food Preference</label>
+        <select id="recommendDiet">
+            <option value="all">Everything</option>
+            <option value="vegetarian">Vegetarian</option>
+            <option value="non-vegetarian">Non-Vegetarian</option>
+        </select>
+    </div>
+
+</div>
+
+    <button id="recommendBtn">
+        GET SMART RECOMMENDATIONS
+    </button>
+
+    <div id="recommendationResults"></div>
+    <!-- DELIVERY PARTNER RANKING -->
+
+    <div class="delivery-ranking-section">
+
+        <div class="section-heading">
+            <span class="eyebrow">POWERED BY C++ DSA</span>
+            <h2>🚴 Delivery Partner Ranking</h2>
+            <p>Find the best delivery partner based on distance, arrival time and workload.</p>
+        </div>
+
+        <button id="rankDeliveryBtn">
+            RANK DELIVERY PARTNERS
+        </button>
+
+        <div id="deliveryRankingResults">
+            <p>Click the button to find the best delivery partner.</p>
+        </div>
+
+    </div>
+</section>
 
     <!-- FOOD RESULTS -->
 

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Track Order | Nom Nom</title>
+
+    <!-- Existing CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- New features CSS -->
+    <link rel="stylesheet" href="features.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Track Order | Nom Nom</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="features.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Nom Nom</h1>
+        <a href="index.html">Back to Home</a>
+    </header>
+
+    <main class="tracking-container">
+
+        <h2>Track Your Order 📦</h2>
+
+        <p>Enter your Order ID to check your order status.</p>
+
+        <div class="tracking-box">
+
+            <input
+                type="number"
+                id="orderId"
+                placeholder="Enter Order ID"
+            >
+
+            <button onclick="trackOrder()">
+                Track Order
+            </button>
+
+        </div>
+
+        <div id="trackingResult"></div>
+
+    </main>
+
+    <script src="tracking.js"></script>
+
+</body>
+
+</html>

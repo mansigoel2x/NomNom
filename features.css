@@ -1,0 +1,230 @@
+/* Common styling for new pages */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F8F4EC;
+    color: #282820;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* Header */
+
+header {
+    background-color: #244C3B;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+
+/* Main containers */
+
+.cart-container,
+.wishlist-container,
+.tracking-container,
+.reviews-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+
+/* Cart and Wishlist items */
+
+.cart-item,
+.wishlist-item {
+    background-color: white;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+
+/* Buttons */
+
+button {
+    background-color: #E77B45;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background-color: #244C3B;
+}
+
+
+/* Cart summary */
+
+.cart-summary {
+    background-color: #E9D9B9;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+
+
+/* Headings */
+
+h2 {
+    color: #244C3B;
+}
+
+
+/* Mobile responsive design */
+
+@media (max-width: 600px) {
+
+    .cart-container,
+    .wishlist-container,
+    .tracking-container,
+    .reviews-container {
+        margin: 15px;
+        padding: 10px;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+}
+/* Order Tracking */
+
+.tracking-box {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.tracking-box input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    flex: 1;
+}
+
+.tracking-status {
+    background-color: white;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 12px;
+}
+
+.status-step {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.status-step span {
+    color: #244C3B;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* CUSTOMER REVIEWS */
+
+.reviews-container {
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 25px;
+}
+
+.reviews-container > h2 {
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.review-form {
+    background: white;
+    padding: 25px;
+    margin: 30px 0;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.review-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.review-form input,
+.review-form select,
+.review-form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.review-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.review-form button {
+    padding: 13px;
+    background: #ff7043;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.review-form button:hover {
+    opacity: 0.85;
+}
+
+#reviewMessage {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.reviews-list {
+    margin-top: 40px;
+}
+
+.review-card {
+    background: white;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+}
+
+.review-card h4 {
+    margin-bottom: 8px;
+}
+
+.review-card p {
+    margin: 10px 0;
+}
+
+.review-card small {
+    color: #777;
+}
+
+@media (max-width: 600px) {
+    .reviews-container {
+        padding: 15px;
+    }
+}
