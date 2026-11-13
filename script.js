@@ -981,9 +981,48 @@ let authMode = "login";
 
 // Open login popup
 
+// Open customer account or login popup
 authButton.addEventListener("click", function() {
-    authModal.style.display = "flex";
-    authMessage.textContent = "";
+
+    const savedUser = localStorage.getItem("nomNomUser");
+
+    if (savedUser) {
+
+        const user = JSON.parse(savedUser);
+
+        document.getElementById("accountName").textContent =
+            "Name: " + user.full_name;
+
+        document.getElementById("accountEmail").textContent =
+            "Email: " + user.email;
+
+        document.getElementById("accountModal").style.display = "flex";
+
+    } else {
+
+        authModal.style.display = "flex";
+        authMessage.textContent = "";
+
+    }
+
+});
+// Close account popup
+document.getElementById("closeAccountModal").addEventListener("click", function() {
+    document.getElementById("accountModal").style.display = "none";
+});
+
+// Logout customer
+document.getElementById("logoutButton").addEventListener("click", function() {
+
+    localStorage.removeItem("nomNomToken");
+    localStorage.removeItem("nomNomUser");
+
+    document.getElementById("accountModal").style.display = "none";
+
+    authButton.textContent = "Login / Sign Up";
+
+    alert("You have been logged out successfully!");
+
 });
 
 

@@ -458,6 +458,56 @@ app.get("/my-orders", authenticateToken, async (req, res) => {
     }
 });
 
+// CANCEL ORDER API
+app.patch("/orders/:id/cancel", authenticateToken, async (req, res) => {
+    try {
+        const orderId = req.params.id;
+
+        // Find the order belonging to the logged-in customer
+        const [orders] = await db.execute(
+            `SELECT order_id, order_status
+             FROM orders
+             WHERE order_id = ? AND user_id = ?`,
+            [orderId, req.user.user_id]
+        );
+
+        if (orders.length === 0) {
+            return res.status(404).json({
+                success: false,
+                message: "Order not found."
+            });
+        }
+
+        // Only orders with Placed status can be cancelled
+        if (orders[0].order_status !== "Placed") {
+            return res.status(400).json({
+                success: false,
+                message: "This order can no longer be cancelled."
+            });
+        }
+
+        await db.execute(
+            `UPDATE orders
+             SET order_status = 'Cancelled'
+             WHERE order_id = ? AND user_id = ?`,
+            [orderId, req.user.user_id]
+        );
+
+        res.json({
+            success: true,
+            message: "Order cancelled successfully!"
+        });
+
+    } catch (error) {
+        console.error("Cancel Order Error:", error);
+
+        res.status(500).json({
+            success: false,
+            message: "Unable to cancel order."
+        });
+    }
+});
+
  // CUSTOMER REGISTRATION API
 app.post("/register", async (req, res) => {
     try {
