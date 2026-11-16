@@ -285,12 +285,10 @@ if (confirmedOrder) {
     ).innerText =
         confirmedOrder.quantity;
 
-
-    document.getElementById(
-        "confirmedTotal"
-    ).innerText =
-        "₹" +
-        confirmedOrder.total;
+     document.getElementById(
+    "confirmedTotal"
+).innerText =
+    Number(confirmedOrder.total).toFixed(2);
 
 
     document.getElementById(

@@ -2308,3 +2308,414 @@ body {
         padding: 35px 22px;
     }
 }
+
+/* =====================================
+   NOM NOM - WISHLIST PAGE
+===================================== */
+
+header:not(.navbar) {
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fffaf5;
+    border-bottom: 1px solid #eee4da;
+}
+
+header:not(.navbar) h1 {
+    font-size: 27px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+header:not(.navbar) a {
+    color: #22201e;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+header:not(.navbar) a:hover {
+    color: #ff891f;
+}
+
+.wishlist-container {
+    max-width: 1150px;
+    margin: 55px auto;
+    padding: 0 25px 60px;
+}
+
+.wishlist-container h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.wishlist-container > p {
+    color: #77716b;
+    margin-bottom: 30px;
+}
+
+#wishlistItems {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+#wishlistItems > div {
+    background: white;
+    padding: 22px;
+    border: 1px solid #eee4da;
+    border-radius: 17px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.04);
+}
+
+#wishlistItems button {
+    margin-top: 14px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #22201e;
+    color: white;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+#wishlistItems button:hover {
+    background: #ff891f;
+}
+
+@media (max-width: 750px) {
+    #wishlistItems {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    #wishlistItems {
+        grid-template-columns: 1fr;
+    }
+
+    .wishlist-container h2 {
+        font-size: 28px;
+    }
+}
+
+/* =========================================
+   NOM NOM - HOMEPAGE SECTION REFINEMENT
+========================================= */
+
+/* Prevent horizontal overflow */
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    line-height: 1.6;
+}
+
+button, input, select {
+    font-family: inherit;
+}
+
+/* Today's Special */
+.special-section,
+.mood-section,
+.discovery-hub,
+.smart-recommendations,
+.coupon-section {
+    width: 100%;
+    padding: 65px 8%;
+}
+
+.special-section {
+    background: #fffaf5;
+}
+
+.special-section .food-grid {
+    margin-top: 25px;
+}
+
+/* Mood Discovery */
+.mood-section {
+    background: #fff4e9;
+}
+
+.mood-section .section-heading {
+    display: block;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.mood-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.mood-card {
+    min-height: 175px;
+    padding: 25px 15px;
+    border: 1px solid #eee0d3;
+    border-radius: 17px;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.mood-card > span {
+    font-size: 35px;
+}
+
+.mood-card h3 {
+    font-size: 16px;
+    color: #22201e;
+}
+
+.mood-card p {
+    font-size: 12px;
+    color: #77716b;
+}
+
+.mood-card:hover {
+    transform: translateY(-5px);
+    border-color: #ff891f;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.07);
+}
+
+/* Coupon Section */
+.coupon-section {
+    background: #fffaf5;
+    text-align: center;
+}
+
+.coupon-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin-bottom: 22px;
+}
+
+.coupon-box {
+    max-width: 550px;
+    margin: auto;
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid #eee0d3;
+    border-radius: 13px;
+    background: white;
+}
+
+.coupon-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+.coupon-box button {
+    padding: 13px 22px;
+    border: none;
+    border-radius: 9px;
+    background: #22201e;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.coupon-box button:hover {
+    background: #ff891f;
+}
+
+#couponMessage,
+#cartCouponMessage {
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+/* Discovery Hub */
+.discovery-hub {
+    background: #fff4e9;
+}
+
+.discovery-hub .section-heading {
+    display: block;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.discovery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.discovery-card {
+    min-height: 175px;
+    padding: 25px;
+    border: 1px solid #eee0d3;
+    border-radius: 17px;
+    background: white;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.discovery-card > span {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 13px;
+}
+
+.discovery-card h3 {
+    font-size: 17px;
+    margin-bottom: 7px;
+    color: #22201e;
+}
+
+.discovery-card p {
+    font-size: 12px;
+    color: #77716b;
+}
+
+.discovery-card:hover {
+    transform: translateY(-5px);
+    border-color: #ff891f;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.07);
+}
+
+/* Smart Recommendations */
+.smart-recommendations {
+    background: #fffaf5;
+}
+
+.smart-recommendations .section-heading {
+    display: block;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.recommendation-filters {
+    max-width: 900px;
+    margin: 0 auto 25px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.recommendation-filters .filter {
+    width: 100%;
+}
+
+.recommendation-filters select {
+    width: 100%;
+}
+
+#recommendBtn {
+    display: block;
+    margin: 25px auto;
+    padding: 15px 28px;
+    border: none;
+    border-radius: 9px;
+    background: #22201e;
+    color: white;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+#recommendBtn:hover {
+    background: #ff891f;
+}
+
+#recommendationResults,
+#discoveryResults,
+#moodResults {
+    margin-top: 25px;
+}
+
+/* Responsive layout */
+@media (max-width: 850px) {
+    .mood-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .discovery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .recommendation-filters {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .special-section,
+    .mood-section,
+    .discovery-hub,
+    .smart-recommendations,
+    .coupon-section {
+        padding: 40px 5%;
+    }
+
+    .mood-grid,
+    .discovery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .coupon-box {
+        flex-direction: column;
+    }
+
+    .coupon-box button {
+        width: 100%;
+    }
+}
+/* CART POPUP SCROLL AND LAYOUT FIX */
+
+#cartModal {
+    position: fixed;
+    inset: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+#cartModal .food-modal-content {
+    width: 100%;
+    max-width: 550px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    box-sizing: border-box;
+    margin: auto;
+    border-radius: 18px;
+    padding: 30px;
+}
+
+#cartModal .cart-item {
+    padding: 15px 0;
+    border-bottom: 1px solid #eee0d3;
+}
+
+#cartModal .cart-item button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+#cartModal .cart-total {
+    margin-top: 20px;
+    padding: 18px;
+    background: #fff4e9;
+    border-radius: 12px;
+}

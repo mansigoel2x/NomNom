@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Reviews | Nom Nom</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="features.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Nom Nom</h1>
+        <a href="index.html">Back to Home</a>
+    </header>
+
+    <main class="reviews-container">
+
+        <h2>Customer Reviews ⭐</h2>
+        <p>Share your experience with your favourite food!</p>
+
+        <section class="review-form">
+
+            <h3>Write a Review</h3>
+
+            <form id="reviewForm">
+
+                <label for="customerName">Your Name</label>
+                <input
+                    type="text"
+                    id="customerName"
+                    maxlength="100"
+                    required
+                >
+
+                <label for="foodId">Food ID</label>
+                <input
+                    type="number"
+                    id="foodId"
+                    min="1"
+                    required
+                >
+
+                <label for="rating">Your Rating</label>
+                <select id="rating" required>
+                    <option value="">Select Rating</option>
+                    <option value="5">⭐⭐⭐⭐⭐ - Excellent</option>
+                    <option value="4">⭐⭐⭐⭐ - Very Good</option>
+                    <option value="3">⭐⭐⭐ - Good</option>
+                    <option value="2">⭐⭐ - Average</option>
+                    <option value="1">⭐ - Poor</option>
+                </select>
+
+                <label for="reviewText">Your Review</label>
+                <textarea
+                    id="reviewText"
+                    maxlength="1000"
+                    rows="4"
+                    required
+                ></textarea>
+
+                <button type="submit">Submit Review</button>
+
+            </form>
+
+            <p id="reviewMessage"></p>
+
+        </section>
+
+        <section class="all-reviews">
+
+            <h3>What Our Customers Say</h3>
+
+            <div id="reviewsList">
+                Loading reviews...
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="reviews.js"></script>
+
+</body>
+</html>

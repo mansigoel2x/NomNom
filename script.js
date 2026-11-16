@@ -244,7 +244,27 @@ document.querySelectorAll(".recommendation-btn")
         });
 
     });
+// SMART RECOMMENDATIONS MAIN BUTTON
+const smartRecommendButton = document.getElementById("recommendBtn");
 
+if (smartRecommendButton) {
+    smartRecommendButton.addEventListener("click", async function () {
+
+        const status = document.getElementById("recommendationStatus");
+
+        if (status) {
+            status.textContent = "Finding your best food matches...";
+        }
+
+        await getRecommendations("value");
+
+        document.getElementById("results").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    });
+}
 
 // 5. APPLY ALL FILTERS
 
@@ -753,22 +773,41 @@ searchInput.addEventListener("input", function() {
 
 // 11. FILTER EVENT LISTENERS
 
-cuisine.addEventListener("change", applyFilters);
+cuisine?.addEventListener("change", applyFilters);
 
-budget.addEventListener("change", applyFilters);
+budget?.addEventListener("change", applyFilters);
 
-diet.addEventListener("change", applyFilters);
+diet?.addEventListener("change", applyFilters);
 
-rating.addEventListener("change", applyFilters);
+rating?.addEventListener("change", applyFilters);
 
 
 // 12. SORT EVENT LISTENER
 
-sortSelect.addEventListener("change", function() {
+sortSelect?.addEventListener("change", function() {
 
     currentSort = sortSelect.value;
 
-    applyFilters();
+    if (activeRecommendationMode && recommendedFoods) {
+        const sortedFoods = [...recommendedFoods];
+
+        if (currentSort === "price-low") {
+            sortedFoods.sort((a, b) => Number(a.price) - Number(b.price));
+        }
+        else if (currentSort === "price-high") {
+            sortedFoods.sort((a, b) => Number(b.price) - Number(a.price));
+        }
+        else if (currentSort === "rating") {
+            sortedFoods.sort((a, b) => Number(b.rating) - Number(a.rating));
+        }
+        else if (currentSort === "delivery") {
+            sortedFoods.sort((a, b) => Number(a.delivery_time) - Number(b.delivery_time));
+        }
+
+        displayResults(sortedFoods);
+    } else {
+        applyFilters();
+    }
 
 });
 
@@ -1201,4 +1240,82 @@ const savedUser = localStorage.getItem("nomNomUser");
 
 if (savedUser) {
     authButton.textContent = "My Account";
+}
+
+// =====================================
+// NOM NOM - CART POPUP
+// =====================================
+
+function openCart() {
+    const modal = document.getElementById("cartModal");
+
+    if (!modal) return;
+
+    displayHomepageCart();
+    modal.style.display = "flex";
+}
+
+function closeCart() {
+    const modal = document.getElementById("cartModal");
+
+    if (modal) {
+        modal.style.display = "none";
+    }
+}
+
+function displayHomepageCart() {
+    const cartItemsElement = document.getElementById("cartItems");
+
+    if (!cartItemsElement) return;
+
+    const cart = JSON.parse(localStorage.getItem("nomNomCart")) || [];
+
+    cartItemsElement.innerHTML = "";
+
+    let subtotal = 0;
+    let delivery = 0;
+
+    if (cart.length === 0) {
+        cartItemsElement.innerHTML = "<h3>Your cart is empty!</h3>";
+    } else {
+        cart.forEach((item, index) => {
+            const quantity = Number(item.quantity || 1);
+
+            subtotal += Number(item.price || 0) * quantity;
+            delivery += Number(item.deliveryCharge || item.delivery_charge || 0);
+
+            const itemElement = document.createElement("div");
+            itemElement.className = "cart-item";
+
+            const name = document.createElement("h3");
+            name.textContent = item.name;
+
+            const price = document.createElement("p");
+            price.textContent = `Price: ₹${item.price}`;
+
+            const qty = document.createElement("p");
+            qty.textContent = `Quantity: ${quantity}`;
+
+            const remove = document.createElement("button");
+            remove.textContent = "Remove";
+            remove.addEventListener("click", () => {
+                const updatedCart =
+                    JSON.parse(localStorage.getItem("nomNomCart")) || [];
+
+                updatedCart.splice(index, 1);
+
+                localStorage.setItem("nomNomCart", JSON.stringify(updatedCart));
+                displayHomepageCart();
+            });
+
+            itemElement.append(name, price, qty, remove);
+            cartItemsElement.appendChild(itemElement);
+        });
+    }
+
+    document.getElementById("cartSubtotal").textContent = subtotal.toFixed(2);
+    document.getElementById("cartDelivery").textContent = delivery.toFixed(2);
+    document.getElementById("cartDiscount").textContent = "0.00";
+    document.getElementById("cartTotal").textContent =
+        (subtotal + delivery).toFixed(2);
 }

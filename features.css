@@ -1,0 +1,191 @@
+
+/* =====================================
+   NOM NOM - ADDITIONAL FEATURES
+===================================== */
+
+:root {
+    --feature-primary: #e76f51;
+    --feature-dark: #252525;
+    --feature-light: #fff8f3;
+    --feature-muted: #777;
+}
+
+/* FEATURE SECTION */
+
+.features-section {
+    padding: 55px 7%;
+    background: var(--feature-light);
+}
+
+.features-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.features-heading h2 {
+    font-size: 32px;
+    color: var(--feature-dark);
+    margin-bottom: 10px;
+}
+
+.features-heading p {
+    color: var(--feature-muted);
+    font-size: 15px;
+}
+
+/* FEATURE CARDS */
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 24px;
+}
+
+.feature-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+}
+
+.feature-card h3 {
+    color: var(--feature-dark);
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: var(--feature-muted);
+    line-height: 1.6;
+}
+
+/* COUPON CARDS */
+
+.coupon-card {
+    border: 1px dashed var(--feature-primary);
+    background: #fff5ef;
+    padding: 20px;
+    border-radius: 14px;
+    margin-bottom: 15px;
+}
+
+.coupon-card h3 {
+    color: var(--feature-primary);
+    margin-bottom: 8px;
+}
+
+.coupon-code {
+    display: inline-block;
+    padding: 9px 16px;
+    background: #fff;
+    border: 1px dashed var(--feature-primary);
+    border-radius: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* CUSTOMIZATION */
+
+.customization-section {
+    padding: 30px;
+    background: #fff;
+    border-radius: 16px;
+}
+
+.customization-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.customization-option:last-child {
+    border-bottom: none;
+}
+
+.customization-option label {
+    color: var(--feature-dark);
+    font-weight: 500;
+}
+
+.customization-option .price {
+    color: var(--feature-primary);
+    font-weight: 600;
+}
+
+/* TODAY'S SPECIALS */
+
+.special-card {
+    overflow: hidden;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+}
+
+.special-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.special-card-content {
+    padding: 18px;
+}
+
+.special-badge {
+    display: inline-block;
+    background: #fff0e8;
+    color: var(--feature-primary);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.special-price {
+    color: var(--feature-primary);
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+/* SHARED BUTTON */
+
+.feature-btn {
+    border: none;
+    background: var(--feature-primary);
+    color: white;
+    padding: 11px 20px;
+    border-radius: 9px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.feature-btn:hover {
+    background: #cf563b;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+    .features-section {
+        padding: 35px 5%;
+    }
+
+    .features-heading h2 {
+        font-size: 25px;
+    }
+
+    .customization-section {
+        padding: 20px;
+    }
+}
