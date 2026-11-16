@@ -219,6 +219,49 @@ const order =
 
 
 let quantity = 1;
+// LOAD LOGGED-IN CUSTOMER DETAILS
+async function loadCustomerDetails() {
+
+    const token = localStorage.getItem("nomNomToken");
+
+    if (!token) {
+        alert("Please log in before placing an order.");
+        window.location.href = "index.html";
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            "http://localhost:5000/profile",
+            {
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            alert("Session expired. Please log in again.");
+            localStorage.removeItem("nomNomToken");
+            localStorage.removeItem("nomNomUser");
+            window.location.href = "index.html";
+            return;
+        }
+
+        document.getElementById("customerName").value =
+            data.user.full_name;
+
+        document.getElementById("customerPhone").value =
+            data.user.phone;
+
+    } catch (error) {
+        console.error("Profile loading error:", error);
+    }
+}
+
+loadCustomerDetails();
 
 
 if (!order) {
@@ -457,25 +500,27 @@ document.getElementById(
         try {
 
 
-            const response =
-                await fetch(
-                    "http://localhost:3000/orders",
-                    {
+           const token = localStorage.getItem("nomNomToken");
 
-                        method: "POST",
+if (!token) {
+    alert("Please log in before placing an order.");
+    window.location.href = "index.html";
+    return;
+}
 
-                        headers: {
-                            "Content-Type":
-                                "application/json"
-                        },
+const response = await fetch(
+    "http://localhost:5000/orders",
+    {
+        method: "POST",
 
-                        body:
-                            JSON.stringify(
-                                orderData
-                            )
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+        },
 
-                    }
-                );
+        body: JSON.stringify(orderData)
+    }
+);
 
 
             const data =

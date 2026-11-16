@@ -2185,3 +2185,126 @@ body {
     font-size: 10px;
     letter-spacing: 0.3px;
 }
+
+/* =====================================
+   NOM NOM - LOGIN / REGISTER MODAL
+===================================== */
+
+.auth-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(25, 20, 16, 0.65);
+    backdrop-filter: blur(6px);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.auth-modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    background: #fffaf4;
+    padding: 42px 35px;
+    border-radius: 22px;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.2);
+    animation: authAppear 0.25s ease;
+}
+
+@keyframes authAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.auth-modal-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin: 12px 0;
+    color: #29231f;
+}
+
+.auth-modal-content > p {
+    color: #77706a;
+    margin-bottom: 24px;
+}
+
+.auth-modal-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.auth-modal-content label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #443a32;
+}
+
+.auth-modal-content input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e8ded3;
+    border-radius: 10px;
+    background: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    margin-bottom: 8px;
+}
+
+.auth-modal-content input:focus {
+    border-color: #d77b42;
+    box-shadow: 0 0 0 3px rgba(215, 123, 66, 0.12);
+}
+
+.auth-modal-content .hero-button {
+    width: 100%;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.auth-modal-content .close-modal {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    border: none;
+    background: transparent;
+    font-size: 30px;
+    cursor: pointer;
+    color: #665b52;
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 14px;
+}
+
+.auth-switch button {
+    border: none;
+    background: transparent;
+    color: #c66b35;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#authMessage {
+    margin-top: 14px;
+    font-size: 13px;
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    .auth-modal-content {
+        padding: 35px 22px;
+    }
+}

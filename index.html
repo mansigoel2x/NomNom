@@ -27,11 +27,15 @@
             <a href="index.html">Home</a>
             <a href="#categories">Categories</a>
             <a href="#results">Explore</a>
+            <a href="my-orders.html">My Orders</a>
         </div>
 
-        <a href="#results" class="nav-cta">
-            Discover Food ↗
-        </a>
+        <div class="nav-actions">
+    <button id="authButton" class="nav-cta">
+        Login / Sign Up
+    </button>
+</div> 
+
     </nav>
 
 
@@ -153,17 +157,16 @@
                     <option value="fast-food">Fast Food</option>
                 </select>
             </div>
-
             <div class="filter">
-                <label for="budget">Your budget</label>
-                <select id="budget">
-                    <option value="all">Any budget</option>
-                    <option value="200">Under ₹200</option>
-                    <option value="500">Under ₹500</option>
-                    <option value="1000">Under ₹1000</option>
-                </select>
-            </div>
-
+    <label for="budget">Your maximum budget (₹)</label>
+    <input
+        type="number"
+        id="budget"
+        min="1"
+        step="1"
+        placeholder="Enter budget (e.g. 180)"
+    >
+</div>
             <div class="filter">
                 <label for="diet">Food preference</label>
                 <select id="diet">
@@ -277,7 +280,91 @@
 
         <span>© 2026 Nom Nom. All rights reserved.</span>
     </footer>
+   <!-- CUSTOMER ACCOUNT MODAL -->
+<div id="accountModal" class="auth-modal">
+    <div class="auth-modal-content">
+        <button type="button" id="closeAccountModal" class="close-modal">&times;</button>
 
+        <span class="eyebrow">YOUR NOM NOM ACCOUNT</span>
+        <h2>My Account</h2>
+
+        <p id="accountName"></p>
+        <p id="accountEmail"></p>
+
+        <button type="button" id="logoutButton" class="hero-button">
+            LOG OUT
+        </button>
+    </div>
+</div>
+    
+<!-- LOGIN / REGISTER MODAL -->
+<div id="authModal" class="auth-modal">
+
+    <div class="auth-modal-content">
+
+        <button type="button" id="closeAuthModal" class="close-modal">
+            &times;
+        </button>
+
+        <span class="eyebrow">WELCOME TO NOM NOM</span>
+
+        <h2 id="authTitle">Welcome Back!</h2>
+        <p id="authSubtitle">Log in to continue your food journey.</p>
+
+        <form id="authForm">
+
+            <div id="nameGroup" style="display: none;">
+                <label for="authName">Full Name</label>
+                <input
+                    type="text"
+                    id="authName"
+                    placeholder="Enter your full name"
+                >
+            </div>
+
+            <label for="authEmail">Email Address</label>
+            <input
+                type="email"
+                id="authEmail"
+                placeholder="Enter your email"
+                required
+            >
+
+            <div id="phoneGroup" style="display: none;">
+                <label for="authPhone">Phone Number</label>
+                <input
+                    type="tel"
+                    id="authPhone"
+                    placeholder="Enter your phone number"
+                >
+            </div>
+
+            <label for="authPassword">Password</label>
+            <input
+                type="password"
+                id="authPassword"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit" id="authSubmit" class="hero-button">
+                LOGIN
+            </button>
+
+        </form>
+
+        <p id="authMessage"></p>
+
+        <p class="auth-switch">
+            <span id="authSwitchText">Don't have an account?</span>
+            <button type="button" id="authSwitchButton">
+                Sign Up
+            </button>
+        </p>
+
+    </div>
+
+</div>
 
     <script src="script.js"></script>
 

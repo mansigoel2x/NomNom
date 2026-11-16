@@ -67,9 +67,8 @@ async function loadFoods() {
     try {
 
         const response = await fetch(
-            "http://localhost:3000/foods"
-        );
-
+    "http://localhost:5000/foods"
+);
         if (!response.ok) {
             throw new Error("Could not fetch food data");
         }
@@ -141,10 +140,10 @@ async function getRecommendations(mode) {
 
         params.set("mode", mode);
 
-        params.set(
-            "budget",
-            budget.value === "all" ? 0 : budget.value
-        );
+       params.set(
+    "budget",
+    budget.value.trim() === "" ? 0 : Number(budget.value)
+);
 
         params.set("minRating", rating.value);
 
@@ -181,10 +180,9 @@ async function getRecommendations(mode) {
         params.set("maxDeliveryTime", 0);
 
         // Call Node.js recommendation API
-
         const response = await fetch(
-            `http://localhost:3000/recommendations?${params.toString()}`
-        );
+    `http://localhost:5000/recommendations?${params.toString()}`
+);
 
         if (!response.ok) {
             throw new Error("Recommendation request failed");
@@ -280,11 +278,10 @@ function applyFilters() {
 
     const cuisineValue = cuisine.value;
 
-    const budgetValue =
-        budget.value === "all"
-            ? Infinity
-            : Number(budget.value);
-
+   const budgetValue =
+    budget.value.trim() === ""
+        ? Infinity
+        : Number(budget.value);
     const dietValue = diet.value;
 
     const ratingValue = Number(rating.value);
@@ -326,10 +323,11 @@ function applyFilters() {
 
 
         // Budget filter
+       const totalCost =
+    Number(food.price) + Number(food.delivery_charge);
 
-        const matchesBudget =
-            Number(food.price) <= budgetValue;
-
+const matchesBudget =
+    totalCost <= budgetValue;
 
         // Diet filter
 
@@ -951,3 +949,256 @@ function orderFood(foodId) {
 // 18. LOAD FOOD WHEN HOMEPAGE OPENS
 
 loadFoods();
+
+// =========================================
+// 19. CUSTOMER LOGIN AND REGISTRATION
+// =========================================
+
+const authButton = document.getElementById("authButton");
+const authModal = document.getElementById("authModal");
+const closeAuthModal = document.getElementById("closeAuthModal");
+
+const authForm = document.getElementById("authForm");
+const authTitle = document.getElementById("authTitle");
+const authSubtitle = document.getElementById("authSubtitle");
+
+const authName = document.getElementById("authName");
+const authEmail = document.getElementById("authEmail");
+const authPhone = document.getElementById("authPhone");
+const authPassword = document.getElementById("authPassword");
+
+const nameGroup = document.getElementById("nameGroup");
+const phoneGroup = document.getElementById("phoneGroup");
+
+const authSubmit = document.getElementById("authSubmit");
+const authMessage = document.getElementById("authMessage");
+
+const authSwitchText = document.getElementById("authSwitchText");
+const authSwitchButton = document.getElementById("authSwitchButton");
+
+let authMode = "login";
+
+
+// Open login popup
+
+// Open customer account or login popup
+authButton.addEventListener("click", function() {
+
+    const savedUser = localStorage.getItem("nomNomUser");
+
+    if (savedUser) {
+
+        const user = JSON.parse(savedUser);
+
+        document.getElementById("accountName").textContent =
+            "Name: " + user.full_name;
+
+        document.getElementById("accountEmail").textContent =
+            "Email: " + user.email;
+
+        document.getElementById("accountModal").style.display = "flex";
+
+    } else {
+
+        authModal.style.display = "flex";
+        authMessage.textContent = "";
+
+    }
+
+});
+// Close account popup
+document.getElementById("closeAccountModal").addEventListener("click", function() {
+    document.getElementById("accountModal").style.display = "none";
+});
+
+// Logout customer
+document.getElementById("logoutButton").addEventListener("click", function() {
+
+    localStorage.removeItem("nomNomToken");
+    localStorage.removeItem("nomNomUser");
+
+    document.getElementById("accountModal").style.display = "none";
+
+    authButton.textContent = "Login / Sign Up";
+
+    alert("You have been logged out successfully!");
+
+});
+
+
+// Close popup
+
+closeAuthModal.addEventListener("click", function() {
+    authModal.style.display = "none";
+});
+
+authModal.addEventListener("click", function(event) {
+    if (event.target === authModal) {
+        authModal.style.display = "none";
+    }
+});
+
+
+// Switch between login and registration
+
+function setAuthMode(mode) {
+
+    authMode = mode;
+    authForm.reset();
+    authMessage.textContent = "";
+
+    if (mode === "register") {
+
+        authTitle.textContent = "Create Your Account";
+        authSubtitle.textContent = "Join Nom Nom and discover your favourites.";
+
+        nameGroup.style.display = "block";
+        phoneGroup.style.display = "block";
+
+        authName.required = true;
+        authPhone.required = true;
+
+        authSubmit.textContent = "CREATE ACCOUNT";
+
+        authSwitchText.textContent = "Already have an account?";
+        authSwitchButton.textContent = "Login";
+
+    } else {
+
+        authTitle.textContent = "Welcome Back!";
+        authSubtitle.textContent = "Log in to continue your food journey.";
+
+        nameGroup.style.display = "none";
+        phoneGroup.style.display = "none";
+
+        authName.required = false;
+        authPhone.required = false;
+
+        authSubmit.textContent = "LOGIN";
+
+        authSwitchText.textContent = "Don't have an account?";
+        authSwitchButton.textContent = "Sign Up";
+
+    }
+}
+
+
+authSwitchButton.addEventListener("click", function() {
+
+    setAuthMode(
+        authMode === "login" ? "register" : "login"
+    );
+
+});
+
+
+// Submit login or registration form
+
+authForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    authMessage.textContent = "Please wait...";
+    authSubmit.disabled = true;
+
+    const endpoint =
+        authMode === "register" ? "/register" : "/login";
+
+    let requestData;
+
+    if (authMode === "register") {
+
+        requestData = {
+            full_name: authName.value.trim(),
+            email: authEmail.value.trim(),
+            phone: authPhone.value.trim(),
+            password: authPassword.value
+        };
+
+    } else {
+
+        requestData = {
+            email: authEmail.value.trim(),
+            password: authPassword.value
+        };
+
+    }
+
+    try {
+
+        const response = await fetch(
+            `http://localhost:5000${endpoint}`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(requestData)
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Something went wrong.");
+        }
+
+        if (authMode === "register") {
+
+            authMessage.textContent =
+                "Account created successfully! Please log in.";
+
+            authMessage.style.color = "green";
+
+            const registeredEmail = authEmail.value.trim();
+
+            setAuthMode("login");
+
+            authEmail.value = registeredEmail;
+
+        } else {
+
+            // Save login token and customer information
+
+            localStorage.setItem("nomNomToken", data.token);
+
+            localStorage.setItem(
+                "nomNomUser",
+                JSON.stringify(data.user)
+            );
+
+            authMessage.textContent = "Login successful!";
+            authMessage.style.color = "green";
+
+            authButton.textContent = "My Account";
+
+            setTimeout(function() {
+
+                authModal.style.display = "none";
+                authForm.reset();
+
+            }, 1000);
+
+        }
+
+    } catch (error) {
+
+        authMessage.textContent = error.message;
+        authMessage.style.color = "red";
+
+    } finally {
+
+        authSubmit.disabled = false;
+
+    }
+
+});
+
+
+// Restore login button when homepage loads
+
+const savedUser = localStorage.getItem("nomNomUser");
+
+if (savedUser) {
+    authButton.textContent = "My Account";
+}
