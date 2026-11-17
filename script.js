@@ -690,27 +690,43 @@ function displayResults(results) {
                     ${escapeHTML(food.diet)}
                 </span>
 
-                <div class="food-actions">
+                
 
-                    <button
-                        class="details-btn"
-                        data-action="details"
-                        data-id="${Number(food.food_id)}">
 
-                        VIEW DETAILS
 
-                    </button>
+<div class="food-actions">
 
-                    <button
-                        class="order-btn"
-                        data-action="order"
-                        data-id="${Number(food.food_id)}">
+    <button
+        class="details-btn"
+        data-action="details"
+        data-id="${Number(food.food_id)}">
+        VIEW DETAILS
+    </button>
 
-                        ORDER NOW
+    <button
+        class="cart-btn"
+        data-action="cart"
+        data-id="${Number(food.food_id)}">
+        🛒 ADD TO CART
+    </button>
 
-                    </button>
+    <button
+        class="wishlist-btn"
+        data-action="wishlist"
+        data-id="${Number(food.food_id)}">
+        ❤️ WISHLIST
+    </button>
 
-                </div>
+    <button
+        class="order-btn"
+        data-action="order"
+        data-id="${Number(food.food_id)}">
+        ORDER NOW
+    </button>
+
+</div>
+
+
 
             </div>
 
@@ -852,25 +868,86 @@ categoryButtons.forEach(function(button) {
 
 foodGrid.addEventListener("click", function(event) {
 
-    const button = event.target.closest("button");
+    const button = event.target.closest("button[data-action]");
 
-    if (!button) {
-        return;
-    }
+    if (!button) return;
 
     const foodId = Number(button.dataset.id);
-
     const action = button.dataset.action;
 
-    if (action === "details") {
+    const food = foods.find(item =>
+        Number(item.food_id) === foodId
+    );
 
+    if (!food) return;
+
+    // VIEW DETAILS
+    if (action === "details") {
         showDetails(foodId);
+    }
+
+    // ORDER NOW
+    else if (action === "order") {
+        orderFood(foodId);
+    }
+
+    // ADD TO CART
+    else if (action === "cart") {
+
+        let cartItems = JSON.parse(
+            localStorage.getItem("nomNomCart")
+        ) || [];
+
+        const existingItem = cartItems.find(item =>
+            Number(item.food_id) === foodId
+        );
+
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            cartItems.push({
+                cartId: Date.now(),
+                food_id: food.food_id,
+                name: food.name,
+                price: Number(food.price),
+                quantity: 1,
+                delivery_charge: Number(food.delivery_charge || 0)
+            });
+        }
+
+        localStorage.setItem(
+            "nomNomCart",
+            JSON.stringify(cartItems)
+        );
+
+        alert("Food added to cart! 🛒");
 
     }
 
-    else if (action === "order") {
+    // ADD TO WISHLIST
+    else if (action === "wishlist") {
 
-        orderFood(foodId);
+        let wishlistItems = JSON.parse(
+            localStorage.getItem("nomNomWishlist")
+        ) || [];
+
+        const alreadyExists = wishlistItems.some(item =>
+            Number(item.food_id) === foodId
+        );
+
+        if (alreadyExists) {
+            alert("Already added to your wishlist! ❤️");
+            return;
+        }
+
+        wishlistItems.push(food);
+
+        localStorage.setItem(
+            "nomNomWishlist",
+            JSON.stringify(wishlistItems)
+        );
+
+        alert("Added to wishlist! ❤️");
 
     }
 
@@ -1318,4 +1395,503 @@ function displayHomepageCart() {
     document.getElementById("cartDiscount").textContent = "0.00";
     document.getElementById("cartTotal").textContent =
         (subtotal + delivery).toFixed(2);
+}
+
+// =====================================================
+// MOOD DISCOVERY, DISCOVERY HUB & DELIVERY RANKING
+// =====================================================
+
+const moodResults = document.getElementById("moodResults");
+const discoveryResults = document.getElementById("discoveryResults");
+const rankDeliveryBtn = document.getElementById("rankDeliveryBtn");
+const deliveryRankingResults = document.getElementById("deliveryRankingResults");
+
+// MOOD BASED FOOD DISCOVERY
+
+const moodKeywords = {
+    comfort: [
+        "pizza", "pasta", "burger", "noodle", "biryani",
+        "rice", "sandwich", "fries", "dal", "makhani",
+        "chole", "bhature"
+    ],
+
+    spicy: [
+        "spicy", "chilli", "chili", "schezwan",
+        "pepper", "masala", "hot", "peri peri"
+    ],
+
+    healthy: [
+        "salad", "grilled", "steamed", "healthy",
+        "soup", "fruit", "quinoa"
+    ],
+
+    sweet: [
+        "sweet", "dessert", "cake", "ice cream",
+        "brownie", "chocolate", "pastry",
+        "gulab jamun", "rasmalai", "cheesecake"
+    ]
+};
+
+// CREATE FOOD CARDS
+
+function featureFoodCard(food) {
+
+    const id = Number(food.food_id);
+
+    return `
+        <article class="food-card feature-food-card">
+
+            <div class="food-image">
+                ${food.image
+                    ? `<img src="${escapeHTML(food.image)}"
+                         alt="${escapeHTML(food.name)}"
+                         onerror="this.style.display='none'">`
+                    : `<div class="food-fallback">🍽️</div>`
+                }
+            </div>
+
+            <h3>${escapeHTML(food.name || "Food item")}</h3>
+
+            <p>🍴 ${escapeHTML(food.restaurant || "Restaurant")}</p>
+
+            <p>
+                ₹${Number(food.price || 0).toFixed(0)}
+                · ⭐ ${Number(food.rating || 0).toFixed(1)}
+            </p>
+
+            <p>🚚 ${Number(food.delivery_time || 0)} min delivery</p>
+
+            <div class="feature-card-actions">
+
+                <button
+                    class="details-btn"
+                    type="button"
+                    data-action="details"
+                    data-id="${id}">
+                    VIEW DETAILS
+                </button>
+
+                <button
+                    class="order-btn"
+                    type="button"
+                    data-action="order"
+                    data-id="${id}">
+                    ORDER NOW
+                </button>
+
+            </div>
+
+        </article>
+    `;
+}
+
+// DISPLAY FEATURE RESULTS
+
+function showFeatureFoods(container, heading, list, emptyMessage) {
+
+    if (!container) return;
+
+    if (!Array.isArray(foods) || foods.length === 0) {
+
+        container.innerHTML =
+            `<p>Food data is still loading. Please try again.</p>`;
+
+        return;
+    }
+
+    if (!list.length) {
+
+        container.innerHTML = `
+            <div class="feature-results">
+                <h3>${heading}</h3>
+                <p>${emptyMessage}</p>
+            </div>
+        `;
+
+        return;
+    }
+
+    container.innerHTML = `
+        <div class="feature-results">
+
+            <h3>${heading}</h3>
+
+            <div class="feature-food-grid">
+                ${list.map(featureFoodCard).join("")}
+            </div>
+
+        </div>
+    `;
+}
+
+// =====================================================
+// MOOD CARD CLICK EVENTS
+// =====================================================
+
+document.querySelectorAll(".mood-card").forEach(card => {
+
+    card.addEventListener("click", () => {
+
+        const mood = card.dataset.mood;
+
+        const keywords = moodKeywords[mood] || [];
+
+        document.querySelectorAll(".mood-card").forEach(item => {
+            item.classList.toggle("active", item === card);
+        });
+
+        const matches = foods.filter(food => {
+
+            const details = `
+                ${food.name || ""}
+                ${food.category || ""}
+                ${food.cuisine || ""}
+            `.toLowerCase();
+
+            return keywords.some(keyword =>
+                details.includes(keyword)
+            );
+
+        });
+
+        showFeatureFoods(
+            moodResults,
+            card.querySelector("h3").textContent,
+            matches,
+            "No matching dishes found. Try another mood."
+        );
+
+    });
+
+});
+
+// =====================================================
+// DISCOVERY HUB CLICK EVENTS
+// =====================================================
+
+if (discoveryResults) {
+
+    document.querySelectorAll(".discovery-card").forEach(card => {
+
+        card.addEventListener("click", () => {
+
+            const feature = card.dataset.feature;
+
+            const available = foods.filter(food =>
+                food.available === undefined ||
+                Number(food.available) === 1
+            );
+
+            let list = [];
+            let heading = "";
+
+            const totalPrice = food =>
+                Number(food.price || 0) +
+                Number(food.delivery_charge || 0);
+
+            switch (feature) {
+
+                // SURPRISE ME
+
+                case "surprise":
+
+                    heading = "🎲 Your Surprise Pick";
+
+                    if (available.length) {
+
+                        list = [
+                            available[
+                                Math.floor(Math.random() * available.length)
+                            ]
+                        ];
+
+                    }
+
+                    break;
+
+                // SMART SAVER
+
+                case "saver":
+
+                    heading = "💰 Best Value Picks";
+
+                    list = [...available]
+                        .sort((a, b) =>
+                            totalPrice(a) - totalPrice(b)
+                        )
+                        .slice(0, 6);
+
+                    break;
+
+                // YOUR PREFERENCES
+
+                case "preferences": {
+
+                    heading = "❤️ Picks Based on Your Preferences";
+
+                    const selectedCuisine = cuisine?.value || "all";
+                    const selectedDiet = diet?.value || "all";
+
+                    const maxBudget =
+                        budget?.value && budget.value !== "all"
+                            ? Number(budget.value)
+                            : Infinity;
+
+                    list = available.filter(food => {
+
+                        const foodCuisine =
+                            String(food.cuisine || "").toLowerCase();
+
+                        const foodDiet =
+                            String(food.diet || "")
+                                .toLowerCase()
+                                .replace(/\s+/g, "-");
+
+                        return (
+                            (selectedCuisine === "all" ||
+                             foodCuisine.includes(
+                                selectedCuisine.replace("-", " ")
+                             )) &&
+
+                            (selectedDiet === "all" ||
+                             foodDiet === selectedDiet) &&
+
+                            totalPrice(food) <= maxBudget
+                        );
+
+                    }).slice(0, 6);
+
+                    break;
+                }
+
+                // POPULAR FOOD
+
+                case "popular":
+
+                    heading = "🔥 Popular Food";
+
+                    list = [...available]
+                        .sort((a, b) =>
+                            Number(b.rating || 0) -
+                            Number(a.rating || 0)
+                        )
+                        .slice(0, 6);
+
+                    break;
+
+                // SIMILAR ITEMS
+
+                case "similar": {
+
+                    heading = "🍜 Similar Dishes";
+
+                    const reference = available[0];
+
+                    if (reference) {
+
+                        list = available.filter(food =>
+                            Number(food.food_id) !==
+                                Number(reference.food_id) &&
+
+                            String(food.cuisine || "").toLowerCase() ===
+                                String(reference.cuisine || "").toLowerCase()
+                        ).slice(0, 6);
+
+                        if (!list.length) {
+
+                            list = available
+                                .filter(food =>
+                                    Number(food.food_id) !==
+                                    Number(reference.food_id)
+                                )
+                                .slice(0, 6);
+
+                        }
+
+                        heading = `🍜 Dishes Similar to ${reference.name}`;
+
+                    }
+
+                    break;
+                }
+
+                // HIDDEN GEMS
+
+                case "gems":
+
+                    heading = "💎 Hidden Gems";
+
+                    list = [...available]
+                        .filter(food => Number(food.rating || 0) > 0)
+                        .sort((a, b) =>
+                            Number(a.rating || 0) -
+                            Number(b.rating || 0)
+                        )
+                        .slice(0, 6);
+
+                    break;
+
+            }
+
+            showFeatureFoods(
+                discoveryResults,
+                heading,
+                list,
+                "No matching food items available right now."
+            );
+
+            discoveryResults.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
+
+        });
+
+    });
+
+}
+
+// =====================================================
+// BUTTONS INSIDE MOOD AND DISCOVERY RESULTS
+// =====================================================
+
+[moodResults, discoveryResults]
+    .filter(Boolean)
+    .forEach(container => {
+
+        container.addEventListener("click", event => {
+
+            const button = event.target.closest("button[data-action]");
+
+            if (!button) return;
+
+            const id = Number(button.dataset.id);
+
+            if (button.dataset.action === "details") {
+                showDetails(id);
+            }
+
+            if (button.dataset.action === "order") {
+                orderFood(id);
+            }
+
+        });
+
+    });
+
+// =====================================================
+// DELIVERY PARTNER RANKING
+// =====================================================
+
+if (rankDeliveryBtn && deliveryRankingResults) {
+
+    rankDeliveryBtn.addEventListener("click", () => {
+
+        const partners = [
+
+            {
+                partner_id: 1,
+                distance: 2,
+                eta: 15,
+                workload: 1,
+                available: true
+            },
+
+            {
+                partner_id: 2,
+                distance: 4,
+                eta: 20,
+                workload: 2,
+                available: true
+            },
+
+            {
+                partner_id: 3,
+                distance: 3,
+                eta: 18,
+                workload: 4,
+                available: true
+            },
+
+            {
+                partner_id: 4,
+                distance: 1,
+                eta: 10,
+                workload: 0,
+                available: false
+            }
+
+        ];
+
+        rankDeliveryBtn.disabled = true;
+        rankDeliveryBtn.textContent = "RANKING PARTNERS...";
+
+        const ranked = partners
+
+            .filter(partner => partner.available)
+
+            .map(partner => ({
+
+                ...partner,
+
+                score: Math.max(
+                    0,
+                    100 -
+                    partner.distance * 8 -
+                    partner.eta * 1.5 -
+                    partner.workload * 5
+                )
+
+            }))
+
+            .sort((a, b) => b.score - a.score);
+
+        deliveryRankingResults.innerHTML = `
+
+            <p class="delivery-demo-note">
+                Demo ranking using sample partner data.
+            </p>
+
+            <div class="delivery-partner-grid">
+
+                ${ranked.map((partner, index) => `
+
+                    <article class="delivery-partner-card">
+
+                        <span class="partner-rank">
+                            RANK ${index + 1}
+                        </span>
+
+                        <h3>
+                            🚴 Delivery Partner #${partner.partner_id}
+                        </h3>
+
+                        <p>
+                            📍 Distance: ${partner.distance} km
+                        </p>
+
+                        <p>
+                            ⏱ Estimated arrival: ${partner.eta} min
+                        </p>
+
+                        <p>
+                            📦 Current workload: ${partner.workload}
+                        </p>
+
+                        <strong class="partner-score">
+                            Score: ${partner.score.toFixed(1)}/100
+                        </strong>
+
+                    </article>
+
+                `).join("")}
+
+            </div>
+        `;
+
+        rankDeliveryBtn.disabled = false;
+        rankDeliveryBtn.textContent = "RANK DELIVERY PARTNERS";
+
+    });
+
 }
