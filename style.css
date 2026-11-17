@@ -1838,24 +1838,48 @@ body {
 @media (max-width: 600px) {
 
     .navbar {
-        height: 70px;
-        padding: 0 5%;
-    }
+   height: 72px;
+    padding: 0 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
     .logo {
-        font-size: 21px;
-    }
+          font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    text-decoration: none;
+    color: #25211e;
+}
+
 
     .nav-links {
-        gap: 12px;
-    }
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+.nav-links a {
+     text-decoration: none;
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
 
-    .nav-links a {
-        font-size: 11px;
-    }
+.nav-links a:hover {
+    color: var(--orange);
+}
+
 
     .nav-cta {
-        display: none;
+           padding: 13px 22px;
+    background: var(--dark);
+    color: white;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
     }
 
     .hero {

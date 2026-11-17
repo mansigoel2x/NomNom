@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 //     __ _____ _____ _____
 //  __|  |   __|     |   | |  JSON for Modern C++
 // |  |  |__   |  |  | | | |  version 3.12.0
@@ -6,36 +5,6 @@
 //
 // SPDX-FileCopyrightText: 2013 - 2025 Niels Lohmann <https://nlohmann.me>
 // SPDX-License-Identifier: MIT
-=======
-/*
-    __ _____ _____ _____
- __|  |   __|     |   | |  JSON for Modern C++
-|  |  |__   |  |  | | | |  version 3.10.5
-|_____|_____|_____|_|___|  https://github.com/nlohmann/json
-
-Licensed under the MIT License <http://opensource.org/licenses/MIT>.
-SPDX-License-Identifier: MIT
-Copyright (c) 2013-2022 Niels Lohmann <http://nlohmann.me>.
-
-Permission is hereby  granted, free of charge, to any  person obtaining a copy
-of this software and associated  documentation files (the "Software"), to deal
-in the Software  without restriction, including without  limitation the rights
-to  use, copy,  modify, merge,  publish, distribute,  sublicense, and/or  sell
-copies  of  the Software,  and  to  permit persons  to  whom  the Software  is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE  IS PROVIDED "AS  IS", WITHOUT WARRANTY  OF ANY KIND,  EXPRESS OR
-IMPLIED,  INCLUDING BUT  NOT  LIMITED TO  THE  WARRANTIES OF  MERCHANTABILITY,
-FITNESS FOR  A PARTICULAR PURPOSE AND  NONINFRINGEMENT. IN NO EVENT  SHALL THE
-AUTHORS  OR COPYRIGHT  HOLDERS  BE  LIABLE FOR  ANY  CLAIM,  DAMAGES OR  OTHER
-LIABILITY, WHETHER IN AN ACTION OF  CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE  OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-*/
->>>>>>> origin/backend-mansi
 
 /****************************************************************************\
  * Note on documentation: The source files contain links to the online      *
@@ -43,23 +12,12 @@ SOFTWARE.
  * contains the most recent documentation and should also be applicable to  *
  * previous versions; documentation for deprecated functions is not         *
  * removed, but marked deprecated. See "Generate documentation" section in  *
-<<<<<<< HEAD
  * file docs/README.md.                                                     *
-=======
- * file doc/README.md.                                                      *
->>>>>>> origin/backend-mansi
 \****************************************************************************/
 
 #ifndef INCLUDE_NLOHMANN_JSON_HPP_
 #define INCLUDE_NLOHMANN_JSON_HPP_
 
-<<<<<<< HEAD
-=======
-#define NLOHMANN_JSON_VERSION_MAJOR 3
-#define NLOHMANN_JSON_VERSION_MINOR 10
-#define NLOHMANN_JSON_VERSION_PATCH 5
-
->>>>>>> origin/backend-mansi
 #include <algorithm> // all_of, find, for_each
 #include <cstddef> // nullptr_t, ptrdiff_t, size_t
 #include <functional> // hash, less
@@ -69,16 +27,11 @@ SOFTWARE.
 #endif  // JSON_NO_IO
 #include <iterator> // random_access_iterator_tag
 #include <memory> // unique_ptr
-<<<<<<< HEAD
-=======
-#include <numeric> // accumulate
->>>>>>> origin/backend-mansi
 #include <string> // string, stoi, to_string
 #include <utility> // declval, forward, move, pair, swap
 #include <vector> // vector
 
 // #include <nlohmann/adl_serializer.hpp>
-<<<<<<< HEAD
 //     __ _____ _____ _____
 //  __|  |   __|     |   | |  JSON for Modern C++
 // |  |  |__   |  |  | | | |  version 3.12.0
@@ -213,14 +166,6 @@ SOFTWARE.
 // SPDX-FileCopyrightText: 2013 - 2025 Niels Lohmann <https://nlohmann.me>
 // SPDX-License-Identifier: MIT
 
-=======
-
-
-#include <type_traits>
-#include <utility>
-
-// #include <nlohmann/detail/conversions/from_json.hpp>
->>>>>>> origin/backend-mansi
 
 
 #include <algorithm> // transform
@@ -228,12 +173,9 @@ SOFTWARE.
 #include <forward_list> // forward_list
 #include <iterator> // inserter, front_inserter, end
 #include <map> // map
-<<<<<<< HEAD
 #ifdef JSON_HAS_CPP_17
     #include <optional> // optional
 #endif
-=======
->>>>>>> origin/backend-mansi
 #include <string> // string
 #include <tuple> // tuple, make_tuple
 #include <type_traits> // is_arithmetic, is_same, is_enum, underlying_type, is_convertible
@@ -242,7 +184,6 @@ SOFTWARE.
 #include <valarray> // valarray
 
 // #include <nlohmann/detail/exceptions.hpp>
-<<<<<<< HEAD
 //     __ _____ _____ _____
 //  __|  |   __|     |   | |  JSON for Modern C++
 // |  |  |__   |  |  | | | |  version 3.12.0
@@ -258,17 +199,11 @@ SOFTWARE.
 #if JSON_DIAGNOSTICS
     #include <numeric> // accumulate
 #endif
-=======
-
-
-#include <exception> // exception
->>>>>>> origin/backend-mansi
 #include <stdexcept> // runtime_error
 #include <string> // to_string
 #include <vector> // vector
 
 // #include <nlohmann/detail/value_t.hpp>
-<<<<<<< HEAD
 //     __ _____ _____ _____
 //  __|  |   __|     |   | |  JSON for Modern C++
 // |  |  |__   |  |  | | | |  version 3.12.0
@@ -277,8 +212,6 @@ SOFTWARE.
 // SPDX-FileCopyrightText: 2013 - 2025 Niels Lohmann <https://nlohmann.me>
 // SPDX-License-Identifier: MIT
 
-=======
->>>>>>> origin/backend-mansi
 
 
 #include <array> // array
@@ -286,7 +219,6 @@ SOFTWARE.
 #include <cstdint> // uint8_t
 #include <string> // string
 
-<<<<<<< HEAD
 // #include <nlohmann/detail/macro_scope.hpp>
 //     __ _____ _____ _____
 //  __|  |   __|     |   | |  JSON for Modern C++
@@ -411,104 +343,6 @@ NLOHMANN_JSON_NAMESPACE_END
 
 /* Hedley - https://nemequ.github.io/hedley
  * Created by Evan Nemerson <evan@nemerson.com>
-=======
-namespace nlohmann
-{
-namespace detail
-{
-///////////////////////////
-// JSON type enumeration //
-///////////////////////////
-
-/*!
-@brief the JSON type enumeration
-
-This enumeration collects the different JSON types. It is internally used to
-distinguish the stored values, and the functions @ref basic_json::is_null(),
-@ref basic_json::is_object(), @ref basic_json::is_array(),
-@ref basic_json::is_string(), @ref basic_json::is_boolean(),
-@ref basic_json::is_number() (with @ref basic_json::is_number_integer(),
-@ref basic_json::is_number_unsigned(), and @ref basic_json::is_number_float()),
-@ref basic_json::is_discarded(), @ref basic_json::is_primitive(), and
-@ref basic_json::is_structured() rely on it.
-
-@note There are three enumeration entries (number_integer, number_unsigned, and
-number_float), because the library distinguishes these three types for numbers:
-@ref basic_json::number_unsigned_t is used for unsigned integers,
-@ref basic_json::number_integer_t is used for signed integers, and
-@ref basic_json::number_float_t is used for floating-point numbers or to
-approximate integers which do not fit in the limits of their respective type.
-
-@sa see @ref basic_json::basic_json(const value_t value_type) -- create a JSON
-value with the default value for a given type
-
-@since version 1.0.0
-*/
-enum class value_t : std::uint8_t
-{
-    null,             ///< null value
-    object,           ///< object (unordered set of name/value pairs)
-    array,            ///< array (ordered collection of values)
-    string,           ///< string value
-    boolean,          ///< boolean value
-    number_integer,   ///< number value (signed integer)
-    number_unsigned,  ///< number value (unsigned integer)
-    number_float,     ///< number value (floating-point)
-    binary,           ///< binary array (ordered collection of bytes)
-    discarded         ///< discarded by the parser callback function
-};
-
-/*!
-@brief comparison operator for JSON types
-
-Returns an ordering that is similar to Python:
-- order: null < boolean < number < object < array < string < binary
-- furthermore, each type is not smaller than itself
-- discarded values are not comparable
-- binary is represented as a b"" string in python and directly comparable to a
-  string; however, making a binary array directly comparable with a string would
-  be surprising behavior in a JSON file.
-
-@since version 1.0.0
-*/
-inline bool operator<(const value_t lhs, const value_t rhs) noexcept
-{
-    static constexpr std::array<std::uint8_t, 9> order = {{
-            0 /* null */, 3 /* object */, 4 /* array */, 5 /* string */,
-            1 /* boolean */, 2 /* integer */, 2 /* unsigned */, 2 /* float */,
-            6 /* binary */
-        }
-    };
-
-    const auto l_index = static_cast<std::size_t>(lhs);
-    const auto r_index = static_cast<std::size_t>(rhs);
-    return l_index < order.size() && r_index < order.size() && order[l_index] < order[r_index];
-}
-}  // namespace detail
-}  // namespace nlohmann
-
-// #include <nlohmann/detail/string_escape.hpp>
-
-
-#include <string>
-// #include <nlohmann/detail/macro_scope.hpp>
-
-
-#include <utility> // declval, pair
-// #include <nlohmann/thirdparty/hedley/hedley.hpp>
-
-
-/* Hedley - https://nemequ.github.io/hedley
- * Created by Evan Nemerson <evan@nemerson.com>
- *
- * To the extent possible under law, the author(s) have dedicated all
- * copyright and related and neighboring rights to this software to
- * the public domain worldwide. This software is distributed without
- * any warranty.
- *
- * For details, see <http://creativecommons.org/publicdomain/zero/1.0/>.
- * SPDX-License-Identifier: CC0-1.0
->>>>>>> origin/backend-mansi
  */
 
 #if !defined(JSON_HEDLEY_VERSION) || (JSON_HEDLEY_VERSION < 15)
@@ -2542,7 +2376,6 @@ JSON_HEDLEY_DIAGNOSTIC_POP
 
 #endif /* !defined(JSON_HEDLEY_VERSION) || (JSON_HEDLEY_VERSION < X) */
 
-<<<<<<< HEAD
 
 // This file contains all internal macro definitions (except those affecting ABI)
 // You MUST include macro_unscope.hpp at the end of json.hpp to undef all of them
@@ -2550,89 +2383,6 @@ JSON_HEDLEY_DIAGNOSTIC_POP
 // #include <nlohmann/detail/abi_macros.hpp>
 
 
-=======
-// #include <nlohmann/detail/meta/detected.hpp>
-
-
-#include <type_traits>
-
-// #include <nlohmann/detail/meta/void_t.hpp>
-
-
-namespace nlohmann
-{
-namespace detail
-{
-template<typename ...Ts> struct make_void
-{
-    using type = void;
-};
-template<typename ...Ts> using void_t = typename make_void<Ts...>::type;
-} // namespace detail
-}  // namespace nlohmann
-
-
-// https://en.cppreference.com/w/cpp/experimental/is_detected
-namespace nlohmann
-{
-namespace detail
-{
-struct nonesuch
-{
-    nonesuch() = delete;
-    ~nonesuch() = delete;
-    nonesuch(nonesuch const&) = delete;
-    nonesuch(nonesuch const&&) = delete;
-    void operator=(nonesuch const&) = delete;
-    void operator=(nonesuch&&) = delete;
-};
-
-template<class Default,
-         class AlwaysVoid,
-         template<class...> class Op,
-         class... Args>
-struct detector
-{
-    using value_t = std::false_type;
-    using type = Default;
-};
-
-template<class Default, template<class...> class Op, class... Args>
-struct detector<Default, void_t<Op<Args...>>, Op, Args...>
-{
-    using value_t = std::true_type;
-    using type = Op<Args...>;
-};
-
-template<template<class...> class Op, class... Args>
-using is_detected = typename detector<nonesuch, void, Op, Args...>::value_t;
-
-template<template<class...> class Op, class... Args>
-struct is_detected_lazy : is_detected<Op, Args...> { };
-
-template<template<class...> class Op, class... Args>
-using detected_t = typename detector<nonesuch, void, Op, Args...>::type;
-
-template<class Default, template<class...> class Op, class... Args>
-using detected_or = detector<Default, void, Op, Args...>;
-
-template<class Default, template<class...> class Op, class... Args>
-using detected_or_t = typename detected_or<Default, Op, Args...>::type;
-
-template<class Expected, template<class...> class Op, class... Args>
-using is_detected_exact = std::is_same<Expected, detected_t<Op, Args...>>;
-
-template<class To, template<class...> class Op, class... Args>
-using is_detected_convertible =
-    std::is_convertible<detected_t<Op, Args...>, To>;
-}  // namespace detail
-}  // namespace nlohmann
-
-
-// This file contains all internal macro definitions
-// You MUST include macro_unscope.hpp at the end of json.hpp to undef all of them
-
->>>>>>> origin/backend-mansi
 // exclude unsupported compilers
 #if !defined(JSON_SKIP_UNSUPPORTED_COMPILER_CHECK)
     #if defined(__clang__)
@@ -2648,7 +2398,6 @@ using is_detected_convertible =
 
 // C++ language standard detection
 // if the user manually specified the used c++ version this is skipped
-<<<<<<< HEAD
 #if !defined(JSON_HAS_CPP_23) && !defined(JSON_HAS_CPP_20) && !defined(JSON_HAS_CPP_17) && !defined(JSON_HAS_CPP_14) && !defined(JSON_HAS_CPP_11)
     #if (defined(__cplusplus) && __cplusplus > 202002L) || (defined(_MSVC_LANG) && _MSVC_LANG > 202002L)
         #define JSON_HAS_CPP_23
@@ -2663,32 +2412,18 @@ using is_detected_convertible =
         #define JSON_HAS_CPP_17
         #define JSON_HAS_CPP_14
     #elif (defined(__cplusplus) && __cplusplus > 201103L) || (defined(_HAS_CXX14) && _HAS_CXX14 == 1)
-=======
-#if !defined(JSON_HAS_CPP_20) && !defined(JSON_HAS_CPP_17) && !defined(JSON_HAS_CPP_14) && !defined(JSON_HAS_CPP_11)
-    #if (defined(__cplusplus) && __cplusplus >= 202002L) || (defined(_MSVC_LANG) && _MSVC_LANG >= 202002L)
-        #define JSON_HAS_CPP_20
-        #define JSON_HAS_CPP_17
-        #define JSON_HAS_CPP_14
-    #elif (defined(__cplusplus) && __cplusplus >= 201703L) || (defined(_HAS_CXX17) && _HAS_CXX17 == 1) // fix for issue #464
-        #define JSON_HAS_CPP_17
-        #define JSON_HAS_CPP_14
-    #elif (defined(__cplusplus) && __cplusplus >= 201402L) || (defined(_HAS_CXX14) && _HAS_CXX14 == 1)
->>>>>>> origin/backend-mansi
         #define JSON_HAS_CPP_14
     #endif
     // the cpp 11 flag is always specified because it is the minimal required version
     #define JSON_HAS_CPP_11
 #endif
 
-<<<<<<< HEAD
 #ifdef __has_include
     #if __has_include(<version>)
         #include <version>
     #endif
 #endif
 
-=======
->>>>>>> origin/backend-mansi
 #if !defined(JSON_HAS_FILESYSTEM) && !defined(JSON_HAS_EXPERIMENTAL_FILESYSTEM)
     #ifdef JSON_HAS_CPP_17
         #if defined(__cpp_lib_filesystem)
@@ -2722,11 +2457,7 @@ using is_detected_convertible =
         #endif
 
         // no filesystem support before MSVC 19.14: https://en.cppreference.com/w/cpp/compiler_support
-<<<<<<< HEAD
         #if defined(_MSC_VER) && _MSC_VER < 1914
-=======
-        #if defined(_MSC_VER) && _MSC_VER < 1940
->>>>>>> origin/backend-mansi
             #undef JSON_HAS_FILESYSTEM
             #undef JSON_HAS_EXPERIMENTAL_FILESYSTEM
         #endif
@@ -2753,7 +2484,6 @@ using is_detected_convertible =
     #define JSON_HAS_FILESYSTEM 0
 #endif
 
-<<<<<<< HEAD
 #ifndef JSON_HAS_THREE_WAY_COMPARISON
     #if defined(__cpp_impl_three_way_comparison) && __cpp_impl_three_way_comparison >= 201907L \
         && defined(__cpp_lib_three_way_comparison) && __cpp_lib_three_way_comparison >= 201907L
@@ -2794,8 +2524,6 @@ using is_detected_convertible =
     #define JSON_NO_UNIQUE_ADDRESS
 #endif
 
-=======
->>>>>>> origin/backend-mansi
 // disable documentation warnings on clang
 #if defined(__clang__)
     #pragma clang diagnostic push
@@ -2859,13 +2587,9 @@ using is_detected_convertible =
     template<typename BasicJsonType>                                                            \
     inline void to_json(BasicJsonType& j, const ENUM_TYPE& e)                                   \
     {                                                                                           \
-<<<<<<< HEAD
         /* NOLINTNEXTLINE(modernize-type-traits) we use C++11 */                                \
         static_assert(std::is_enum<ENUM_TYPE>::value, #ENUM_TYPE " must be an enum!");          \
         /* NOLINTNEXTLINE(modernize-avoid-c-arrays) we don't want to depend on <array> */       \
-=======
-        static_assert(std::is_enum<ENUM_TYPE>::value, #ENUM_TYPE " must be an enum!");          \
->>>>>>> origin/backend-mansi
         static const std::pair<ENUM_TYPE, BasicJsonType> m[] = __VA_ARGS__;                     \
         auto it = std::find_if(std::begin(m), std::end(m),                                      \
                                [e](const std::pair<ENUM_TYPE, BasicJsonType>& ej_pair) -> bool  \
@@ -2877,13 +2601,9 @@ using is_detected_convertible =
     template<typename BasicJsonType>                                                            \
     inline void from_json(const BasicJsonType& j, ENUM_TYPE& e)                                 \
     {                                                                                           \
-<<<<<<< HEAD
         /* NOLINTNEXTLINE(modernize-type-traits) we use C++11 */                                \
         static_assert(std::is_enum<ENUM_TYPE>::value, #ENUM_TYPE " must be an enum!");          \
         /* NOLINTNEXTLINE(modernize-avoid-c-arrays) we don't want to depend on <array> */       \
-=======
-        static_assert(std::is_enum<ENUM_TYPE>::value, #ENUM_TYPE " must be an enum!");          \
->>>>>>> origin/backend-mansi
         static const std::pair<ENUM_TYPE, BasicJsonType> m[] = __VA_ARGS__;                     \
         auto it = std::find_if(std::begin(m), std::end(m),                                      \
                                [&j](const std::pair<ENUM_TYPE, BasicJsonType>& ej_pair) -> bool \
@@ -2903,21 +2623,13 @@ using is_detected_convertible =
              class NumberUnsignedType, class NumberFloatType,              \
              template<typename> class AllocatorType,                       \
              template<typename, typename = void> class JSONSerializer,     \
-<<<<<<< HEAD
              class BinaryType,                                             \
              class CustomBaseClass>
-=======
-             class BinaryType>
->>>>>>> origin/backend-mansi
 
 #define NLOHMANN_BASIC_JSON_TPL                                            \
     basic_json<ObjectType, ArrayType, StringType, BooleanType,             \
     NumberIntegerType, NumberUnsignedType, NumberFloatType,                \
-<<<<<<< HEAD
     AllocatorType, JSONSerializer, BinaryType, CustomBaseClass>
-=======
-    AllocatorType, JSONSerializer, BinaryType>
->>>>>>> origin/backend-mansi
 
 // Macros to simplify conversion from/to types
 
@@ -3054,16 +2766,12 @@ using is_detected_convertible =
 
 #define NLOHMANN_JSON_TO(v1) nlohmann_json_j[#v1] = nlohmann_json_t.v1;
 #define NLOHMANN_JSON_FROM(v1) nlohmann_json_j.at(#v1).get_to(nlohmann_json_t.v1);
-<<<<<<< HEAD
 #define NLOHMANN_JSON_FROM_WITH_DEFAULT(v1) nlohmann_json_t.v1 = !nlohmann_json_j.is_null() ? nlohmann_json_j.value(#v1, nlohmann_json_default_obj.v1) : nlohmann_json_default_obj.v1;
-=======
->>>>>>> origin/backend-mansi
 
 /*!
 @brief macro
 @def NLOHMANN_DEFINE_TYPE_INTRUSIVE
 @since version 3.9.0
-<<<<<<< HEAD
 @sa https://json.nlohmann.me/api/macros/nlohmann_define_type_intrusive/
 */
 #define NLOHMANN_DEFINE_TYPE_INTRUSIVE(Type, ...)  \
@@ -3093,18 +2801,11 @@ using is_detected_convertible =
 #define NLOHMANN_DEFINE_TYPE_INTRUSIVE_ONLY_SERIALIZE(Type, ...)  \
     template<typename BasicJsonType, nlohmann::detail::enable_if_t<nlohmann::detail::is_basic_json<BasicJsonType>::value, int> = 0> \
     friend void to_json(BasicJsonType& nlohmann_json_j, const Type& nlohmann_json_t) { NLOHMANN_JSON_EXPAND(NLOHMANN_JSON_PASTE(NLOHMANN_JSON_TO, __VA_ARGS__)) }
-=======
-*/
-#define NLOHMANN_DEFINE_TYPE_INTRUSIVE(Type, ...)  \
-    friend void to_json(nlohmann::json& nlohmann_json_j, const Type& nlohmann_json_t) { NLOHMANN_JSON_EXPAND(NLOHMANN_JSON_PASTE(NLOHMANN_JSON_TO, __VA_ARGS__)) } \
-    friend void from_json(const nlohmann::json& nlohmann_json_j, Type& nlohmann_json_t) { NLOHMANN_JSON_EXPAND(NLOHMANN_JSON_PASTE(NLOHMANN_JSON_FROM, __VA_ARGS__)) }
->>>>>>> origin/backend-mansi
 
 /*!
 @brief macro
 @def NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE
 @since version 3.9.0
-<<<<<<< HEAD
 @sa https://json.nlohmann.me/api/macros/nlohmann_define_type_non_intrusive/
 */
 #define NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Type, ...)  \
@@ -3205,16 +2906,6 @@ using is_detected_convertible =
 
 // inspired from https://stackoverflow.com/a/26745591
 // allows calling any std function as if (e.g., with begin):
-=======
-*/
-#define NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Type, ...)  \
-    inline void to_json(nlohmann::json& nlohmann_json_j, const Type& nlohmann_json_t) { NLOHMANN_JSON_EXPAND(NLOHMANN_JSON_PASTE(NLOHMANN_JSON_TO, __VA_ARGS__)) } \
-    inline void from_json(const nlohmann::json& nlohmann_json_j, Type& nlohmann_json_t) { NLOHMANN_JSON_EXPAND(NLOHMANN_JSON_PASTE(NLOHMANN_JSON_FROM, __VA_ARGS__)) }
-
-
-// inspired from https://stackoverflow.com/a/26745591
-// allows to call any std function as if (e.g. with begin):
->>>>>>> origin/backend-mansi
 // using std::begin; begin(x);
 //
 // it allows using the detected idiom to retrieve the return type
@@ -3261,7 +2952,6 @@ using is_detected_convertible =
     #define JSON_EXPLICIT explicit
 #endif
 
-<<<<<<< HEAD
 #ifndef JSON_DISABLE_ENUM_SERIALIZATION
     #define JSON_DISABLE_ENUM_SERIALIZATION 0
 #endif
@@ -3388,15 +3078,6 @@ NLOHMANN_JSON_NAMESPACE_END
 
 
 NLOHMANN_JSON_NAMESPACE_BEGIN
-=======
-#ifndef JSON_DIAGNOSTICS
-    #define JSON_DIAGNOSTICS 0
-#endif
-
-
-namespace nlohmann
-{
->>>>>>> origin/backend-mansi
 namespace detail
 {
 
@@ -3413,7 +3094,6 @@ enforced with an assertion.**
 
 @since version 2.0.0
 */
-<<<<<<< HEAD
 template<typename StringType>
 inline void replace_substring(StringType& s, const StringType& f,
                               const StringType& t)
@@ -3421,14 +3101,6 @@ inline void replace_substring(StringType& s, const StringType& f,
     JSON_ASSERT(!f.empty());
     for (auto pos = s.find(f);                // find first occurrence of f
             pos != StringType::npos;          // make sure f was found
-=======
-inline void replace_substring(std::string& s, const std::string& f,
-                              const std::string& t)
-{
-    JSON_ASSERT(!f.empty());
-    for (auto pos = s.find(f);                // find first occurrence of f
-            pos != std::string::npos;         // make sure f was found
->>>>>>> origin/backend-mansi
             s.replace(pos, f.size(), t),      // replace with t, and
             pos = s.find(f, pos + t.size()))  // find next occurrence of f
     {}
@@ -3441,18 +3113,11 @@ inline void replace_substring(std::string& s, const std::string& f,
  *
  * Note the order of escaping "~" to "~0" and "/" to "~1" is important.
  */
-<<<<<<< HEAD
 template<typename StringType>
 inline StringType escape(StringType s)
 {
     replace_substring(s, StringType{"~"}, StringType{"~0"});
     replace_substring(s, StringType{"/"}, StringType{"~1"});
-=======
-inline std::string escape(std::string s)
-{
-    replace_substring(s, "~", "~0");
-    replace_substring(s, "/", "~1");
->>>>>>> origin/backend-mansi
     return s;
 }
 
@@ -3463,7 +3128,6 @@ inline std::string escape(std::string s)
  *
  * Note the order of escaping "~1" to "/" and "~0" to "~" is important.
  */
-<<<<<<< HEAD
 template<typename StringType>
 static void unescape(StringType& s)
 {
@@ -3483,23 +3147,10 @@ NLOHMANN_JSON_NAMESPACE_END
 // SPDX-FileCopyrightText: 2013 - 2025 Niels Lohmann <https://nlohmann.me>
 // SPDX-License-Identifier: MIT
 
-=======
-static void unescape(std::string& s)
-{
-    replace_substring(s, "~1", "/");
-    replace_substring(s, "~0", "~");
-}
-
-} // namespace detail
-} // namespace nlohmann
-
-// #include <nlohmann/detail/input/position_t.hpp>
->>>>>>> origin/backend-mansi
 
 
 #include <cstddef> // size_t
 
-<<<<<<< HEAD
 // #include <nlohmann/detail/abi_macros.hpp>
 
 
@@ -3507,12 +3158,6 @@ NLOHMANN_JSON_NAMESPACE_BEGIN
 namespace detail
 {
 
-=======
-namespace nlohmann
-{
-namespace detail
-{
->>>>>>> origin/backend-mansi
 /// struct to capture the start position of the current token
 struct position_t
 {
@@ -3530,246 +3175,12 @@ struct position_t
     }
 };
 
-<<<<<<< HEAD
 }  // namespace detail
 NLOHMANN_JSON_NAMESPACE_END
-=======
-} // namespace detail
-} // namespace nlohmann
-
-// #include <nlohmann/detail/macro_scope.hpp>
-
-
-namespace nlohmann
-{
-namespace detail
-{
-////////////////
-// exceptions //
-////////////////
-
-/// @brief general exception of the @ref basic_json class
-/// @sa https://json.nlohmann.me/api/basic_json/exception/
-class exception : public std::exception
-{
-  public:
-    /// returns the explanatory string
-    const char* what() const noexcept override
-    {
-        return m.what();
-    }
-
-    /// the id of the exception
-    const int id; // NOLINT(cppcoreguidelines-non-private-member-variables-in-classes)
-
-  protected:
-    JSON_HEDLEY_NON_NULL(3)
-    exception(int id_, const char* what_arg) : id(id_), m(what_arg) {} // NOLINT(bugprone-throw-keyword-missing)
-
-    static std::string name(const std::string& ename, int id_)
-    {
-        return "[json.exception." + ename + "." + std::to_string(id_) + "] ";
-    }
-
-    template<typename BasicJsonType>
-    static std::string diagnostics(const BasicJsonType& leaf_element)
-    {
-#if JSON_DIAGNOSTICS
-        std::vector<std::string> tokens;
-        for (const auto* current = &leaf_element; current->m_parent != nullptr; current = current->m_parent)
-        {
-            switch (current->m_parent->type())
-            {
-                case value_t::array:
-                {
-                    for (std::size_t i = 0; i < current->m_parent->m_value.array->size(); ++i)
-                    {
-                        if (&current->m_parent->m_value.array->operator[](i) == current)
-                        {
-                            tokens.emplace_back(std::to_string(i));
-                            break;
-                        }
-                    }
-                    break;
-                }
-
-                case value_t::object:
-                {
-                    for (const auto& element : *current->m_parent->m_value.object)
-                    {
-                        if (&element.second == current)
-                        {
-                            tokens.emplace_back(element.first.c_str());
-                            break;
-                        }
-                    }
-                    break;
-                }
-
-                case value_t::null: // LCOV_EXCL_LINE
-                case value_t::string: // LCOV_EXCL_LINE
-                case value_t::boolean: // LCOV_EXCL_LINE
-                case value_t::number_integer: // LCOV_EXCL_LINE
-                case value_t::number_unsigned: // LCOV_EXCL_LINE
-                case value_t::number_float: // LCOV_EXCL_LINE
-                case value_t::binary: // LCOV_EXCL_LINE
-                case value_t::discarded: // LCOV_EXCL_LINE
-                default:   // LCOV_EXCL_LINE
-                    break; // LCOV_EXCL_LINE
-            }
-        }
-
-        if (tokens.empty())
-        {
-            return "";
-        }
-
-        return "(" + std::accumulate(tokens.rbegin(), tokens.rend(), std::string{},
-                                     [](const std::string & a, const std::string & b)
-        {
-            return a + "/" + detail::escape(b);
-        }) + ") ";
-#else
-        static_cast<void>(leaf_element);
-        return "";
-#endif
-    }
-
-  private:
-    /// an exception object as storage for error messages
-    std::runtime_error m;
-};
-
-/// @brief exception indicating a parse error
-/// @sa https://json.nlohmann.me/api/basic_json/parse_error/
-class parse_error : public exception
-{
-  public:
-    /*!
-    @brief create a parse error exception
-    @param[in] id_       the id of the exception
-    @param[in] pos       the position where the error occurred (or with
-                         chars_read_total=0 if the position cannot be
-                         determined)
-    @param[in] what_arg  the explanatory string
-    @return parse_error object
-    */
-    template<typename BasicJsonType>
-    static parse_error create(int id_, const position_t& pos, const std::string& what_arg, const BasicJsonType& context)
-    {
-        std::string w = exception::name("parse_error", id_) + "parse error" +
-                        position_string(pos) + ": " + exception::diagnostics(context) + what_arg;
-        return {id_, pos.chars_read_total, w.c_str()};
-    }
-
-    template<typename BasicJsonType>
-    static parse_error create(int id_, std::size_t byte_, const std::string& what_arg, const BasicJsonType& context)
-    {
-        std::string w = exception::name("parse_error", id_) + "parse error" +
-                        (byte_ != 0 ? (" at byte " + std::to_string(byte_)) : "") +
-                        ": " + exception::diagnostics(context) + what_arg;
-        return {id_, byte_, w.c_str()};
-    }
-
-    /*!
-    @brief byte index of the parse error
-
-    The byte index of the last read character in the input file.
-
-    @note For an input with n bytes, 1 is the index of the first character and
-          n+1 is the index of the terminating null byte or the end of file.
-          This also holds true when reading a byte vector (CBOR or MessagePack).
-    */
-    const std::size_t byte;
-
-  private:
-    parse_error(int id_, std::size_t byte_, const char* what_arg)
-        : exception(id_, what_arg), byte(byte_) {}
-
-    static std::string position_string(const position_t& pos)
-    {
-        return " at line " + std::to_string(pos.lines_read + 1) +
-               ", column " + std::to_string(pos.chars_read_current_line);
-    }
-};
-
-/// @brief exception indicating errors with iterators
-/// @sa https://json.nlohmann.me/api/basic_json/invalid_iterator/
-class invalid_iterator : public exception
-{
-  public:
-    template<typename BasicJsonType>
-    static invalid_iterator create(int id_, const std::string& what_arg, const BasicJsonType& context)
-    {
-        std::string w = exception::name("invalid_iterator", id_) + exception::diagnostics(context) + what_arg;
-        return {id_, w.c_str()};
-    }
-
-  private:
-    JSON_HEDLEY_NON_NULL(3)
-    invalid_iterator(int id_, const char* what_arg)
-        : exception(id_, what_arg) {}
-};
-
-/// @brief exception indicating executing a member function with a wrong type
-/// @sa https://json.nlohmann.me/api/basic_json/type_error/
-class type_error : public exception
-{
-  public:
-    template<typename BasicJsonType>
-    static type_error create(int id_, const std::string& what_arg, const BasicJsonType& context)
-    {
-        std::string w = exception::name("type_error", id_) + exception::diagnostics(context) + what_arg;
-        return {id_, w.c_str()};
-    }
-
-  private:
-    JSON_HEDLEY_NON_NULL(3)
-    type_error(int id_, const char* what_arg) : exception(id_, what_arg) {}
-};
-
-/// @brief exception indicating access out of the defined range
-/// @sa https://json.nlohmann.me/api/basic_json/out_of_range/
-class out_of_range : public exception
-{
-  public:
-    template<typename BasicJsonType>
-    static out_of_range create(int id_, const std::string& what_arg, const BasicJsonType& context)
-    {
-        std::string w = exception::name("out_of_range", id_) + exception::diagnostics(context) + what_arg;
-        return {id_, w.c_str()};
-    }
-
-  private:
-    JSON_HEDLEY_NON_NULL(3)
-    out_of_range(int id_, const char* what_arg) : exception(id_, what_arg) {}
-};
-
-/// @brief exception indicating other library errors
-/// @sa https://json.nlohmann.me/api/basic_json/other_error/
-class other_error : public exception
-{
-  public:
-    template<typename BasicJsonType>
-    static other_error create(int id_, const std::string& what_arg, const BasicJsonType& context)
-    {
-        std::string w = exception::name("other_error", id_) + exception::diagnostics(context) + what_arg;
-        return {id_, w.c_str()};
-    }
-
-  private:
-    JSON_HEDLEY_NON_NULL(3)
-    other_error(int id_, const char* what_arg) : exception(id_, what_arg) {}
-};
-
-}  // namespace detail
-}  // namespace nlohmann
->>>>>>> origin/backend-mansi
 
 // #include <nlohmann/detail/macro_scope.hpp>
 
 // #include <nlohmann/detail/meta/cpp_future.hpp>
-<<<<<<< HEAD
 //     __ _____ _____ _____
 //  __|  |   __|     |   | |  JSON for Modern C++
 // |  |  |__   |  |  | | | |  version 3.12.0
@@ -3782,10 +3193,6 @@ class other_error : public exception
 
 
 #include <array> // array
-=======
-
-
->>>>>>> origin/backend-mansi
 #include <cstddef> // size_t
 #include <type_traits> // conditional, enable_if, false_type, integral_constant, is_constructible, is_integral, is_same, remove_cv, remove_reference, true_type
 #include <utility> // index_sequence, make_index_sequence, index_sequence_for
@@ -3793,12 +3200,7 @@ class other_error : public exception
 // #include <nlohmann/detail/macro_scope.hpp>
 
 
-<<<<<<< HEAD
 NLOHMANN_JSON_NAMESPACE_BEGIN
-=======
-namespace nlohmann
-{
->>>>>>> origin/backend-mansi
 namespace detail
 {
 
@@ -3935,7 +3337,6 @@ template<> struct priority_tag<0> {};
 template<typename T>
 struct static_const
 {
-<<<<<<< HEAD
     static JSON_INLINE_VARIABLE constexpr T value{};
 };
 
@@ -3979,66 +3380,21 @@ NLOHMANN_JSON_NAMESPACE_END
 // SPDX-FileCopyrightText: 2013 - 2025 Niels Lohmann <https://nlohmann.me>
 // SPDX-License-Identifier: MIT
 
-=======
-    static constexpr T value{};
-};
-
-template<typename T>
-constexpr T static_const<T>::value; // NOLINT(readability-redundant-declaration)
-
-}  // namespace detail
-}  // namespace nlohmann
-
-// #include <nlohmann/detail/meta/identity_tag.hpp>
-
-
-namespace nlohmann
-{
-namespace detail
-{
-// dispatching helper struct
-template <class T> struct identity_tag {};
-}  // namespace detail
-}  // namespace nlohmann
-
-// #include <nlohmann/detail/meta/type_traits.hpp>
-
-
-#include <limits> // numeric_limits
-#include <type_traits> // false_type, is_constructible, is_integral, is_same, true_type
-#include <utility> // declval
-#include <tuple> // tuple
-
-// #include <nlohmann/detail/macro_scope.hpp>
-
-
-// #include <nlohmann/detail/iterators/iterator_traits.hpp>
->>>>>>> origin/backend-mansi
 
 
 #include <iterator> // random_access_iterator_tag
 
-<<<<<<< HEAD
 // #include <nlohmann/detail/abi_macros.hpp>
 
-=======
->>>>>>> origin/backend-mansi
 // #include <nlohmann/detail/meta/void_t.hpp>
 
 // #include <nlohmann/detail/meta/cpp_future.hpp>
 
 
-<<<<<<< HEAD
 NLOHMANN_JSON_NAMESPACE_BEGIN
 namespace detail
 {
 
-=======
-namespace nlohmann
-{
-namespace detail
-{
->>>>>>> origin/backend-mansi
 template<typename It, typename = void>
 struct iterator_types {};
 
@@ -4064,11 +3420,7 @@ struct iterator_traits
 
 template<typename T>
 struct iterator_traits < T, enable_if_t < !std::is_pointer<T>::value >>
-<<<<<<< HEAD
     : iterator_types<T>
-=======
-            : iterator_types<T>
->>>>>>> origin/backend-mansi
 {
 };
 
@@ -4081,7 +3433,6 @@ struct iterator_traits<T*, enable_if_t<std::is_object<T>::value>>
     using pointer = T*;
     using reference = T&;
 };
-<<<<<<< HEAD
 
 }  // namespace detail
 NLOHMANN_JSON_NAMESPACE_END
@@ -4097,18 +3448,11 @@ NLOHMANN_JSON_NAMESPACE_END
 // SPDX-FileCopyrightText: 2013 - 2025 Niels Lohmann <https://nlohmann.me>
 // SPDX-License-Identifier: MIT
 
-=======
-} // namespace detail
-} // namespace nlohmann
-
-// #include <nlohmann/detail/meta/call_std/begin.hpp>
->>>>>>> origin/backend-mansi
 
 
 // #include <nlohmann/detail/macro_scope.hpp>
 
 
-<<<<<<< HEAD
 NLOHMANN_JSON_NAMESPACE_BEGIN
 
 NLOHMANN_CAN_CALL_STD_FUNC_IMPL(begin);
@@ -4124,38 +3468,22 @@ NLOHMANN_JSON_NAMESPACE_END
 // SPDX-FileCopyrightText: 2013 - 2025 Niels Lohmann <https://nlohmann.me>
 // SPDX-License-Identifier: MIT
 
-=======
-namespace nlohmann
-{
-NLOHMANN_CAN_CALL_STD_FUNC_IMPL(begin);
-} // namespace nlohmann
-
-// #include <nlohmann/detail/meta/call_std/end.hpp>
->>>>>>> origin/backend-mansi
 
 
 // #include <nlohmann/detail/macro_scope.hpp>
 
 
-<<<<<<< HEAD
 NLOHMANN_JSON_NAMESPACE_BEGIN
 
 NLOHMANN_CAN_CALL_STD_FUNC_IMPL(end);
 
 NLOHMANN_JSON_NAMESPACE_END
-=======
-namespace nlohmann
-{
-NLOHMANN_CAN_CALL_STD_FUNC_IMPL(end);
-}  // namespace nlohmann
->>>>>>> origin/backend-mansi
 
 // #include <nlohmann/detail/meta/cpp_future.hpp>
 
 // #include <nlohmann/detail/meta/detected.hpp>
 
 // #include <nlohmann/json_fwd.hpp>
-<<<<<<< HEAD
 //     __ _____ _____ _____
 //  __|  |   __|     |   | |  JSON for Modern C++
 // |  |  |__   |  |  | | | |  version 3.12.0
@@ -4230,80 +3558,11 @@ NLOHMANN_CAN_CALL_STD_FUNC_IMPL(end);
     using ordered_json = basic_json<nlohmann::ordered_map>;
 
     NLOHMANN_JSON_NAMESPACE_END
-=======
-#ifndef INCLUDE_NLOHMANN_JSON_FWD_HPP_
-#define INCLUDE_NLOHMANN_JSON_FWD_HPP_
-
-#include <cstdint> // int64_t, uint64_t
-#include <map> // map
-#include <memory> // allocator
-#include <string> // string
-#include <vector> // vector
-
-/*!
-@brief namespace for Niels Lohmann
-@see https://github.com/nlohmann
-@since version 1.0.0
-*/
-namespace nlohmann
-{
-/*!
-@brief default JSONSerializer template argument
-
-This serializer ignores the template arguments and uses ADL
-([argument-dependent lookup](https://en.cppreference.com/w/cpp/language/adl))
-for serialization.
-*/
-template<typename T = void, typename SFINAE = void>
-struct adl_serializer;
-
-/// a class to store JSON values
-/// @sa https://json.nlohmann.me/api/basic_json/
-template<template<typename U, typename V, typename... Args> class ObjectType =
-         std::map,
-         template<typename U, typename... Args> class ArrayType = std::vector,
-         class StringType = std::string, class BooleanType = bool,
-         class NumberIntegerType = std::int64_t,
-         class NumberUnsignedType = std::uint64_t,
-         class NumberFloatType = double,
-         template<typename U> class AllocatorType = std::allocator,
-         template<typename T, typename SFINAE = void> class JSONSerializer =
-         adl_serializer,
-         class BinaryType = std::vector<std::uint8_t>>
-class basic_json;
-
-/// @brief JSON Pointer defines a string syntax for identifying a specific value within a JSON document
-/// @sa https://json.nlohmann.me/api/json_pointer/
-template<typename BasicJsonType>
-class json_pointer;
-
-/*!
-@brief default specialization
-@sa https://json.nlohmann.me/api/json/
-*/
-using json = basic_json<>;
-
-/// @brief a minimal map-like container that preserves insertion order
-/// @sa https://json.nlohmann.me/api/ordered_map/
-template<class Key, class T, class IgnoredLess, class Allocator>
-struct ordered_map;
-
-/// @brief specialization that maintains the insertion order of object keys
-/// @sa https://json.nlohmann.me/api/ordered_json/
-using ordered_json = basic_json<nlohmann::ordered_map>;
-
-}  // namespace nlohmann
->>>>>>> origin/backend-mansi
 
 #endif  // INCLUDE_NLOHMANN_JSON_FWD_HPP_
 
 
-<<<<<<< HEAD
 NLOHMANN_JSON_NAMESPACE_BEGIN
-=======
-namespace nlohmann
-{
->>>>>>> origin/backend-mansi
 /*!
 @brief detail namespace with internal helper functions
 
@@ -4314,10 +3573,7 @@ implementations of some @ref basic_json methods, and meta-programming helpers.
 */
 namespace detail
 {
-<<<<<<< HEAD
 
-=======
->>>>>>> origin/backend-mansi
 /////////////
 // helpers //
 /////////////
@@ -4336,7 +3592,6 @@ template<typename> struct is_basic_json : std::false_type {};
 NLOHMANN_BASIC_JSON_TPL_DECLARATION
 struct is_basic_json<NLOHMANN_BASIC_JSON_TPL> : std::true_type {};
 
-<<<<<<< HEAD
 // used by exceptions create() member functions
 // true_type for pointer to possibly cv-qualified basic_json or std::nullptr_t
 // false_type otherwise
@@ -4347,8 +3602,6 @@ struct is_basic_json_context :
     || std::is_same<BasicJsonContext, std::nullptr_t>::value >
 {};
 
-=======
->>>>>>> origin/backend-mansi
 //////////////////////
 // json_ref helpers //
 //////////////////////
@@ -4450,7 +3703,6 @@ struct has_to_json < BasicJsonType, T, enable_if_t < !is_basic_json<T>::value >>
         T>::value;
 };
 
-<<<<<<< HEAD
 template<typename T>
 using detect_key_compare = typename T::key_compare;
 
@@ -4526,8 +3778,6 @@ struct char_traits<signed char> : std::char_traits<char>
         return static_cast<int_type>(std::char_traits<char>::eof());
     }
 };
-=======
->>>>>>> origin/backend-mansi
 
 ///////////////////
 // is_ functions //
@@ -4535,17 +3785,10 @@ struct char_traits<signed char> : std::char_traits<char>
 
 // https://en.cppreference.com/w/cpp/types/conjunction
 template<class...> struct conjunction : std::true_type { };
-<<<<<<< HEAD
 template<class B> struct conjunction<B> : B { };
 template<class B, class... Bn>
 struct conjunction<B, Bn...>
 : std::conditional<static_cast<bool>(B::value), conjunction<Bn...>, B>::type {};
-=======
-template<class B1> struct conjunction<B1> : B1 { };
-template<class B1, class... Bn>
-struct conjunction<B1, Bn...>
-: std::conditional<bool(B1::value), conjunction<Bn...>, B1>::type {};
->>>>>>> origin/backend-mansi
 
 // https://en.cppreference.com/w/cpp/types/negation
 template<class B> struct negation : std::integral_constant < bool, !B::value > { };
@@ -4558,7 +3801,6 @@ struct is_default_constructible : std::is_default_constructible<T> {};
 
 template <typename T1, typename T2>
 struct is_default_constructible<std::pair<T1, T2>>
-<<<<<<< HEAD
     : conjunction<is_default_constructible<T1>, is_default_constructible<T2>> {};
 
 template <typename T1, typename T2>
@@ -4572,22 +3814,6 @@ struct is_default_constructible<std::tuple<Ts...>>
 template <typename... Ts>
 struct is_default_constructible<const std::tuple<Ts...>>
     : conjunction<is_default_constructible<Ts>...> {};
-=======
-            : conjunction<is_default_constructible<T1>, is_default_constructible<T2>> {};
-
-template <typename T1, typename T2>
-struct is_default_constructible<const std::pair<T1, T2>>
-            : conjunction<is_default_constructible<T1>, is_default_constructible<T2>> {};
-
-template <typename... Ts>
-struct is_default_constructible<std::tuple<Ts...>>
-            : conjunction<is_default_constructible<Ts>...> {};
-
-template <typename... Ts>
-struct is_default_constructible<const std::tuple<Ts...>>
-            : conjunction<is_default_constructible<Ts>...> {};
-
->>>>>>> origin/backend-mansi
 
 template <typename T, typename... Args>
 struct is_constructible : std::is_constructible<T, Args...> {};
@@ -4604,10 +3830,6 @@ struct is_constructible<std::tuple<Ts...>> : is_default_constructible<std::tuple
 template <typename... Ts>
 struct is_constructible<const std::tuple<Ts...>> : is_default_constructible<const std::tuple<Ts...>> {};
 
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/backend-mansi
 template<typename T, typename = void>
 struct is_iterator_traits : std::false_type {};
 
@@ -4728,7 +3950,6 @@ struct is_compatible_string_type
 template<typename BasicJsonType, typename ConstructibleStringType>
 struct is_constructible_string_type
 {
-<<<<<<< HEAD
     // launder type through decltype() to fix compilation failure on ICPC
 #ifdef __INTEL_COMPILER
     using laundered_type = decltype(std::declval<ConstructibleStringType>());
@@ -4741,11 +3962,6 @@ struct is_constructible_string_type
         is_constructible<laundered_type, typename BasicJsonType::string_t>,
         is_detected_exact<typename BasicJsonType::string_t::value_type,
         value_type_t, laundered_type >>::value;
-=======
-    static constexpr auto value =
-        is_constructible<ConstructibleStringType,
-        typename BasicJsonType::string_t>::value;
->>>>>>> origin/backend-mansi
 };
 
 template<typename BasicJsonType, typename CompatibleArrayType, typename = void>
@@ -4795,13 +4011,8 @@ is_detected<range_value_t, ConstructibleArrayType>::value&&
 // special case for types like std::filesystem::path whose iterator's value_type are themselves
 // c.f. https://github.com/nlohmann/json/pull/3073
 !std::is_same<ConstructibleArrayType, detected_t<range_value_t, ConstructibleArrayType>>::value&&
-<<<<<<< HEAD
 is_complete_type <
 detected_t<range_value_t, ConstructibleArrayType >>::value >>
-=======
-        is_complete_type <
-        detected_t<range_value_t, ConstructibleArrayType >>::value >>
->>>>>>> origin/backend-mansi
 {
     using value_type = range_value_t<ConstructibleArrayType>;
 
@@ -4868,7 +4079,6 @@ struct is_constructible_tuple : std::false_type {};
 template<typename T1, typename... Args>
 struct is_constructible_tuple<T1, std::tuple<Args...>> : conjunction<is_constructible<T1, Args>...> {};
 
-<<<<<<< HEAD
 template<typename BasicJsonType, typename T>
 struct is_json_iterator_of : std::false_type {};
 
@@ -4944,8 +4154,6 @@ using has_erase_with_key_type = typename std::conditional <
                                 std::true_type,
                                 std::false_type >::type;
 
-=======
->>>>>>> origin/backend-mansi
 // a naive helper to check if a type is an ordered_map (exploits the fact that
 // ordered_map inherits capacity() from std::vector)
 template <typename T>
@@ -4977,7 +4185,6 @@ T conditional_static_cast(U value)
     return value;
 }
 
-<<<<<<< HEAD
 template<typename... Types>
 using all_integral = conjunction<std::is_integral<Types>...>;
 
@@ -5606,15 +4813,10 @@ NLOHMANN_JSON_NAMESPACE_END
 // #include <nlohmann/detail/meta/type_traits.hpp>
 
 // #include <nlohmann/detail/string_concat.hpp>
-=======
-}  // namespace detail
-}  // namespace nlohmann
->>>>>>> origin/backend-mansi
 
 // #include <nlohmann/detail/value_t.hpp>
 
 
-<<<<<<< HEAD
 NLOHMANN_JSON_NAMESPACE_BEGIN
 namespace detail
 {
@@ -5625,37 +4827,10 @@ inline void from_json(const BasicJsonType& j, typename std::nullptr_t& n)
     if (JSON_HEDLEY_UNLIKELY(!j.is_null()))
     {
         JSON_THROW(type_error::create(302, concat("type must be null, but is ", j.type_name()), &j));
-=======
-#if JSON_HAS_EXPERIMENTAL_FILESYSTEM
-#include <experimental/filesystem>
-namespace nlohmann::detail
-{
-namespace std_fs = std::experimental::filesystem;
-} // namespace nlohmann::detail
-#elif JSON_HAS_FILESYSTEM
-#include <filesystem>
-namespace nlohmann::detail
-{
-namespace std_fs = std::filesystem;
-} // namespace nlohmann::detail
-#endif
-
-namespace nlohmann
-{
-namespace detail
-{
-template<typename BasicJsonType>
-void from_json(const BasicJsonType& j, typename std::nullptr_t& n)
-{
-    if (JSON_HEDLEY_UNLIKELY(!j.is_null()))
-    {
-        JSON_THROW(type_error::create(302, "type must be null, but is " + std::string(j.type_name()), j));
->>>>>>> origin/backend-mansi
     }
     n = nullptr;
 }
 
-<<<<<<< HEAD
 #ifdef JSON_HAS_CPP_17
 #ifndef JSON_USE_IMPLICIT_CONVERSIONS
 template<typename BasicJsonType, typename T>
@@ -5674,8 +4849,6 @@ void from_json(const BasicJsonType& j, std::optional<T>& opt)
 #endif // JSON_USE_IMPLICIT_CONVERSIONS
 #endif // JSON_HAS_CPP_17
 
-=======
->>>>>>> origin/backend-mansi
 // overloads for basic_json template parameters
 template < typename BasicJsonType, typename ArithmeticType,
            enable_if_t < std::is_arithmetic<ArithmeticType>::value&&
@@ -5709,52 +4882,31 @@ void get_arithmetic_value(const BasicJsonType& j, ArithmeticType& val)
         case value_t::binary:
         case value_t::discarded:
         default:
-<<<<<<< HEAD
             JSON_THROW(type_error::create(302, concat("type must be number, but is ", j.type_name()), &j));
-=======
-            JSON_THROW(type_error::create(302, "type must be number, but is " + std::string(j.type_name()), j));
->>>>>>> origin/backend-mansi
     }
 }
 
 template<typename BasicJsonType>
-<<<<<<< HEAD
 inline void from_json(const BasicJsonType& j, typename BasicJsonType::boolean_t& b)
 {
     if (JSON_HEDLEY_UNLIKELY(!j.is_boolean()))
     {
         JSON_THROW(type_error::create(302, concat("type must be boolean, but is ", j.type_name()), &j));
-=======
-void from_json(const BasicJsonType& j, typename BasicJsonType::boolean_t& b)
-{
-    if (JSON_HEDLEY_UNLIKELY(!j.is_boolean()))
-    {
-        JSON_THROW(type_error::create(302, "type must be boolean, but is " + std::string(j.type_name()), j));
->>>>>>> origin/backend-mansi
     }
     b = *j.template get_ptr<const typename BasicJsonType::boolean_t*>();
 }
 
 template<typename BasicJsonType>
-<<<<<<< HEAD
 inline void from_json(const BasicJsonType& j, typename BasicJsonType::string_t& s)
 {
     if (JSON_HEDLEY_UNLIKELY(!j.is_string()))
     {
         JSON_THROW(type_error::create(302, concat("type must be string, but is ", j.type_name()), &j));
-=======
-void from_json(const BasicJsonType& j, typename BasicJsonType::string_t& s)
-{
-    if (JSON_HEDLEY_UNLIKELY(!j.is_string()))
-    {
-        JSON_THROW(type_error::create(302, "type must be string, but is " + std::string(j.type_name()), j));
->>>>>>> origin/backend-mansi
     }
     s = *j.template get_ptr<const typename BasicJsonType::string_t*>();
 }
 
 template <
-<<<<<<< HEAD
     typename BasicJsonType, typename StringType,
     enable_if_t <
         std::is_assignable<StringType&, const typename BasicJsonType::string_t>::value
@@ -5766,90 +4918,48 @@ inline void from_json(const BasicJsonType& j, StringType& s)
     if (JSON_HEDLEY_UNLIKELY(!j.is_string()))
     {
         JSON_THROW(type_error::create(302, concat("type must be string, but is ", j.type_name()), &j));
-=======
-    typename BasicJsonType, typename ConstructibleStringType,
-    enable_if_t <
-        is_constructible_string_type<BasicJsonType, ConstructibleStringType>::value&&
-        !std::is_same<typename BasicJsonType::string_t,
-                      ConstructibleStringType>::value,
-        int > = 0 >
-void from_json(const BasicJsonType& j, ConstructibleStringType& s)
-{
-    if (JSON_HEDLEY_UNLIKELY(!j.is_string()))
-    {
-        JSON_THROW(type_error::create(302, "type must be string, but is " + std::string(j.type_name()), j));
->>>>>>> origin/backend-mansi
     }
 
     s = *j.template get_ptr<const typename BasicJsonType::string_t*>();
 }
 
 template<typename BasicJsonType>
-<<<<<<< HEAD
 inline void from_json(const BasicJsonType& j, typename BasicJsonType::number_float_t& val)
-=======
-void from_json(const BasicJsonType& j, typename BasicJsonType::number_float_t& val)
->>>>>>> origin/backend-mansi
 {
     get_arithmetic_value(j, val);
 }
 
 template<typename BasicJsonType>
-<<<<<<< HEAD
 inline void from_json(const BasicJsonType& j, typename BasicJsonType::number_unsigned_t& val)
-=======
-void from_json(const BasicJsonType& j, typename BasicJsonType::number_unsigned_t& val)
->>>>>>> origin/backend-mansi
 {
     get_arithmetic_value(j, val);
 }
 
 template<typename BasicJsonType>
-<<<<<<< HEAD
 inline void from_json(const BasicJsonType& j, typename BasicJsonType::number_integer_t& val)
-=======
-void from_json(const BasicJsonType& j, typename BasicJsonType::number_integer_t& val)
->>>>>>> origin/backend-mansi
 {
     get_arithmetic_value(j, val);
 }
 
-<<<<<<< HEAD
 #if !JSON_DISABLE_ENUM_SERIALIZATION
 template<typename BasicJsonType, typename EnumType,
          enable_if_t<std::is_enum<EnumType>::value, int> = 0>
 inline void from_json(const BasicJsonType& j, EnumType& e)
-=======
-template<typename BasicJsonType, typename EnumType,
-         enable_if_t<std::is_enum<EnumType>::value, int> = 0>
-void from_json(const BasicJsonType& j, EnumType& e)
->>>>>>> origin/backend-mansi
 {
     typename std::underlying_type<EnumType>::type val;
     get_arithmetic_value(j, val);
     e = static_cast<EnumType>(val);
 }
-<<<<<<< HEAD
 #endif  // JSON_DISABLE_ENUM_SERIALIZATION
-=======
->>>>>>> origin/backend-mansi
 
 // forward_list doesn't have an insert method
 template<typename BasicJsonType, typename T, typename Allocator,
          enable_if_t<is_getable<BasicJsonType, T>::value, int> = 0>
-<<<<<<< HEAD
 inline void from_json(const BasicJsonType& j, std::forward_list<T, Allocator>& l)
 {
     if (JSON_HEDLEY_UNLIKELY(!j.is_array()))
     {
         JSON_THROW(type_error::create(302, concat("type must be array, but is ", j.type_name()), &j));
-=======
-void from_json(const BasicJsonType& j, std::forward_list<T, Allocator>& l)
-{
-    if (JSON_HEDLEY_UNLIKELY(!j.is_array()))
-    {
-        JSON_THROW(type_error::create(302, "type must be array, but is " + std::string(j.type_name()), j));
->>>>>>> origin/backend-mansi
     }
     l.clear();
     std::transform(j.rbegin(), j.rend(),
@@ -5862,19 +4972,11 @@ void from_json(const BasicJsonType& j, std::forward_list<T, Allocator>& l)
 // valarray doesn't have an insert method
 template<typename BasicJsonType, typename T,
          enable_if_t<is_getable<BasicJsonType, T>::value, int> = 0>
-<<<<<<< HEAD
 inline void from_json(const BasicJsonType& j, std::valarray<T>& l)
 {
     if (JSON_HEDLEY_UNLIKELY(!j.is_array()))
     {
         JSON_THROW(type_error::create(302, concat("type must be array, but is ", j.type_name()), &j));
-=======
-void from_json(const BasicJsonType& j, std::valarray<T>& l)
-{
-    if (JSON_HEDLEY_UNLIKELY(!j.is_array()))
-    {
-        JSON_THROW(type_error::create(302, "type must be array, but is " + std::string(j.type_name()), j));
->>>>>>> origin/backend-mansi
     }
     l.resize(j.size());
     std::transform(j.begin(), j.end(), std::begin(l),
@@ -5894,7 +4996,6 @@ auto from_json(const BasicJsonType& j, T (&arr)[N])  // NOLINT(cppcoreguidelines
     }
 }
 
-<<<<<<< HEAD
 template<typename BasicJsonType, typename T, std::size_t N1, std::size_t N2>
 auto from_json(const BasicJsonType& j, T (&arr)[N1][N2])  // NOLINT(cppcoreguidelines-avoid-c-arrays,hicpp-avoid-c-arrays,modernize-avoid-c-arrays)
 -> decltype(j.template get<T>(), void())
@@ -5945,10 +5046,6 @@ auto from_json(const BasicJsonType& j, T (&arr)[N1][N2][N3][N4])  // NOLINT(cppc
 
 template<typename BasicJsonType>
 inline void from_json_array_impl(const BasicJsonType& j, typename BasicJsonType::array_t& arr, priority_tag<3> /*unused*/)
-=======
-template<typename BasicJsonType>
-void from_json_array_impl(const BasicJsonType& j, typename BasicJsonType::array_t& arr, priority_tag<3> /*unused*/)
->>>>>>> origin/backend-mansi
 {
     arr = *j.template get_ptr<const typename BasicJsonType::array_t*>();
 }
@@ -5992,13 +5089,8 @@ template<typename BasicJsonType, typename ConstructibleArrayType,
          enable_if_t<
              std::is_assignable<ConstructibleArrayType&, ConstructibleArrayType>::value,
              int> = 0>
-<<<<<<< HEAD
 inline void from_json_array_impl(const BasicJsonType& j, ConstructibleArrayType& arr,
                                  priority_tag<0> /*unused*/)
-=======
-void from_json_array_impl(const BasicJsonType& j, ConstructibleArrayType& arr,
-                          priority_tag<0> /*unused*/)
->>>>>>> origin/backend-mansi
 {
     using std::end;
 
@@ -6029,11 +5121,7 @@ void())
 {
     if (JSON_HEDLEY_UNLIKELY(!j.is_array()))
     {
-<<<<<<< HEAD
         JSON_THROW(type_error::create(302, concat("type must be array, but is ", j.type_name()), &j));
-=======
-        JSON_THROW(type_error::create(302, "type must be array, but is " + std::string(j.type_name()), j));
->>>>>>> origin/backend-mansi
     }
 
     from_json_array_impl(j, arr, priority_tag<3> {});
@@ -6041,11 +5129,7 @@ void())
 
 template < typename BasicJsonType, typename T, std::size_t... Idx >
 std::array<T, sizeof...(Idx)> from_json_inplace_array_impl(BasicJsonType&& j,
-<<<<<<< HEAD
                      identity_tag<std::array<T, sizeof...(Idx)>> /*unused*/, index_sequence<Idx...> /*unused*/)
-=======
-        identity_tag<std::array<T, sizeof...(Idx)>> /*unused*/, index_sequence<Idx...> /*unused*/)
->>>>>>> origin/backend-mansi
 {
     return { { std::forward<BasicJsonType>(j).at(Idx).template get<T>()... } };
 }
@@ -6056,30 +5140,18 @@ auto from_json(BasicJsonType&& j, identity_tag<std::array<T, N>> tag)
 {
     if (JSON_HEDLEY_UNLIKELY(!j.is_array()))
     {
-<<<<<<< HEAD
         JSON_THROW(type_error::create(302, concat("type must be array, but is ", j.type_name()), &j));
-=======
-        JSON_THROW(type_error::create(302, "type must be array, but is " + std::string(j.type_name()), j));
->>>>>>> origin/backend-mansi
     }
 
     return from_json_inplace_array_impl(std::forward<BasicJsonType>(j), tag, make_index_sequence<N> {});
 }
 
 template<typename BasicJsonType>
-<<<<<<< HEAD
 inline void from_json(const BasicJsonType& j, typename BasicJsonType::binary_t& bin)
 {
     if (JSON_HEDLEY_UNLIKELY(!j.is_binary()))
     {
         JSON_THROW(type_error::create(302, concat("type must be binary, but is ", j.type_name()), &j));
-=======
-void from_json(const BasicJsonType& j, typename BasicJsonType::binary_t& bin)
-{
-    if (JSON_HEDLEY_UNLIKELY(!j.is_binary()))
-    {
-        JSON_THROW(type_error::create(302, "type must be binary, but is " + std::string(j.type_name()), j));
->>>>>>> origin/backend-mansi
     }
 
     bin = *j.template get_ptr<const typename BasicJsonType::binary_t*>();
@@ -6087,19 +5159,11 @@ void from_json(const BasicJsonType& j, typename BasicJsonType::binary_t& bin)
 
 template<typename BasicJsonType, typename ConstructibleObjectType,
          enable_if_t<is_constructible_object_type<BasicJsonType, ConstructibleObjectType>::value, int> = 0>
-<<<<<<< HEAD
 inline void from_json(const BasicJsonType& j, ConstructibleObjectType& obj)
 {
     if (JSON_HEDLEY_UNLIKELY(!j.is_object()))
     {
         JSON_THROW(type_error::create(302, concat("type must be object, but is ", j.type_name()), &j));
-=======
-void from_json(const BasicJsonType& j, ConstructibleObjectType& obj)
-{
-    if (JSON_HEDLEY_UNLIKELY(!j.is_object()))
-    {
-        JSON_THROW(type_error::create(302, "type must be object, but is " + std::string(j.type_name()), j));
->>>>>>> origin/backend-mansi
     }
 
     ConstructibleObjectType ret;
@@ -6127,11 +5191,7 @@ template < typename BasicJsonType, typename ArithmeticType,
                !std::is_same<ArithmeticType, typename BasicJsonType::number_float_t>::value&&
                !std::is_same<ArithmeticType, typename BasicJsonType::boolean_t>::value,
                int > = 0 >
-<<<<<<< HEAD
 inline void from_json(const BasicJsonType& j, ArithmeticType& val)
-=======
-void from_json(const BasicJsonType& j, ArithmeticType& val)
->>>>>>> origin/backend-mansi
 {
     switch (static_cast<value_t>(j))
     {
@@ -6163,11 +5223,7 @@ void from_json(const BasicJsonType& j, ArithmeticType& val)
         case value_t::binary:
         case value_t::discarded:
         default:
-<<<<<<< HEAD
             JSON_THROW(type_error::create(302, concat("type must be number, but is ", j.type_name()), &j));
-=======
-            JSON_THROW(type_error::create(302, "type must be number, but is " + std::string(j.type_name()), j));
->>>>>>> origin/backend-mansi
     }
 }
 
@@ -6177,15 +5233,12 @@ std::tuple<Args...> from_json_tuple_impl_base(BasicJsonType&& j, index_sequence<
     return std::make_tuple(std::forward<BasicJsonType>(j).at(Idx).template get<Args>()...);
 }
 
-<<<<<<< HEAD
 template<typename BasicJsonType>
 std::tuple<> from_json_tuple_impl_base(BasicJsonType& /*unused*/, index_sequence<> /*unused*/)
 {
     return {};
 }
 
-=======
->>>>>>> origin/backend-mansi
 template < typename BasicJsonType, class A1, class A2 >
 std::pair<A1, A2> from_json_tuple_impl(BasicJsonType&& j, identity_tag<std::pair<A1, A2>> /*unused*/, priority_tag<0> /*unused*/)
 {
@@ -6194,11 +5247,7 @@ std::pair<A1, A2> from_json_tuple_impl(BasicJsonType&& j, identity_tag<std::pair
 }
 
 template<typename BasicJsonType, typename A1, typename A2>
-<<<<<<< HEAD
 inline void from_json_tuple_impl(BasicJsonType&& j, std::pair<A1, A2>& p, priority_tag<1> /*unused*/)
-=======
-void from_json_tuple_impl(BasicJsonType&& j, std::pair<A1, A2>& p, priority_tag<1> /*unused*/)
->>>>>>> origin/backend-mansi
 {
     p = from_json_tuple_impl(std::forward<BasicJsonType>(j), identity_tag<std::pair<A1, A2>> {}, priority_tag<0> {});
 }
@@ -6210,11 +5259,7 @@ std::tuple<Args...> from_json_tuple_impl(BasicJsonType&& j, identity_tag<std::tu
 }
 
 template<typename BasicJsonType, typename... Args>
-<<<<<<< HEAD
 inline void from_json_tuple_impl(BasicJsonType&& j, std::tuple<Args...>& t, priority_tag<3> /*unused*/)
-=======
-void from_json_tuple_impl(BasicJsonType&& j, std::tuple<Args...>& t, priority_tag<3> /*unused*/)
->>>>>>> origin/backend-mansi
 {
     t = from_json_tuple_impl_base<BasicJsonType, Args...>(std::forward<BasicJsonType>(j), index_sequence_for<Args...> {});
 }
@@ -6225,11 +5270,7 @@ auto from_json(BasicJsonType&& j, TupleRelated&& t)
 {
     if (JSON_HEDLEY_UNLIKELY(!j.is_array()))
     {
-<<<<<<< HEAD
         JSON_THROW(type_error::create(302, concat("type must be array, but is ", j.type_name()), &j));
-=======
-        JSON_THROW(type_error::create(302, "type must be array, but is " + std::string(j.type_name()), j));
->>>>>>> origin/backend-mansi
     }
 
     return from_json_tuple_impl(std::forward<BasicJsonType>(j), std::forward<TupleRelated>(t), priority_tag<3> {});
@@ -6238,30 +5279,18 @@ auto from_json(BasicJsonType&& j, TupleRelated&& t)
 template < typename BasicJsonType, typename Key, typename Value, typename Compare, typename Allocator,
            typename = enable_if_t < !std::is_constructible <
                                         typename BasicJsonType::string_t, Key >::value >>
-<<<<<<< HEAD
 inline void from_json(const BasicJsonType& j, std::map<Key, Value, Compare, Allocator>& m)
 {
     if (JSON_HEDLEY_UNLIKELY(!j.is_array()))
     {
         JSON_THROW(type_error::create(302, concat("type must be array, but is ", j.type_name()), &j));
-=======
-void from_json(const BasicJsonType& j, std::map<Key, Value, Compare, Allocator>& m)
-{
-    if (JSON_HEDLEY_UNLIKELY(!j.is_array()))
-    {
-        JSON_THROW(type_error::create(302, "type must be array, but is " + std::string(j.type_name()), j));
->>>>>>> origin/backend-mansi
     }
     m.clear();
     for (const auto& p : j)
     {
         if (JSON_HEDLEY_UNLIKELY(!p.is_array()))
         {
-<<<<<<< HEAD
             JSON_THROW(type_error::create(302, concat("type must be array, but is ", p.type_name()), &j));
-=======
-            JSON_THROW(type_error::create(302, "type must be array, but is " + std::string(p.type_name()), j));
->>>>>>> origin/backend-mansi
         }
         m.emplace(p.at(0).template get<Key>(), p.at(1).template get<Value>());
     }
@@ -6270,30 +5299,18 @@ void from_json(const BasicJsonType& j, std::map<Key, Value, Compare, Allocator>&
 template < typename BasicJsonType, typename Key, typename Value, typename Hash, typename KeyEqual, typename Allocator,
            typename = enable_if_t < !std::is_constructible <
                                         typename BasicJsonType::string_t, Key >::value >>
-<<<<<<< HEAD
 inline void from_json(const BasicJsonType& j, std::unordered_map<Key, Value, Hash, KeyEqual, Allocator>& m)
 {
     if (JSON_HEDLEY_UNLIKELY(!j.is_array()))
     {
         JSON_THROW(type_error::create(302, concat("type must be array, but is ", j.type_name()), &j));
-=======
-void from_json(const BasicJsonType& j, std::unordered_map<Key, Value, Hash, KeyEqual, Allocator>& m)
-{
-    if (JSON_HEDLEY_UNLIKELY(!j.is_array()))
-    {
-        JSON_THROW(type_error::create(302, "type must be array, but is " + std::string(j.type_name()), j));
->>>>>>> origin/backend-mansi
     }
     m.clear();
     for (const auto& p : j)
     {
         if (JSON_HEDLEY_UNLIKELY(!p.is_array()))
         {
-<<<<<<< HEAD
             JSON_THROW(type_error::create(302, concat("type must be array, but is ", p.type_name()), &j));
-=======
-            JSON_THROW(type_error::create(302, "type must be array, but is " + std::string(p.type_name()), j));
->>>>>>> origin/backend-mansi
         }
         m.emplace(p.at(0).template get<Key>(), p.at(1).template get<Value>());
     }
@@ -6301,7 +5318,6 @@ void from_json(const BasicJsonType& j, std::unordered_map<Key, Value, Hash, KeyE
 
 #if JSON_HAS_FILESYSTEM || JSON_HAS_EXPERIMENTAL_FILESYSTEM
 template<typename BasicJsonType>
-<<<<<<< HEAD
 inline void from_json(const BasicJsonType& j, std_fs::path& p)
 {
     if (JSON_HEDLEY_UNLIKELY(!j.is_string()))
@@ -6314,15 +5330,6 @@ inline void from_json(const BasicJsonType& j, std_fs::path& p)
 #else
     p = std_fs::u8path(s); // accepts UTF-8 encoded std::string in C++17, deprecated in C++20
 #endif
-=======
-void from_json(const BasicJsonType& j, std_fs::path& p)
-{
-    if (JSON_HEDLEY_UNLIKELY(!j.is_string()))
-    {
-        JSON_THROW(type_error::create(302, "type must be string, but is " + std::string(j.type_name()), j));
-    }
-    p = *j.template get_ptr<const typename BasicJsonType::string_t*>();
->>>>>>> origin/backend-mansi
 }
 #endif
 
@@ -6336,21 +5343,15 @@ struct from_json_fn
         return from_json(j, std::forward<T>(val));
     }
 };
-<<<<<<< HEAD
 
 }  // namespace detail
 
 #ifndef JSON_HAS_CPP_17
-=======
-}  // namespace detail
-
->>>>>>> origin/backend-mansi
 /// namespace to hold default `from_json` function
 /// to see why this is required:
 /// http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/n4381.html
 namespace // NOLINT(cert-dcl59-cpp,fuchsia-header-anon-namespaces,google-build-namespaces)
 {
-<<<<<<< HEAD
 #endif
 JSON_INLINE_VARIABLE constexpr const auto& from_json = // NOLINT(misc-definitions-in-headers)
     detail::static_const<detail::from_json_fn>::value;
@@ -6377,15 +5378,6 @@ NLOHMANN_JSON_NAMESPACE_END
     #include <optional> // optional
 #endif
 
-=======
-constexpr const auto& from_json = detail::static_const<detail::from_json_fn>::value; // NOLINT(misc-definitions-in-headers)
-} // namespace
-} // namespace nlohmann
-
-// #include <nlohmann/detail/conversions/to_json.hpp>
-
-
->>>>>>> origin/backend-mansi
 #include <algorithm> // copy
 #include <iterator> // begin, end
 #include <string> // string
@@ -6395,7 +5387,6 @@ constexpr const auto& from_json = detail::static_const<detail::from_json_fn>::va
 #include <valarray> // valarray
 #include <vector> // vector
 
-<<<<<<< HEAD
 // #include <nlohmann/detail/iterators/iteration_proxy.hpp>
 //     __ _____ _____ _____
 //  __|  |   __|     |   | |  JSON for Modern C++
@@ -6443,36 +5434,11 @@ namespace detail
 
 template<typename StringType>
 void int_to_string(StringType& target, std::size_t value)
-=======
-// #include <nlohmann/detail/macro_scope.hpp>
-
-// #include <nlohmann/detail/iterators/iteration_proxy.hpp>
-
-
-#include <cstddef> // size_t
-#include <iterator> // input_iterator_tag
-#include <string> // string, to_string
-#include <tuple> // tuple_size, get, tuple_element
-#include <utility> // move
-
-// #include <nlohmann/detail/meta/type_traits.hpp>
-
-// #include <nlohmann/detail/value_t.hpp>
-
-
-namespace nlohmann
-{
-namespace detail
-{
-template<typename string_type>
-void int_to_string( string_type& target, std::size_t value )
->>>>>>> origin/backend-mansi
 {
     // For ADL
     using std::to_string;
     target = to_string(value);
 }
-<<<<<<< HEAD
 
 template<typename StringType>
 StringType to_string(std::size_t value)
@@ -6492,31 +5458,19 @@ NLOHMANN_JSON_NAMESPACE_BEGIN
 namespace detail
 {
 
-=======
->>>>>>> origin/backend-mansi
 template<typename IteratorType> class iteration_proxy_value
 {
   public:
     using difference_type = std::ptrdiff_t;
     using value_type = iteration_proxy_value;
-<<<<<<< HEAD
     using pointer = value_type *;
     using reference = value_type &;
     using iterator_category = std::forward_iterator_tag;
-=======
-    using pointer = value_type * ;
-    using reference = value_type & ;
-    using iterator_category = std::input_iterator_tag;
->>>>>>> origin/backend-mansi
     using string_type = typename std::remove_cv< typename std::remove_reference<decltype( std::declval<IteratorType>().key() ) >::type >::type;
 
   private:
     /// the iterator
-<<<<<<< HEAD
     IteratorType anchor{};
-=======
-    IteratorType anchor;
->>>>>>> origin/backend-mansi
     /// an index for arrays (used to create key names)
     std::size_t array_index = 0;
     /// last stringified array index
@@ -6524,7 +5478,6 @@ template<typename IteratorType> class iteration_proxy_value
     /// a string representation of the array index
     mutable string_type array_index_str = "0";
     /// an empty string (to return a reference for primitive values)
-<<<<<<< HEAD
     string_type empty_str{};
 
   public:
@@ -6549,17 +5502,6 @@ template<typename IteratorType> class iteration_proxy_value
 
     /// dereference operator (needed for range-based for)
     const iteration_proxy_value& operator*() const
-=======
-    const string_type empty_str{};
-
-  public:
-    explicit iteration_proxy_value(IteratorType it) noexcept
-        : anchor(std::move(it))
-    {}
-
-    /// dereference operator (needed for range-based for)
-    iteration_proxy_value& operator*()
->>>>>>> origin/backend-mansi
     {
         return *this;
     }
@@ -6573,7 +5515,6 @@ template<typename IteratorType> class iteration_proxy_value
         return *this;
     }
 
-<<<<<<< HEAD
     iteration_proxy_value operator++(int)& // NOLINT(cert-dcl21-cpp)
     {
         auto tmp = iteration_proxy_value(anchor, array_index);
@@ -6582,8 +5523,6 @@ template<typename IteratorType> class iteration_proxy_value
         return tmp;
     }
 
-=======
->>>>>>> origin/backend-mansi
     /// equality operator (needed for InputIterator)
     bool operator==(const iteration_proxy_value& o) const
     {
@@ -6644,7 +5583,6 @@ template<typename IteratorType> class iteration_proxy
 {
   private:
     /// the container to iterate
-<<<<<<< HEAD
     typename IteratorType::pointer container = nullptr;
 
   public:
@@ -6673,27 +5611,6 @@ template<typename IteratorType> class iteration_proxy
     }
 };
 
-=======
-    typename IteratorType::reference container;
-
-  public:
-    /// construct iteration proxy from a container
-    explicit iteration_proxy(typename IteratorType::reference cont) noexcept
-        : container(cont) {}
-
-    /// return iterator begin (needed for range-based for)
-    iteration_proxy_value<IteratorType> begin() noexcept
-    {
-        return iteration_proxy_value<IteratorType>(container.begin());
-    }
-
-    /// return iterator end (needed for range-based for)
-    iteration_proxy_value<IteratorType> end() noexcept
-    {
-        return iteration_proxy_value<IteratorType>(container.end());
-    }
-};
->>>>>>> origin/backend-mansi
 // Structured Bindings Support
 // For further reference see https://blog.tartanllama.xyz/structured-bindings/
 // And see https://github.com/nlohmann/json/pull/1391
@@ -6710,14 +5627,9 @@ auto get(const nlohmann::detail::iteration_proxy_value<IteratorType>& i) -> decl
 {
     return i.value();
 }
-<<<<<<< HEAD
 
 }  // namespace detail
 NLOHMANN_JSON_NAMESPACE_END
-=======
-}  // namespace detail
-}  // namespace nlohmann
->>>>>>> origin/backend-mansi
 
 // The Addition to the STD Namespace is required to add
 // Structured Bindings Support to the iteration_proxy_value class
@@ -6725,29 +5637,18 @@ NLOHMANN_JSON_NAMESPACE_END
 // And see https://github.com/nlohmann/json/pull/1391
 namespace std
 {
-<<<<<<< HEAD
 
-=======
->>>>>>> origin/backend-mansi
 #if defined(__clang__)
     // Fix: https://github.com/nlohmann/json/issues/1401
     #pragma clang diagnostic push
     #pragma clang diagnostic ignored "-Wmismatched-tags"
 #endif
 template<typename IteratorType>
-<<<<<<< HEAD
 class tuple_size<::nlohmann::detail::iteration_proxy_value<IteratorType>> // NOLINT(cert-dcl58-cpp)
     : public std::integral_constant<std::size_t, 2> {};
 
 template<std::size_t N, typename IteratorType>
 class tuple_element<N, ::nlohmann::detail::iteration_proxy_value<IteratorType >> // NOLINT(cert-dcl58-cpp)
-=======
-class tuple_size<::nlohmann::detail::iteration_proxy_value<IteratorType>>
-            : public std::integral_constant<std::size_t, 2> {};
-
-template<std::size_t N, typename IteratorType>
-class tuple_element<N, ::nlohmann::detail::iteration_proxy_value<IteratorType >>
->>>>>>> origin/backend-mansi
 {
   public:
     using type = decltype(
@@ -6757,7 +5658,6 @@ class tuple_element<N, ::nlohmann::detail::iteration_proxy_value<IteratorType >>
 #if defined(__clang__)
     #pragma clang diagnostic pop
 #endif
-<<<<<<< HEAD
 
 }  // namespace std
 
@@ -6770,53 +5670,22 @@ class tuple_element<N, ::nlohmann::detail::iteration_proxy_value<IteratorType >>
 
 // #include <nlohmann/detail/meta/std_fs.hpp>
 
-=======
-} // namespace std
-
-// #include <nlohmann/detail/meta/cpp_future.hpp>
-
->>>>>>> origin/backend-mansi
 // #include <nlohmann/detail/meta/type_traits.hpp>
 
 // #include <nlohmann/detail/value_t.hpp>
 
 
-<<<<<<< HEAD
 NLOHMANN_JSON_NAMESPACE_BEGIN
 namespace detail
 {
 
-=======
-#if JSON_HAS_EXPERIMENTAL_FILESYSTEM
-#include <experimental/filesystem>
-namespace nlohmann::detail
-{
-namespace std_fs = std::experimental::filesystem;
-} // namespace nlohmann::detail
-#elif JSON_HAS_FILESYSTEM
-#include <filesystem>
-namespace nlohmann::detail
-{
-namespace std_fs = std::filesystem;
-} // namespace nlohmann::detail
-#endif
-
-namespace nlohmann
-{
-namespace detail
-{
->>>>>>> origin/backend-mansi
 //////////////////
 // constructors //
 //////////////////
 
 /*
  * Note all external_constructor<>::construct functions need to call
-<<<<<<< HEAD
  * j.m_data.m_value.destroy(j.m_data.m_type) to avoid a memory leak in case j contains an
-=======
- * j.m_value.destroy(j.m_type) to avoid a memory leak in case j contains an
->>>>>>> origin/backend-mansi
  * allocated value (e.g., a string). See bug issue
  * https://github.com/nlohmann/json/issues/2865 for more information.
  */
@@ -6829,15 +5698,9 @@ struct external_constructor<value_t::boolean>
     template<typename BasicJsonType>
     static void construct(BasicJsonType& j, typename BasicJsonType::boolean_t b) noexcept
     {
-<<<<<<< HEAD
         j.m_data.m_value.destroy(j.m_data.m_type);
         j.m_data.m_type = value_t::boolean;
         j.m_data.m_value = b;
-=======
-        j.m_value.destroy(j.m_type);
-        j.m_type = value_t::boolean;
-        j.m_value = b;
->>>>>>> origin/backend-mansi
         j.assert_invariant();
     }
 };
@@ -6848,30 +5711,18 @@ struct external_constructor<value_t::string>
     template<typename BasicJsonType>
     static void construct(BasicJsonType& j, const typename BasicJsonType::string_t& s)
     {
-<<<<<<< HEAD
         j.m_data.m_value.destroy(j.m_data.m_type);
         j.m_data.m_type = value_t::string;
         j.m_data.m_value = s;
-=======
-        j.m_value.destroy(j.m_type);
-        j.m_type = value_t::string;
-        j.m_value = s;
->>>>>>> origin/backend-mansi
         j.assert_invariant();
     }
 
     template<typename BasicJsonType>
     static void construct(BasicJsonType& j, typename BasicJsonType::string_t&& s)
     {
-<<<<<<< HEAD
         j.m_data.m_value.destroy(j.m_data.m_type);
         j.m_data.m_type = value_t::string;
         j.m_data.m_value = std::move(s);
-=======
-        j.m_value.destroy(j.m_type);
-        j.m_type = value_t::string;
-        j.m_value = std::move(s);
->>>>>>> origin/backend-mansi
         j.assert_invariant();
     }
 
@@ -6880,15 +5731,9 @@ struct external_constructor<value_t::string>
                              int > = 0 >
     static void construct(BasicJsonType& j, const CompatibleStringType& str)
     {
-<<<<<<< HEAD
         j.m_data.m_value.destroy(j.m_data.m_type);
         j.m_data.m_type = value_t::string;
         j.m_data.m_value.string = j.template create<typename BasicJsonType::string_t>(str);
-=======
-        j.m_value.destroy(j.m_type);
-        j.m_type = value_t::string;
-        j.m_value.string = j.template create<typename BasicJsonType::string_t>(str);
->>>>>>> origin/backend-mansi
         j.assert_invariant();
     }
 };
@@ -6899,30 +5744,18 @@ struct external_constructor<value_t::binary>
     template<typename BasicJsonType>
     static void construct(BasicJsonType& j, const typename BasicJsonType::binary_t& b)
     {
-<<<<<<< HEAD
         j.m_data.m_value.destroy(j.m_data.m_type);
         j.m_data.m_type = value_t::binary;
         j.m_data.m_value = typename BasicJsonType::binary_t(b);
-=======
-        j.m_value.destroy(j.m_type);
-        j.m_type = value_t::binary;
-        j.m_value = typename BasicJsonType::binary_t(b);
->>>>>>> origin/backend-mansi
         j.assert_invariant();
     }
 
     template<typename BasicJsonType>
     static void construct(BasicJsonType& j, typename BasicJsonType::binary_t&& b)
     {
-<<<<<<< HEAD
         j.m_data.m_value.destroy(j.m_data.m_type);
         j.m_data.m_type = value_t::binary;
         j.m_data.m_value = typename BasicJsonType::binary_t(std::move(b));
-=======
-        j.m_value.destroy(j.m_type);
-        j.m_type = value_t::binary;
-        j.m_value = typename BasicJsonType::binary_t(std::move(b));
->>>>>>> origin/backend-mansi
         j.assert_invariant();
     }
 };
@@ -6933,15 +5766,9 @@ struct external_constructor<value_t::number_float>
     template<typename BasicJsonType>
     static void construct(BasicJsonType& j, typename BasicJsonType::number_float_t val) noexcept
     {
-<<<<<<< HEAD
         j.m_data.m_value.destroy(j.m_data.m_type);
         j.m_data.m_type = value_t::number_float;
         j.m_data.m_value = val;
-=======
-        j.m_value.destroy(j.m_type);
-        j.m_type = value_t::number_float;
-        j.m_value = val;
->>>>>>> origin/backend-mansi
         j.assert_invariant();
     }
 };
@@ -6952,15 +5779,9 @@ struct external_constructor<value_t::number_unsigned>
     template<typename BasicJsonType>
     static void construct(BasicJsonType& j, typename BasicJsonType::number_unsigned_t val) noexcept
     {
-<<<<<<< HEAD
         j.m_data.m_value.destroy(j.m_data.m_type);
         j.m_data.m_type = value_t::number_unsigned;
         j.m_data.m_value = val;
-=======
-        j.m_value.destroy(j.m_type);
-        j.m_type = value_t::number_unsigned;
-        j.m_value = val;
->>>>>>> origin/backend-mansi
         j.assert_invariant();
     }
 };
@@ -6971,15 +5792,9 @@ struct external_constructor<value_t::number_integer>
     template<typename BasicJsonType>
     static void construct(BasicJsonType& j, typename BasicJsonType::number_integer_t val) noexcept
     {
-<<<<<<< HEAD
         j.m_data.m_value.destroy(j.m_data.m_type);
         j.m_data.m_type = value_t::number_integer;
         j.m_data.m_value = val;
-=======
-        j.m_value.destroy(j.m_type);
-        j.m_type = value_t::number_integer;
-        j.m_value = val;
->>>>>>> origin/backend-mansi
         j.assert_invariant();
     }
 };
@@ -6990,15 +5805,9 @@ struct external_constructor<value_t::array>
     template<typename BasicJsonType>
     static void construct(BasicJsonType& j, const typename BasicJsonType::array_t& arr)
     {
-<<<<<<< HEAD
         j.m_data.m_value.destroy(j.m_data.m_type);
         j.m_data.m_type = value_t::array;
         j.m_data.m_value = arr;
-=======
-        j.m_value.destroy(j.m_type);
-        j.m_type = value_t::array;
-        j.m_value = arr;
->>>>>>> origin/backend-mansi
         j.set_parents();
         j.assert_invariant();
     }
@@ -7006,15 +5815,9 @@ struct external_constructor<value_t::array>
     template<typename BasicJsonType>
     static void construct(BasicJsonType& j, typename BasicJsonType::array_t&& arr)
     {
-<<<<<<< HEAD
         j.m_data.m_value.destroy(j.m_data.m_type);
         j.m_data.m_type = value_t::array;
         j.m_data.m_value = std::move(arr);
-=======
-        j.m_value.destroy(j.m_type);
-        j.m_type = value_t::array;
-        j.m_value = std::move(arr);
->>>>>>> origin/backend-mansi
         j.set_parents();
         j.assert_invariant();
     }
@@ -7027,15 +5830,9 @@ struct external_constructor<value_t::array>
         using std::begin;
         using std::end;
 
-<<<<<<< HEAD
         j.m_data.m_value.destroy(j.m_data.m_type);
         j.m_data.m_type = value_t::array;
         j.m_data.m_value.array = j.template create<typename BasicJsonType::array_t>(begin(arr), end(arr));
-=======
-        j.m_value.destroy(j.m_type);
-        j.m_type = value_t::array;
-        j.m_value.array = j.template create<typename BasicJsonType::array_t>(begin(arr), end(arr));
->>>>>>> origin/backend-mansi
         j.set_parents();
         j.assert_invariant();
     }
@@ -7043,7 +5840,6 @@ struct external_constructor<value_t::array>
     template<typename BasicJsonType>
     static void construct(BasicJsonType& j, const std::vector<bool>& arr)
     {
-<<<<<<< HEAD
         j.m_data.m_value.destroy(j.m_data.m_type);
         j.m_data.m_type = value_t::array;
         j.m_data.m_value = value_t::array;
@@ -7052,16 +5848,6 @@ struct external_constructor<value_t::array>
         {
             j.m_data.m_value.array->push_back(x);
             j.set_parent(j.m_data.m_value.array->back());
-=======
-        j.m_value.destroy(j.m_type);
-        j.m_type = value_t::array;
-        j.m_value = value_t::array;
-        j.m_value.array->reserve(arr.size());
-        for (const bool x : arr)
-        {
-            j.m_value.array->push_back(x);
-            j.set_parent(j.m_value.array->back());
->>>>>>> origin/backend-mansi
         }
         j.assert_invariant();
     }
@@ -7070,7 +5856,6 @@ struct external_constructor<value_t::array>
              enable_if_t<std::is_convertible<T, BasicJsonType>::value, int> = 0>
     static void construct(BasicJsonType& j, const std::valarray<T>& arr)
     {
-<<<<<<< HEAD
         j.m_data.m_value.destroy(j.m_data.m_type);
         j.m_data.m_type = value_t::array;
         j.m_data.m_value = value_t::array;
@@ -7078,15 +5863,6 @@ struct external_constructor<value_t::array>
         if (arr.size() > 0)
         {
             std::copy(std::begin(arr), std::end(arr), j.m_data.m_value.array->begin());
-=======
-        j.m_value.destroy(j.m_type);
-        j.m_type = value_t::array;
-        j.m_value = value_t::array;
-        j.m_value.array->resize(arr.size());
-        if (arr.size() > 0)
-        {
-            std::copy(std::begin(arr), std::end(arr), j.m_value.array->begin());
->>>>>>> origin/backend-mansi
         }
         j.set_parents();
         j.assert_invariant();
@@ -7099,15 +5875,9 @@ struct external_constructor<value_t::object>
     template<typename BasicJsonType>
     static void construct(BasicJsonType& j, const typename BasicJsonType::object_t& obj)
     {
-<<<<<<< HEAD
         j.m_data.m_value.destroy(j.m_data.m_type);
         j.m_data.m_type = value_t::object;
         j.m_data.m_value = obj;
-=======
-        j.m_value.destroy(j.m_type);
-        j.m_type = value_t::object;
-        j.m_value = obj;
->>>>>>> origin/backend-mansi
         j.set_parents();
         j.assert_invariant();
     }
@@ -7115,15 +5885,9 @@ struct external_constructor<value_t::object>
     template<typename BasicJsonType>
     static void construct(BasicJsonType& j, typename BasicJsonType::object_t&& obj)
     {
-<<<<<<< HEAD
         j.m_data.m_value.destroy(j.m_data.m_type);
         j.m_data.m_type = value_t::object;
         j.m_data.m_value = std::move(obj);
-=======
-        j.m_value.destroy(j.m_type);
-        j.m_type = value_t::object;
-        j.m_value = std::move(obj);
->>>>>>> origin/backend-mansi
         j.set_parents();
         j.assert_invariant();
     }
@@ -7135,15 +5899,9 @@ struct external_constructor<value_t::object>
         using std::begin;
         using std::end;
 
-<<<<<<< HEAD
         j.m_data.m_value.destroy(j.m_data.m_type);
         j.m_data.m_type = value_t::object;
         j.m_data.m_value.object = j.template create<typename BasicJsonType::object_t>(begin(obj), end(obj));
-=======
-        j.m_value.destroy(j.m_type);
-        j.m_type = value_t::object;
-        j.m_value.object = j.template create<typename BasicJsonType::object_t>(begin(obj), end(obj));
->>>>>>> origin/backend-mansi
         j.set_parents();
         j.assert_invariant();
     }
@@ -7153,7 +5911,6 @@ struct external_constructor<value_t::object>
 // to_json //
 /////////////
 
-<<<<<<< HEAD
 #ifdef JSON_HAS_CPP_17
 template<typename BasicJsonType, typename T,
          enable_if_t<std::is_constructible<BasicJsonType, T>::value, int> = 0>
@@ -7173,16 +5930,10 @@ void to_json(BasicJsonType& j, const std::optional<T>& opt)
 template<typename BasicJsonType, typename T,
          enable_if_t<std::is_same<T, typename BasicJsonType::boolean_t>::value, int> = 0>
 inline void to_json(BasicJsonType& j, T b) noexcept
-=======
-template<typename BasicJsonType, typename T,
-         enable_if_t<std::is_same<T, typename BasicJsonType::boolean_t>::value, int> = 0>
-void to_json(BasicJsonType& j, T b) noexcept
->>>>>>> origin/backend-mansi
 {
     external_constructor<value_t::boolean>::construct(j, b);
 }
 
-<<<<<<< HEAD
 template < typename BasicJsonType, typename BoolRef,
            enable_if_t <
                ((std::is_same<std::vector<bool>::reference, BoolRef>::value
@@ -7199,59 +5950,37 @@ inline void to_json(BasicJsonType& j, const BoolRef& b) noexcept
 template<typename BasicJsonType, typename CompatibleString,
          enable_if_t<std::is_constructible<typename BasicJsonType::string_t, CompatibleString>::value, int> = 0>
 inline void to_json(BasicJsonType& j, const CompatibleString& s)
-=======
-template<typename BasicJsonType, typename CompatibleString,
-         enable_if_t<std::is_constructible<typename BasicJsonType::string_t, CompatibleString>::value, int> = 0>
-void to_json(BasicJsonType& j, const CompatibleString& s)
->>>>>>> origin/backend-mansi
 {
     external_constructor<value_t::string>::construct(j, s);
 }
 
 template<typename BasicJsonType>
-<<<<<<< HEAD
 inline void to_json(BasicJsonType& j, typename BasicJsonType::string_t&& s)
-=======
-void to_json(BasicJsonType& j, typename BasicJsonType::string_t&& s)
->>>>>>> origin/backend-mansi
 {
     external_constructor<value_t::string>::construct(j, std::move(s));
 }
 
 template<typename BasicJsonType, typename FloatType,
          enable_if_t<std::is_floating_point<FloatType>::value, int> = 0>
-<<<<<<< HEAD
 inline void to_json(BasicJsonType& j, FloatType val) noexcept
-=======
-void to_json(BasicJsonType& j, FloatType val) noexcept
->>>>>>> origin/backend-mansi
 {
     external_constructor<value_t::number_float>::construct(j, static_cast<typename BasicJsonType::number_float_t>(val));
 }
 
 template<typename BasicJsonType, typename CompatibleNumberUnsignedType,
          enable_if_t<is_compatible_integer_type<typename BasicJsonType::number_unsigned_t, CompatibleNumberUnsignedType>::value, int> = 0>
-<<<<<<< HEAD
 inline void to_json(BasicJsonType& j, CompatibleNumberUnsignedType val) noexcept
-=======
-void to_json(BasicJsonType& j, CompatibleNumberUnsignedType val) noexcept
->>>>>>> origin/backend-mansi
 {
     external_constructor<value_t::number_unsigned>::construct(j, static_cast<typename BasicJsonType::number_unsigned_t>(val));
 }
 
 template<typename BasicJsonType, typename CompatibleNumberIntegerType,
          enable_if_t<is_compatible_integer_type<typename BasicJsonType::number_integer_t, CompatibleNumberIntegerType>::value, int> = 0>
-<<<<<<< HEAD
 inline void to_json(BasicJsonType& j, CompatibleNumberIntegerType val) noexcept
-=======
-void to_json(BasicJsonType& j, CompatibleNumberIntegerType val) noexcept
->>>>>>> origin/backend-mansi
 {
     external_constructor<value_t::number_integer>::construct(j, static_cast<typename BasicJsonType::number_integer_t>(val));
 }
 
-<<<<<<< HEAD
 #if !JSON_DISABLE_ENUM_SERIALIZATION
 template<typename BasicJsonType, typename EnumType,
          enable_if_t<std::is_enum<EnumType>::value, int> = 0>
@@ -7265,18 +5994,6 @@ inline void to_json(BasicJsonType& j, EnumType e) noexcept
 
 template<typename BasicJsonType>
 inline void to_json(BasicJsonType& j, const std::vector<bool>& e)
-=======
-template<typename BasicJsonType, typename EnumType,
-         enable_if_t<std::is_enum<EnumType>::value, int> = 0>
-void to_json(BasicJsonType& j, EnumType e) noexcept
-{
-    using underlying_type = typename std::underlying_type<EnumType>::type;
-    external_constructor<value_t::number_integer>::construct(j, static_cast<underlying_type>(e));
-}
-
-template<typename BasicJsonType>
-void to_json(BasicJsonType& j, const std::vector<bool>& e)
->>>>>>> origin/backend-mansi
 {
     external_constructor<value_t::array>::construct(j, e);
 }
@@ -7289,63 +6006,39 @@ template < typename BasicJsonType, typename CompatibleArrayType,
                          !std::is_same<typename BasicJsonType::binary_t, CompatibleArrayType>::value&&
                          !is_basic_json<CompatibleArrayType>::value,
                          int > = 0 >
-<<<<<<< HEAD
 inline void to_json(BasicJsonType& j, const CompatibleArrayType& arr)
-=======
-void to_json(BasicJsonType& j, const CompatibleArrayType& arr)
->>>>>>> origin/backend-mansi
 {
     external_constructor<value_t::array>::construct(j, arr);
 }
 
 template<typename BasicJsonType>
-<<<<<<< HEAD
 inline void to_json(BasicJsonType& j, const typename BasicJsonType::binary_t& bin)
-=======
-void to_json(BasicJsonType& j, const typename BasicJsonType::binary_t& bin)
->>>>>>> origin/backend-mansi
 {
     external_constructor<value_t::binary>::construct(j, bin);
 }
 
 template<typename BasicJsonType, typename T,
          enable_if_t<std::is_convertible<T, BasicJsonType>::value, int> = 0>
-<<<<<<< HEAD
 inline void to_json(BasicJsonType& j, const std::valarray<T>& arr)
-=======
-void to_json(BasicJsonType& j, const std::valarray<T>& arr)
->>>>>>> origin/backend-mansi
 {
     external_constructor<value_t::array>::construct(j, std::move(arr));
 }
 
 template<typename BasicJsonType>
-<<<<<<< HEAD
 inline void to_json(BasicJsonType& j, typename BasicJsonType::array_t&& arr)
-=======
-void to_json(BasicJsonType& j, typename BasicJsonType::array_t&& arr)
->>>>>>> origin/backend-mansi
 {
     external_constructor<value_t::array>::construct(j, std::move(arr));
 }
 
 template < typename BasicJsonType, typename CompatibleObjectType,
            enable_if_t < is_compatible_object_type<BasicJsonType, CompatibleObjectType>::value&& !is_basic_json<CompatibleObjectType>::value, int > = 0 >
-<<<<<<< HEAD
 inline void to_json(BasicJsonType& j, const CompatibleObjectType& obj)
-=======
-void to_json(BasicJsonType& j, const CompatibleObjectType& obj)
->>>>>>> origin/backend-mansi
 {
     external_constructor<value_t::object>::construct(j, obj);
 }
 
 template<typename BasicJsonType>
-<<<<<<< HEAD
 inline void to_json(BasicJsonType& j, typename BasicJsonType::object_t&& obj)
-=======
-void to_json(BasicJsonType& j, typename BasicJsonType::object_t&& obj)
->>>>>>> origin/backend-mansi
 {
     external_constructor<value_t::object>::construct(j, std::move(obj));
 }
@@ -7355,21 +6048,13 @@ template <
     enable_if_t < !std::is_constructible<typename BasicJsonType::string_t,
                   const T(&)[N]>::value, // NOLINT(cppcoreguidelines-avoid-c-arrays,hicpp-avoid-c-arrays,modernize-avoid-c-arrays)
                   int > = 0 >
-<<<<<<< HEAD
 inline void to_json(BasicJsonType& j, const T(&arr)[N]) // NOLINT(cppcoreguidelines-avoid-c-arrays,hicpp-avoid-c-arrays,modernize-avoid-c-arrays)
-=======
-void to_json(BasicJsonType& j, const T(&arr)[N]) // NOLINT(cppcoreguidelines-avoid-c-arrays,hicpp-avoid-c-arrays,modernize-avoid-c-arrays)
->>>>>>> origin/backend-mansi
 {
     external_constructor<value_t::array>::construct(j, arr);
 }
 
 template < typename BasicJsonType, typename T1, typename T2, enable_if_t < std::is_constructible<BasicJsonType, T1>::value&& std::is_constructible<BasicJsonType, T2>::value, int > = 0 >
-<<<<<<< HEAD
 inline void to_json(BasicJsonType& j, const std::pair<T1, T2>& p)
-=======
-void to_json(BasicJsonType& j, const std::pair<T1, T2>& p)
->>>>>>> origin/backend-mansi
 {
     j = { p.first, p.second };
 }
@@ -7377,26 +6062,17 @@ void to_json(BasicJsonType& j, const std::pair<T1, T2>& p)
 // for https://github.com/nlohmann/json/pull/1134
 template<typename BasicJsonType, typename T,
          enable_if_t<std::is_same<T, iteration_proxy_value<typename BasicJsonType::iterator>>::value, int> = 0>
-<<<<<<< HEAD
 inline void to_json(BasicJsonType& j, const T& b)
-=======
-void to_json(BasicJsonType& j, const T& b)
->>>>>>> origin/backend-mansi
 {
     j = { {b.key(), b.value()} };
 }
 
 template<typename BasicJsonType, typename Tuple, std::size_t... Idx>
-<<<<<<< HEAD
 inline void to_json_tuple_impl(BasicJsonType& j, const Tuple& t, index_sequence<Idx...> /*unused*/)
-=======
-void to_json_tuple_impl(BasicJsonType& j, const Tuple& t, index_sequence<Idx...> /*unused*/)
->>>>>>> origin/backend-mansi
 {
     j = { std::get<Idx>(t)... };
 }
 
-<<<<<<< HEAD
 template<typename BasicJsonType, typename Tuple>
 inline void to_json_tuple_impl(BasicJsonType& j, const Tuple& /*unused*/, index_sequence<> /*unused*/)
 {
@@ -7406,17 +6082,12 @@ inline void to_json_tuple_impl(BasicJsonType& j, const Tuple& /*unused*/, index_
 
 template<typename BasicJsonType, typename T, enable_if_t<is_constructible_tuple<BasicJsonType, T>::value, int > = 0>
 inline void to_json(BasicJsonType& j, const T& t)
-=======
-template<typename BasicJsonType, typename T, enable_if_t<is_constructible_tuple<BasicJsonType, T>::value, int > = 0>
-void to_json(BasicJsonType& j, const T& t)
->>>>>>> origin/backend-mansi
 {
     to_json_tuple_impl(j, t, make_index_sequence<std::tuple_size<T>::value> {});
 }
 
 #if JSON_HAS_FILESYSTEM || JSON_HAS_EXPERIMENTAL_FILESYSTEM
 template<typename BasicJsonType>
-<<<<<<< HEAD
 inline void to_json(BasicJsonType& j, const std_fs::path& p)
 {
 #ifdef JSON_HAS_CPP_20
@@ -7425,11 +6096,6 @@ inline void to_json(BasicJsonType& j, const std_fs::path& p)
 #else
     j = p.u8string(); // returns std::string in C++17
 #endif
-=======
-void to_json(BasicJsonType& j, const std_fs::path& p)
-{
-    j = p.string();
->>>>>>> origin/backend-mansi
 }
 #endif
 
@@ -7444,16 +6110,12 @@ struct to_json_fn
 };
 }  // namespace detail
 
-<<<<<<< HEAD
 #ifndef JSON_HAS_CPP_17
-=======
->>>>>>> origin/backend-mansi
 /// namespace to hold default `to_json` function
 /// to see why this is required:
 /// http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2015/n4381.html
 namespace // NOLINT(cert-dcl59-cpp,fuchsia-header-anon-namespaces,google-build-namespaces)
 {
-<<<<<<< HEAD
 #endif
 JSON_INLINE_VARIABLE constexpr const auto& to_json = // NOLINT(misc-definitions-in-headers)
     detail::static_const<detail::to_json_fn>::value;
@@ -7467,19 +6129,6 @@ NLOHMANN_JSON_NAMESPACE_END
 
 
 NLOHMANN_JSON_NAMESPACE_BEGIN
-=======
-constexpr const auto& to_json = detail::static_const<detail::to_json_fn>::value; // NOLINT(misc-definitions-in-headers)
-} // namespace
-} // namespace nlohmann
-
-// #include <nlohmann/detail/meta/identity_tag.hpp>
-
-// #include <nlohmann/detail/meta/type_traits.hpp>
-
-
-namespace nlohmann
-{
->>>>>>> origin/backend-mansi
 
 /// @sa https://json.nlohmann.me/api/adl_serializer/
 template<typename ValueType, typename>
@@ -7515,7 +6164,6 @@ struct adl_serializer
         ::nlohmann::to_json(j, std::forward<TargetType>(val));
     }
 };
-<<<<<<< HEAD
 
 NLOHMANN_JSON_NAMESPACE_END
 
@@ -7528,26 +6176,16 @@ NLOHMANN_JSON_NAMESPACE_END
 // SPDX-FileCopyrightText: 2013 - 2025 Niels Lohmann <https://nlohmann.me>
 // SPDX-License-Identifier: MIT
 
-=======
-}  // namespace nlohmann
-
-// #include <nlohmann/byte_container_with_subtype.hpp>
->>>>>>> origin/backend-mansi
 
 
 #include <cstdint> // uint8_t, uint64_t
 #include <tuple> // tie
 #include <utility> // move
 
-<<<<<<< HEAD
 // #include <nlohmann/detail/abi_macros.hpp>
 
 
 NLOHMANN_JSON_NAMESPACE_BEGIN
-=======
-namespace nlohmann
-{
->>>>>>> origin/backend-mansi
 
 /// @brief an internal type for a backed binary type
 /// @sa https://json.nlohmann.me/api/byte_container_with_subtype/
@@ -7633,11 +6271,7 @@ class byte_container_with_subtype : public BinaryType
     bool m_has_subtype = false;
 };
 
-<<<<<<< HEAD
 NLOHMANN_JSON_NAMESPACE_END
-=======
-}  // namespace nlohmann
->>>>>>> origin/backend-mansi
 
 // #include <nlohmann/detail/conversions/from_json.hpp>
 
@@ -7646,7 +6280,6 @@ NLOHMANN_JSON_NAMESPACE_END
 // #include <nlohmann/detail/exceptions.hpp>
 
 // #include <nlohmann/detail/hash.hpp>
-<<<<<<< HEAD
 //     __ _____ _____ _____
 //  __|  |   __|     |   | |  JSON for Modern C++
 // |  |  |__   |  |  | | | |  version 3.12.0
@@ -7655,29 +6288,18 @@ NLOHMANN_JSON_NAMESPACE_END
 // SPDX-FileCopyrightText: 2013 - 2025 Niels Lohmann <https://nlohmann.me>
 // SPDX-License-Identifier: MIT
 
-=======
->>>>>>> origin/backend-mansi
 
 
 #include <cstdint> // uint8_t
 #include <cstddef> // size_t
 #include <functional> // hash
 
-<<<<<<< HEAD
 // #include <nlohmann/detail/abi_macros.hpp>
-=======
-// #include <nlohmann/detail/macro_scope.hpp>
->>>>>>> origin/backend-mansi
 
 // #include <nlohmann/detail/value_t.hpp>
 
 
-<<<<<<< HEAD
 NLOHMANN_JSON_NAMESPACE_BEGIN
-=======
-namespace nlohmann
-{
->>>>>>> origin/backend-mansi
 namespace detail
 {
 
@@ -7788,7 +6410,6 @@ std::size_t hash(const BasicJsonType& j)
 }
 
 }  // namespace detail
-<<<<<<< HEAD
 NLOHMANN_JSON_NAMESPACE_END
 
 // #include <nlohmann/detail/input/binary_reader.hpp>
@@ -7800,11 +6421,6 @@ NLOHMANN_JSON_NAMESPACE_END
 // SPDX-FileCopyrightText: 2013 - 2025 Niels Lohmann <https://nlohmann.me>
 // SPDX-License-Identifier: MIT
 
-=======
-}  // namespace nlohmann
-
-// #include <nlohmann/detail/input/binary_reader.hpp>
->>>>>>> origin/backend-mansi
 
 
 #include <algorithm> // generate_n
@@ -7819,17 +6435,13 @@ NLOHMANN_JSON_NAMESPACE_END
 #include <string> // char_traits, string
 #include <utility> // make_pair, move
 #include <vector> // vector
-<<<<<<< HEAD
 #ifdef __cpp_lib_byteswap
     #include <bit>  //byteswap
 #endif
-=======
->>>>>>> origin/backend-mansi
 
 // #include <nlohmann/detail/exceptions.hpp>
 
 // #include <nlohmann/detail/input/input_adapters.hpp>
-<<<<<<< HEAD
 //     __ _____ _____ _____
 //  __|  |   __|     |   | |  JSON for Modern C++
 // |  |  |__   |  |  | | | |  version 3.12.0
@@ -7838,8 +6450,6 @@ NLOHMANN_JSON_NAMESPACE_END
 // SPDX-FileCopyrightText: 2013 - 2025 Niels Lohmann <https://nlohmann.me>
 // SPDX-License-Identifier: MIT
 
-=======
->>>>>>> origin/backend-mansi
 
 
 #include <array> // array
@@ -7857,16 +6467,12 @@ NLOHMANN_JSON_NAMESPACE_END
     #include <istream>  // istream
 #endif                  // JSON_NO_IO
 
-<<<<<<< HEAD
 // #include <nlohmann/detail/exceptions.hpp>
 
-=======
->>>>>>> origin/backend-mansi
 // #include <nlohmann/detail/iterators/iterator_traits.hpp>
 
 // #include <nlohmann/detail/macro_scope.hpp>
 
-<<<<<<< HEAD
 // #include <nlohmann/detail/meta/type_traits.hpp>
 
 
@@ -7876,15 +6482,6 @@ namespace detail
 
 /// the supported input formats
 enum class input_format_t { json, cbor, msgpack, ubjson, bson, bjdata };
-=======
-
-namespace nlohmann
-{
-namespace detail
-{
-/// the supported input formats
-enum class input_format_t { json, cbor, msgpack, ubjson, bson };
->>>>>>> origin/backend-mansi
 
 ////////////////////
 // input adapters //
@@ -7903,13 +6500,9 @@ class file_input_adapter
     JSON_HEDLEY_NON_NULL(2)
     explicit file_input_adapter(std::FILE* f) noexcept
         : m_file(f)
-<<<<<<< HEAD
     {
         JSON_ASSERT(m_file != nullptr);
     }
-=======
-    {}
->>>>>>> origin/backend-mansi
 
     // make class move-only
     file_input_adapter(const file_input_adapter&) = delete;
@@ -7923,7 +6516,6 @@ class file_input_adapter
         return std::fgetc(m_file);
     }
 
-<<<<<<< HEAD
     // returns the number of characters successfully read
     template<class T>
     std::size_t get_elements(T* dest, std::size_t count = 1)
@@ -7931,17 +6523,11 @@ class file_input_adapter
         return fread(dest, 1, sizeof(T) * count, m_file);
     }
 
-=======
->>>>>>> origin/backend-mansi
   private:
     /// the file pointer to read from
     std::FILE* m_file;
 };
 
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/backend-mansi
 /*!
 Input adapter for a (caching) istream. Ignores a UFT Byte Order Mark at
 beginning of input. Does not support changing the underlying std::streambuf
@@ -7996,7 +6582,6 @@ class input_stream_adapter
         return res;
     }
 
-<<<<<<< HEAD
     template<class T>
     std::size_t get_elements(T* dest, std::size_t count = 1)
     {
@@ -8008,8 +6593,6 @@ class input_stream_adapter
         return res;
     }
 
-=======
->>>>>>> origin/backend-mansi
   private:
     /// the associated input stream
     std::istream* is = nullptr;
@@ -8029,24 +6612,15 @@ class iterator_input_adapter
         : current(std::move(first)), end(std::move(last))
     {}
 
-<<<<<<< HEAD
     typename char_traits<char_type>::int_type get_character()
     {
         if (JSON_HEDLEY_LIKELY(current != end))
         {
             auto result = char_traits<char_type>::to_int_type(*current);
-=======
-    typename std::char_traits<char_type>::int_type get_character()
-    {
-        if (JSON_HEDLEY_LIKELY(current != end))
-        {
-            auto result = std::char_traits<char_type>::to_int_type(*current);
->>>>>>> origin/backend-mansi
             std::advance(current, 1);
             return result;
         }
 
-<<<<<<< HEAD
         return char_traits<char_type>::eof();
     }
 
@@ -8068,9 +6642,6 @@ class iterator_input_adapter
             }
         }
         return count * sizeof(T);
-=======
-        return std::char_traits<char_type>::eof();
->>>>>>> origin/backend-mansi
     }
 
   private:
@@ -8086,10 +6657,6 @@ class iterator_input_adapter
     }
 };
 
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/backend-mansi
 template<typename BaseInputAdapter, size_t T>
 struct wide_string_input_helper;
 
@@ -8213,11 +6780,7 @@ struct wide_string_input_helper<BaseInputAdapter, 2>
     }
 };
 
-<<<<<<< HEAD
 // Wraps another input adapter to convert wide character types into individual bytes.
-=======
-// Wraps another input apdater to convert wide character types into individual bytes.
->>>>>>> origin/backend-mansi
 template<typename BaseInputAdapter, typename WideCharType>
 class wide_string_input_adapter
 {
@@ -8244,7 +6807,6 @@ class wide_string_input_adapter
         return utf8_bytes[utf8_bytes_index++];
     }
 
-<<<<<<< HEAD
     // parsing binary with wchar doesn't make sense, but since the parsing mode can be runtime, we need something here
     template<class T>
     std::size_t get_elements(T* /*dest*/, std::size_t /*count*/ = 1)
@@ -8252,8 +6814,6 @@ class wide_string_input_adapter
         JSON_THROW(parse_error::create(112, 1, "wide string type cannot be interpreted as binary data", nullptr));
     }
 
-=======
->>>>>>> origin/backend-mansi
   private:
     BaseInputAdapter base_adapter;
 
@@ -8272,10 +6832,6 @@ class wide_string_input_adapter
     std::size_t utf8_bytes_filled = 0;
 };
 
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/backend-mansi
 template<typename IteratorType, typename Enable = void>
 struct iterator_input_adapter_factory
 {
@@ -8346,11 +6902,7 @@ struct container_input_adapter_factory< ContainerType,
 }
        };
 
-<<<<<<< HEAD
 }  // namespace container_input_adapter_factory_impl
-=======
-} // namespace container_input_adapter_factory_impl
->>>>>>> origin/backend-mansi
 
 template<typename ContainerType>
 typename container_input_adapter_factory_impl::container_input_adapter_factory<ContainerType>::adapter_type input_adapter(const ContainerType& container)
@@ -8358,23 +6910,17 @@ typename container_input_adapter_factory_impl::container_input_adapter_factory<C
     return container_input_adapter_factory_impl::container_input_adapter_factory<ContainerType>::create(container);
 }
 
-<<<<<<< HEAD
 // specialization for std::string
 using string_input_adapter_type = decltype(input_adapter(std::declval<std::string>()));
 
-=======
->>>>>>> origin/backend-mansi
 #ifndef JSON_NO_IO
 // Special cases with fast paths
 inline file_input_adapter input_adapter(std::FILE* file)
 {
-<<<<<<< HEAD
     if (file == nullptr)
     {
         JSON_THROW(parse_error::create(101, 0, "attempting to parse an empty input; check that your input string or stream contains the expected JSON", nullptr));
     }
-=======
->>>>>>> origin/backend-mansi
     return file_input_adapter(file);
 }
 
@@ -8401,7 +6947,6 @@ template < typename CharT,
                int >::type = 0 >
 contiguous_bytes_input_adapter input_adapter(CharT b)
 {
-<<<<<<< HEAD
     if (b == nullptr)
     {
         JSON_THROW(parse_error::create(101, 0, "attempting to parse an empty input; check that your input string or stream contains the expected JSON", nullptr));
@@ -8409,11 +6954,6 @@ contiguous_bytes_input_adapter input_adapter(CharT b)
     auto length = std::strlen(reinterpret_cast<const char*>(b));
     const auto* ptr = reinterpret_cast<const char*>(b);
     return input_adapter(ptr, ptr + length); // cppcheck-suppress[nullPointerArithmeticRedundantCheck]
-=======
-    auto length = std::strlen(reinterpret_cast<const char*>(b));
-    const auto* ptr = reinterpret_cast<const char*>(b);
-    return input_adapter(ptr, ptr + length);
->>>>>>> origin/backend-mansi
 }
 
 template<typename T, std::size_t N>
@@ -8452,7 +6992,6 @@ class span_input_adapter
   private:
     contiguous_bytes_input_adapter ia;
 };
-<<<<<<< HEAD
 
 }  // namespace detail
 NLOHMANN_JSON_NAMESPACE_END
@@ -8466,26 +7005,16 @@ NLOHMANN_JSON_NAMESPACE_END
 // SPDX-FileCopyrightText: 2013 - 2025 Niels Lohmann <https://nlohmann.me>
 // SPDX-License-Identifier: MIT
 
-=======
-}  // namespace detail
-}  // namespace nlohmann
-
-// #include <nlohmann/detail/input/json_sax.hpp>
->>>>>>> origin/backend-mansi
 
 
 #include <cstddef>
 #include <string> // string
-<<<<<<< HEAD
 #include <type_traits> // enable_if_t
-=======
->>>>>>> origin/backend-mansi
 #include <utility> // move
 #include <vector> // vector
 
 // #include <nlohmann/detail/exceptions.hpp>
 
-<<<<<<< HEAD
 // #include <nlohmann/detail/input/lexer.hpp>
 //     __ _____ _____ _____
 //  __|  |   __|     |   | |  JSON for Modern C++
@@ -8496,715 +7025,6 @@ NLOHMANN_JSON_NAMESPACE_END
 // SPDX-License-Identifier: MIT
 
 
-=======
-// #include <nlohmann/detail/macro_scope.hpp>
-
-
-namespace nlohmann
-{
-
-/*!
-@brief SAX interface
-
-This class describes the SAX interface used by @ref nlohmann::json::sax_parse.
-Each function is called in different situations while the input is parsed. The
-boolean return value informs the parser whether to continue processing the
-input.
-*/
-template<typename BasicJsonType>
-struct json_sax
-{
-    using number_integer_t = typename BasicJsonType::number_integer_t;
-    using number_unsigned_t = typename BasicJsonType::number_unsigned_t;
-    using number_float_t = typename BasicJsonType::number_float_t;
-    using string_t = typename BasicJsonType::string_t;
-    using binary_t = typename BasicJsonType::binary_t;
-
-    /*!
-    @brief a null value was read
-    @return whether parsing should proceed
-    */
-    virtual bool null() = 0;
-
-    /*!
-    @brief a boolean value was read
-    @param[in] val  boolean value
-    @return whether parsing should proceed
-    */
-    virtual bool boolean(bool val) = 0;
-
-    /*!
-    @brief an integer number was read
-    @param[in] val  integer value
-    @return whether parsing should proceed
-    */
-    virtual bool number_integer(number_integer_t val) = 0;
-
-    /*!
-    @brief an unsigned integer number was read
-    @param[in] val  unsigned integer value
-    @return whether parsing should proceed
-    */
-    virtual bool number_unsigned(number_unsigned_t val) = 0;
-
-    /*!
-    @brief a floating-point number was read
-    @param[in] val  floating-point value
-    @param[in] s    raw token value
-    @return whether parsing should proceed
-    */
-    virtual bool number_float(number_float_t val, const string_t& s) = 0;
-
-    /*!
-    @brief a string value was read
-    @param[in] val  string value
-    @return whether parsing should proceed
-    @note It is safe to move the passed string value.
-    */
-    virtual bool string(string_t& val) = 0;
-
-    /*!
-    @brief a binary value was read
-    @param[in] val  binary value
-    @return whether parsing should proceed
-    @note It is safe to move the passed binary value.
-    */
-    virtual bool binary(binary_t& val) = 0;
-
-    /*!
-    @brief the beginning of an object was read
-    @param[in] elements  number of object elements or -1 if unknown
-    @return whether parsing should proceed
-    @note binary formats may report the number of elements
-    */
-    virtual bool start_object(std::size_t elements) = 0;
-
-    /*!
-    @brief an object key was read
-    @param[in] val  object key
-    @return whether parsing should proceed
-    @note It is safe to move the passed string.
-    */
-    virtual bool key(string_t& val) = 0;
-
-    /*!
-    @brief the end of an object was read
-    @return whether parsing should proceed
-    */
-    virtual bool end_object() = 0;
-
-    /*!
-    @brief the beginning of an array was read
-    @param[in] elements  number of array elements or -1 if unknown
-    @return whether parsing should proceed
-    @note binary formats may report the number of elements
-    */
-    virtual bool start_array(std::size_t elements) = 0;
-
-    /*!
-    @brief the end of an array was read
-    @return whether parsing should proceed
-    */
-    virtual bool end_array() = 0;
-
-    /*!
-    @brief a parse error occurred
-    @param[in] position    the position in the input where the error occurs
-    @param[in] last_token  the last read token
-    @param[in] ex          an exception object describing the error
-    @return whether parsing should proceed (must return false)
-    */
-    virtual bool parse_error(std::size_t position,
-                             const std::string& last_token,
-                             const detail::exception& ex) = 0;
-
-    json_sax() = default;
-    json_sax(const json_sax&) = default;
-    json_sax(json_sax&&) noexcept = default;
-    json_sax& operator=(const json_sax&) = default;
-    json_sax& operator=(json_sax&&) noexcept = default;
-    virtual ~json_sax() = default;
-};
-
-
-namespace detail
-{
-/*!
-@brief SAX implementation to create a JSON value from SAX events
-
-This class implements the @ref json_sax interface and processes the SAX events
-to create a JSON value which makes it basically a DOM parser. The structure or
-hierarchy of the JSON value is managed by the stack `ref_stack` which contains
-a pointer to the respective array or object for each recursion depth.
-
-After successful parsing, the value that is passed by reference to the
-constructor contains the parsed value.
-
-@tparam BasicJsonType  the JSON type
-*/
-template<typename BasicJsonType>
-class json_sax_dom_parser
-{
-  public:
-    using number_integer_t = typename BasicJsonType::number_integer_t;
-    using number_unsigned_t = typename BasicJsonType::number_unsigned_t;
-    using number_float_t = typename BasicJsonType::number_float_t;
-    using string_t = typename BasicJsonType::string_t;
-    using binary_t = typename BasicJsonType::binary_t;
-
-    /*!
-    @param[in,out] r  reference to a JSON value that is manipulated while
-                       parsing
-    @param[in] allow_exceptions_  whether parse errors yield exceptions
-    */
-    explicit json_sax_dom_parser(BasicJsonType& r, const bool allow_exceptions_ = true)
-        : root(r), allow_exceptions(allow_exceptions_)
-    {}
-
-    // make class move-only
-    json_sax_dom_parser(const json_sax_dom_parser&) = delete;
-    json_sax_dom_parser(json_sax_dom_parser&&) = default; // NOLINT(hicpp-noexcept-move,performance-noexcept-move-constructor)
-    json_sax_dom_parser& operator=(const json_sax_dom_parser&) = delete;
-    json_sax_dom_parser& operator=(json_sax_dom_parser&&) = default; // NOLINT(hicpp-noexcept-move,performance-noexcept-move-constructor)
-    ~json_sax_dom_parser() = default;
-
-    bool null()
-    {
-        handle_value(nullptr);
-        return true;
-    }
-
-    bool boolean(bool val)
-    {
-        handle_value(val);
-        return true;
-    }
-
-    bool number_integer(number_integer_t val)
-    {
-        handle_value(val);
-        return true;
-    }
-
-    bool number_unsigned(number_unsigned_t val)
-    {
-        handle_value(val);
-        return true;
-    }
-
-    bool number_float(number_float_t val, const string_t& /*unused*/)
-    {
-        handle_value(val);
-        return true;
-    }
-
-    bool string(string_t& val)
-    {
-        handle_value(val);
-        return true;
-    }
-
-    bool binary(binary_t& val)
-    {
-        handle_value(std::move(val));
-        return true;
-    }
-
-    bool start_object(std::size_t len)
-    {
-        ref_stack.push_back(handle_value(BasicJsonType::value_t::object));
-
-        if (JSON_HEDLEY_UNLIKELY(len != static_cast<std::size_t>(-1) && len > ref_stack.back()->max_size()))
-        {
-            JSON_THROW(out_of_range::create(408, "excessive object size: " + std::to_string(len), *ref_stack.back()));
-        }
-
-        return true;
-    }
-
-    bool key(string_t& val)
-    {
-        // add null at given key and store the reference for later
-        object_element = &(ref_stack.back()->m_value.object->operator[](val));
-        return true;
-    }
-
-    bool end_object()
-    {
-        ref_stack.back()->set_parents();
-        ref_stack.pop_back();
-        return true;
-    }
-
-    bool start_array(std::size_t len)
-    {
-        ref_stack.push_back(handle_value(BasicJsonType::value_t::array));
-
-        if (JSON_HEDLEY_UNLIKELY(len != static_cast<std::size_t>(-1) && len > ref_stack.back()->max_size()))
-        {
-            JSON_THROW(out_of_range::create(408, "excessive array size: " + std::to_string(len), *ref_stack.back()));
-        }
-
-        return true;
-    }
-
-    bool end_array()
-    {
-        ref_stack.back()->set_parents();
-        ref_stack.pop_back();
-        return true;
-    }
-
-    template<class Exception>
-    bool parse_error(std::size_t /*unused*/, const std::string& /*unused*/,
-                     const Exception& ex)
-    {
-        errored = true;
-        static_cast<void>(ex);
-        if (allow_exceptions)
-        {
-            JSON_THROW(ex);
-        }
-        return false;
-    }
-
-    constexpr bool is_errored() const
-    {
-        return errored;
-    }
-
-  private:
-    /*!
-    @invariant If the ref stack is empty, then the passed value will be the new
-               root.
-    @invariant If the ref stack contains a value, then it is an array or an
-               object to which we can add elements
-    */
-    template<typename Value>
-    JSON_HEDLEY_RETURNS_NON_NULL
-    BasicJsonType* handle_value(Value&& v)
-    {
-        if (ref_stack.empty())
-        {
-            root = BasicJsonType(std::forward<Value>(v));
-            return &root;
-        }
-
-        JSON_ASSERT(ref_stack.back()->is_array() || ref_stack.back()->is_object());
-
-        if (ref_stack.back()->is_array())
-        {
-            ref_stack.back()->m_value.array->emplace_back(std::forward<Value>(v));
-            return &(ref_stack.back()->m_value.array->back());
-        }
-
-        JSON_ASSERT(ref_stack.back()->is_object());
-        JSON_ASSERT(object_element);
-        *object_element = BasicJsonType(std::forward<Value>(v));
-        return object_element;
-    }
-
-    /// the parsed JSON value
-    BasicJsonType& root;
-    /// stack to model hierarchy of values
-    std::vector<BasicJsonType*> ref_stack {};
-    /// helper to hold the reference for the next object element
-    BasicJsonType* object_element = nullptr;
-    /// whether a syntax error occurred
-    bool errored = false;
-    /// whether to throw exceptions in case of errors
-    const bool allow_exceptions = true;
-};
-
-template<typename BasicJsonType>
-class json_sax_dom_callback_parser
-{
-  public:
-    using number_integer_t = typename BasicJsonType::number_integer_t;
-    using number_unsigned_t = typename BasicJsonType::number_unsigned_t;
-    using number_float_t = typename BasicJsonType::number_float_t;
-    using string_t = typename BasicJsonType::string_t;
-    using binary_t = typename BasicJsonType::binary_t;
-    using parser_callback_t = typename BasicJsonType::parser_callback_t;
-    using parse_event_t = typename BasicJsonType::parse_event_t;
-
-    json_sax_dom_callback_parser(BasicJsonType& r,
-                                 const parser_callback_t cb,
-                                 const bool allow_exceptions_ = true)
-        : root(r), callback(cb), allow_exceptions(allow_exceptions_)
-    {
-        keep_stack.push_back(true);
-    }
-
-    // make class move-only
-    json_sax_dom_callback_parser(const json_sax_dom_callback_parser&) = delete;
-    json_sax_dom_callback_parser(json_sax_dom_callback_parser&&) = default; // NOLINT(hicpp-noexcept-move,performance-noexcept-move-constructor)
-    json_sax_dom_callback_parser& operator=(const json_sax_dom_callback_parser&) = delete;
-    json_sax_dom_callback_parser& operator=(json_sax_dom_callback_parser&&) = default; // NOLINT(hicpp-noexcept-move,performance-noexcept-move-constructor)
-    ~json_sax_dom_callback_parser() = default;
-
-    bool null()
-    {
-        handle_value(nullptr);
-        return true;
-    }
-
-    bool boolean(bool val)
-    {
-        handle_value(val);
-        return true;
-    }
-
-    bool number_integer(number_integer_t val)
-    {
-        handle_value(val);
-        return true;
-    }
-
-    bool number_unsigned(number_unsigned_t val)
-    {
-        handle_value(val);
-        return true;
-    }
-
-    bool number_float(number_float_t val, const string_t& /*unused*/)
-    {
-        handle_value(val);
-        return true;
-    }
-
-    bool string(string_t& val)
-    {
-        handle_value(val);
-        return true;
-    }
-
-    bool binary(binary_t& val)
-    {
-        handle_value(std::move(val));
-        return true;
-    }
-
-    bool start_object(std::size_t len)
-    {
-        // check callback for object start
-        const bool keep = callback(static_cast<int>(ref_stack.size()), parse_event_t::object_start, discarded);
-        keep_stack.push_back(keep);
-
-        auto val = handle_value(BasicJsonType::value_t::object, true);
-        ref_stack.push_back(val.second);
-
-        // check object limit
-        if (ref_stack.back() && JSON_HEDLEY_UNLIKELY(len != static_cast<std::size_t>(-1) && len > ref_stack.back()->max_size()))
-        {
-            JSON_THROW(out_of_range::create(408, "excessive object size: " + std::to_string(len), *ref_stack.back()));
-        }
-
-        return true;
-    }
-
-    bool key(string_t& val)
-    {
-        BasicJsonType k = BasicJsonType(val);
-
-        // check callback for key
-        const bool keep = callback(static_cast<int>(ref_stack.size()), parse_event_t::key, k);
-        key_keep_stack.push_back(keep);
-
-        // add discarded value at given key and store the reference for later
-        if (keep && ref_stack.back())
-        {
-            object_element = &(ref_stack.back()->m_value.object->operator[](val) = discarded);
-        }
-
-        return true;
-    }
-
-    bool end_object()
-    {
-        if (ref_stack.back())
-        {
-            if (!callback(static_cast<int>(ref_stack.size()) - 1, parse_event_t::object_end, *ref_stack.back()))
-            {
-                // discard object
-                *ref_stack.back() = discarded;
-            }
-            else
-            {
-                ref_stack.back()->set_parents();
-            }
-        }
-
-        JSON_ASSERT(!ref_stack.empty());
-        JSON_ASSERT(!keep_stack.empty());
-        ref_stack.pop_back();
-        keep_stack.pop_back();
-
-        if (!ref_stack.empty() && ref_stack.back() && ref_stack.back()->is_structured())
-        {
-            // remove discarded value
-            for (auto it = ref_stack.back()->begin(); it != ref_stack.back()->end(); ++it)
-            {
-                if (it->is_discarded())
-                {
-                    ref_stack.back()->erase(it);
-                    break;
-                }
-            }
-        }
-
-        return true;
-    }
-
-    bool start_array(std::size_t len)
-    {
-        const bool keep = callback(static_cast<int>(ref_stack.size()), parse_event_t::array_start, discarded);
-        keep_stack.push_back(keep);
-
-        auto val = handle_value(BasicJsonType::value_t::array, true);
-        ref_stack.push_back(val.second);
-
-        // check array limit
-        if (ref_stack.back() && JSON_HEDLEY_UNLIKELY(len != static_cast<std::size_t>(-1) && len > ref_stack.back()->max_size()))
-        {
-            JSON_THROW(out_of_range::create(408, "excessive array size: " + std::to_string(len), *ref_stack.back()));
-        }
-
-        return true;
-    }
-
-    bool end_array()
-    {
-        bool keep = true;
-
-        if (ref_stack.back())
-        {
-            keep = callback(static_cast<int>(ref_stack.size()) - 1, parse_event_t::array_end, *ref_stack.back());
-            if (keep)
-            {
-                ref_stack.back()->set_parents();
-            }
-            else
-            {
-                // discard array
-                *ref_stack.back() = discarded;
-            }
-        }
-
-        JSON_ASSERT(!ref_stack.empty());
-        JSON_ASSERT(!keep_stack.empty());
-        ref_stack.pop_back();
-        keep_stack.pop_back();
-
-        // remove discarded value
-        if (!keep && !ref_stack.empty() && ref_stack.back()->is_array())
-        {
-            ref_stack.back()->m_value.array->pop_back();
-        }
-
-        return true;
-    }
-
-    template<class Exception>
-    bool parse_error(std::size_t /*unused*/, const std::string& /*unused*/,
-                     const Exception& ex)
-    {
-        errored = true;
-        static_cast<void>(ex);
-        if (allow_exceptions)
-        {
-            JSON_THROW(ex);
-        }
-        return false;
-    }
-
-    constexpr bool is_errored() const
-    {
-        return errored;
-    }
-
-  private:
-    /*!
-    @param[in] v  value to add to the JSON value we build during parsing
-    @param[in] skip_callback  whether we should skip calling the callback
-               function; this is required after start_array() and
-               start_object() SAX events, because otherwise we would call the
-               callback function with an empty array or object, respectively.
-
-    @invariant If the ref stack is empty, then the passed value will be the new
-               root.
-    @invariant If the ref stack contains a value, then it is an array or an
-               object to which we can add elements
-
-    @return pair of boolean (whether value should be kept) and pointer (to the
-            passed value in the ref_stack hierarchy; nullptr if not kept)
-    */
-    template<typename Value>
-    std::pair<bool, BasicJsonType*> handle_value(Value&& v, const bool skip_callback = false)
-    {
-        JSON_ASSERT(!keep_stack.empty());
-
-        // do not handle this value if we know it would be added to a discarded
-        // container
-        if (!keep_stack.back())
-        {
-            return {false, nullptr};
-        }
-
-        // create value
-        auto value = BasicJsonType(std::forward<Value>(v));
-
-        // check callback
-        const bool keep = skip_callback || callback(static_cast<int>(ref_stack.size()), parse_event_t::value, value);
-
-        // do not handle this value if we just learnt it shall be discarded
-        if (!keep)
-        {
-            return {false, nullptr};
-        }
-
-        if (ref_stack.empty())
-        {
-            root = std::move(value);
-            return {true, &root};
-        }
-
-        // skip this value if we already decided to skip the parent
-        // (https://github.com/nlohmann/json/issues/971#issuecomment-413678360)
-        if (!ref_stack.back())
-        {
-            return {false, nullptr};
-        }
-
-        // we now only expect arrays and objects
-        JSON_ASSERT(ref_stack.back()->is_array() || ref_stack.back()->is_object());
-
-        // array
-        if (ref_stack.back()->is_array())
-        {
-            ref_stack.back()->m_value.array->emplace_back(std::move(value));
-            return {true, &(ref_stack.back()->m_value.array->back())};
-        }
-
-        // object
-        JSON_ASSERT(ref_stack.back()->is_object());
-        // check if we should store an element for the current key
-        JSON_ASSERT(!key_keep_stack.empty());
-        const bool store_element = key_keep_stack.back();
-        key_keep_stack.pop_back();
-
-        if (!store_element)
-        {
-            return {false, nullptr};
-        }
-
-        JSON_ASSERT(object_element);
-        *object_element = std::move(value);
-        return {true, object_element};
-    }
-
-    /// the parsed JSON value
-    BasicJsonType& root;
-    /// stack to model hierarchy of values
-    std::vector<BasicJsonType*> ref_stack {};
-    /// stack to manage which values to keep
-    std::vector<bool> keep_stack {};
-    /// stack to manage which object keys to keep
-    std::vector<bool> key_keep_stack {};
-    /// helper to hold the reference for the next object element
-    BasicJsonType* object_element = nullptr;
-    /// whether a syntax error occurred
-    bool errored = false;
-    /// callback function
-    const parser_callback_t callback = nullptr;
-    /// whether to throw exceptions in case of errors
-    const bool allow_exceptions = true;
-    /// a discarded value for the callback
-    BasicJsonType discarded = BasicJsonType::value_t::discarded;
-};
-
-template<typename BasicJsonType>
-class json_sax_acceptor
-{
-  public:
-    using number_integer_t = typename BasicJsonType::number_integer_t;
-    using number_unsigned_t = typename BasicJsonType::number_unsigned_t;
-    using number_float_t = typename BasicJsonType::number_float_t;
-    using string_t = typename BasicJsonType::string_t;
-    using binary_t = typename BasicJsonType::binary_t;
-
-    bool null()
-    {
-        return true;
-    }
-
-    bool boolean(bool /*unused*/)
-    {
-        return true;
-    }
-
-    bool number_integer(number_integer_t /*unused*/)
-    {
-        return true;
-    }
-
-    bool number_unsigned(number_unsigned_t /*unused*/)
-    {
-        return true;
-    }
-
-    bool number_float(number_float_t /*unused*/, const string_t& /*unused*/)
-    {
-        return true;
-    }
-
-    bool string(string_t& /*unused*/)
-    {
-        return true;
-    }
-
-    bool binary(binary_t& /*unused*/)
-    {
-        return true;
-    }
-
-    bool start_object(std::size_t /*unused*/ = static_cast<std::size_t>(-1))
-    {
-        return true;
-    }
-
-    bool key(string_t& /*unused*/)
-    {
-        return true;
-    }
-
-    bool end_object()
-    {
-        return true;
-    }
-
-    bool start_array(std::size_t /*unused*/ = static_cast<std::size_t>(-1))
-    {
-        return true;
-    }
-
-    bool end_array()
-    {
-        return true;
-    }
-
-    bool parse_error(std::size_t /*unused*/, const std::string& /*unused*/, const detail::exception& /*unused*/)
-    {
-        return false;
-    }
-};
-}  // namespace detail
-
-}  // namespace nlohmann
-
-// #include <nlohmann/detail/input/lexer.hpp>
-
->>>>>>> origin/backend-mansi
 
 #include <array> // array
 #include <clocale> // localeconv
@@ -9222,7 +7042,6 @@ class json_sax_acceptor
 
 // #include <nlohmann/detail/macro_scope.hpp>
 
-<<<<<<< HEAD
 // #include <nlohmann/detail/meta/type_traits.hpp>
 
 
@@ -9230,13 +7049,6 @@ NLOHMANN_JSON_NAMESPACE_BEGIN
 namespace detail
 {
 
-=======
-
-namespace nlohmann
-{
-namespace detail
-{
->>>>>>> origin/backend-mansi
 ///////////
 // lexer //
 ///////////
@@ -9326,11 +7138,7 @@ class lexer : public lexer_base<BasicJsonType>
     using number_float_t = typename BasicJsonType::number_float_t;
     using string_t = typename BasicJsonType::string_t;
     using char_type = typename InputAdapterType::char_type;
-<<<<<<< HEAD
     using char_int_type = typename char_traits<char_type>::int_type;
-=======
-    using char_int_type = typename std::char_traits<char_type>::int_type;
->>>>>>> origin/backend-mansi
 
   public:
     using token_type = typename lexer_base<BasicJsonType>::token_type;
@@ -9437,11 +7245,7 @@ class lexer : public lexer_base<BasicJsonType>
         for (auto range = ranges.begin(); range != ranges.end(); ++range)
         {
             get();
-<<<<<<< HEAD
             if (JSON_HEDLEY_LIKELY(*range <= current && current <= *(++range))) // NOLINT(bugprone-inc-dec-in-conditions)
-=======
-            if (JSON_HEDLEY_LIKELY(*range <= current && current <= *(++range)))
->>>>>>> origin/backend-mansi
             {
                 add(current);
             }
@@ -9484,11 +7288,7 @@ class lexer : public lexer_base<BasicJsonType>
             switch (get())
             {
                 // end of file while parsing string
-<<<<<<< HEAD
                 case char_traits<char_type>::eof():
-=======
-                case std::char_traits<char_type>::eof():
->>>>>>> origin/backend-mansi
                 {
                     error_message = "invalid string: missing closing quote";
                     return token_type::parse_error;
@@ -10077,11 +7877,7 @@ class lexer : public lexer_base<BasicJsonType>
                     {
                         case '\n':
                         case '\r':
-<<<<<<< HEAD
                         case char_traits<char_type>::eof():
-=======
-                        case std::char_traits<char_type>::eof():
->>>>>>> origin/backend-mansi
                         case '\0':
                             return true;
 
@@ -10098,11 +7894,7 @@ class lexer : public lexer_base<BasicJsonType>
                 {
                     switch (get())
                     {
-<<<<<<< HEAD
                         case char_traits<char_type>::eof():
-=======
-                        case std::char_traits<char_type>::eof():
->>>>>>> origin/backend-mansi
                         case '\0':
                         {
                             error_message = "invalid comment; missing closing '*/'";
@@ -10197,11 +7989,7 @@ class lexer : public lexer_base<BasicJsonType>
           locale's decimal point is used instead of `.` to work with the
           locale-dependent converters.
     */
-<<<<<<< HEAD
     token_type scan_number()  // lgtm [cpp/use-of-goto] `goto` is used in this function to implement the number-parsing state machine described above. By design, any finite input will eventually reach the "done" state or return token_type::parse_error. In each intermediate state, 1 byte of the input is appended to the token_buffer vector, and only the already initialized variables token_buffer, number_type, and error_message are manipulated.
-=======
-    token_type scan_number()  // lgtm [cpp/use-of-goto]
->>>>>>> origin/backend-mansi
     {
         // reset token_buffer to store the number's bytes
         reset();
@@ -10283,10 +8071,7 @@ scan_number_zero:
             case '.':
             {
                 add(decimal_point_char);
-<<<<<<< HEAD
                 decimal_point_position = token_buffer.size() - 1;
-=======
->>>>>>> origin/backend-mansi
                 goto scan_number_decimal1;
             }
 
@@ -10323,10 +8108,7 @@ scan_number_any1:
             case '.':
             {
                 add(decimal_point_char);
-<<<<<<< HEAD
                 decimal_point_position = token_buffer.size() - 1;
-=======
->>>>>>> origin/backend-mansi
                 goto scan_number_decimal1;
             }
 
@@ -10487,11 +8269,7 @@ scan_number_done:
         // we are done scanning a number)
         unget();
 
-<<<<<<< HEAD
         char* endptr = nullptr; // NOLINT(misc-const-correctness,cppcoreguidelines-pro-type-vararg,hicpp-vararg)
-=======
-        char* endptr = nullptr; // NOLINT(cppcoreguidelines-pro-type-vararg,hicpp-vararg)
->>>>>>> origin/backend-mansi
         errno = 0;
 
         // try to parse integers first and fall back to floats
@@ -10502,11 +8280,7 @@ scan_number_done:
             // we checked the number format before
             JSON_ASSERT(endptr == token_buffer.data() + token_buffer.size());
 
-<<<<<<< HEAD
             if (errno != ERANGE)
-=======
-            if (errno == 0)
->>>>>>> origin/backend-mansi
             {
                 value_unsigned = static_cast<number_unsigned_t>(x);
                 if (value_unsigned == x)
@@ -10522,11 +8296,7 @@ scan_number_done:
             // we checked the number format before
             JSON_ASSERT(endptr == token_buffer.data() + token_buffer.size());
 
-<<<<<<< HEAD
             if (errno != ERANGE)
-=======
-            if (errno == 0)
->>>>>>> origin/backend-mansi
             {
                 value_integer = static_cast<number_integer_t>(x);
                 if (value_integer == x)
@@ -10555,17 +8325,10 @@ scan_number_done:
     token_type scan_literal(const char_type* literal_text, const std::size_t length,
                             token_type return_type)
     {
-<<<<<<< HEAD
         JSON_ASSERT(char_traits<char_type>::to_char_type(current) == literal_text[0]);
         for (std::size_t i = 1; i < length; ++i)
         {
             if (JSON_HEDLEY_UNLIKELY(char_traits<char_type>::to_char_type(get()) != literal_text[i]))
-=======
-        JSON_ASSERT(std::char_traits<char_type>::to_char_type(current) == literal_text[0]);
-        for (std::size_t i = 1; i < length; ++i)
-        {
-            if (JSON_HEDLEY_UNLIKELY(std::char_traits<char_type>::to_char_type(get()) != literal_text[i]))
->>>>>>> origin/backend-mansi
             {
                 error_message = "invalid literal";
                 return token_type::parse_error;
@@ -10583,12 +8346,8 @@ scan_number_done:
     {
         token_buffer.clear();
         token_string.clear();
-<<<<<<< HEAD
         decimal_point_position = std::string::npos;
         token_string.push_back(char_traits<char_type>::to_char_type(current));
-=======
-        token_string.push_back(std::char_traits<char_type>::to_char_type(current));
->>>>>>> origin/backend-mansi
     }
 
     /*
@@ -10596,11 +8355,7 @@ scan_number_done:
 
     This function provides the interface to the used input adapter. It does
     not throw in case the input reached EOF, but returns a
-<<<<<<< HEAD
     `char_traits<char>::eof()` in that case.  Stores the scanned characters
-=======
-    `std::char_traits<char>::eof()` in that case.  Stores the scanned characters
->>>>>>> origin/backend-mansi
     for use in error messages.
 
     @return character read from the input
@@ -10620,15 +8375,9 @@ scan_number_done:
             current = ia.get_character();
         }
 
-<<<<<<< HEAD
         if (JSON_HEDLEY_LIKELY(current != char_traits<char_type>::eof()))
         {
             token_string.push_back(char_traits<char_type>::to_char_type(current));
-=======
-        if (JSON_HEDLEY_LIKELY(current != std::char_traits<char_type>::eof()))
-        {
-            token_string.push_back(std::char_traits<char_type>::to_char_type(current));
->>>>>>> origin/backend-mansi
         }
 
         if (current == '\n')
@@ -10667,11 +8416,7 @@ scan_number_done:
             --position.chars_read_current_line;
         }
 
-<<<<<<< HEAD
         if (JSON_HEDLEY_LIKELY(current != char_traits<char_type>::eof()))
-=======
-        if (JSON_HEDLEY_LIKELY(current != std::char_traits<char_type>::eof()))
->>>>>>> origin/backend-mansi
         {
             JSON_ASSERT(!token_string.empty());
             token_string.pop_back();
@@ -10710,14 +8455,11 @@ scan_number_done:
     /// return current string value (implicitly resets the token; useful only once)
     string_t& get_string()
     {
-<<<<<<< HEAD
         // translate decimal points from locale back to '.' (#4084)
         if (decimal_point_char != '.' && decimal_point_position != std::string::npos)
         {
             token_buffer[decimal_point_position] = '.';
         }
-=======
->>>>>>> origin/backend-mansi
         return token_buffer;
     }
 
@@ -10873,11 +8615,7 @@ scan_number_done:
             // end of input (the null byte is needed when parsing from
             // string literals)
             case '\0':
-<<<<<<< HEAD
             case char_traits<char_type>::eof():
-=======
-            case std::char_traits<char_type>::eof():
->>>>>>> origin/backend-mansi
                 return token_type::end_of_input;
 
             // error
@@ -10895,11 +8633,7 @@ scan_number_done:
     const bool ignore_comments = false;
 
     /// the current character
-<<<<<<< HEAD
     char_int_type current = char_traits<char_type>::eof();
-=======
-    char_int_type current = std::char_traits<char_type>::eof();
->>>>>>> origin/backend-mansi
 
     /// whether the next get() call should just return current
     bool next_unget = false;
@@ -10923,7 +8657,6 @@ scan_number_done:
 
     /// the decimal point
     const char_int_type decimal_point_char = '.';
-<<<<<<< HEAD
     /// the position of the decimal point in the input
     std::size_t decimal_point_position = std::string::npos;
 };
@@ -11903,16 +9636,10 @@ class json_sax_acceptor
 NLOHMANN_JSON_NAMESPACE_END
 
 // #include <nlohmann/detail/input/lexer.hpp>
-=======
-};
-}  // namespace detail
-}  // namespace nlohmann
->>>>>>> origin/backend-mansi
 
 // #include <nlohmann/detail/macro_scope.hpp>
 
 // #include <nlohmann/detail/meta/is_sax.hpp>
-<<<<<<< HEAD
 //     __ _____ _____ _____
 //  __|  |   __|     |   | |  JSON for Modern C++
 // |  |  |__   |  |  | | | |  version 3.12.0
@@ -11921,35 +9648,23 @@ NLOHMANN_JSON_NAMESPACE_END
 // SPDX-FileCopyrightText: 2013 - 2025 Niels Lohmann <https://nlohmann.me>
 // SPDX-License-Identifier: MIT
 
-=======
->>>>>>> origin/backend-mansi
 
 
 #include <cstdint> // size_t
 #include <utility> // declval
 #include <string> // string
 
-<<<<<<< HEAD
 // #include <nlohmann/detail/abi_macros.hpp>
 
-=======
->>>>>>> origin/backend-mansi
 // #include <nlohmann/detail/meta/detected.hpp>
 
 // #include <nlohmann/detail/meta/type_traits.hpp>
 
 
-<<<<<<< HEAD
 NLOHMANN_JSON_NAMESPACE_BEGIN
 namespace detail
 {
 
-=======
-namespace nlohmann
-{
-namespace detail
-{
->>>>>>> origin/backend-mansi
 template<typename T>
 using null_function_t = decltype(std::declval<T&>().null());
 
@@ -12084,7 +9799,6 @@ struct is_sax_static_asserts
         "Missing/invalid function: bool parse_error(std::size_t, const "
         "std::string&, const exception&)");
 };
-<<<<<<< HEAD
 
 }  // namespace detail
 NLOHMANN_JSON_NAMESPACE_END
@@ -12097,18 +9811,6 @@ NLOHMANN_JSON_NAMESPACE_END
 
 
 NLOHMANN_JSON_NAMESPACE_BEGIN
-=======
-}  // namespace detail
-}  // namespace nlohmann
-
-// #include <nlohmann/detail/meta/type_traits.hpp>
-
-// #include <nlohmann/detail/value_t.hpp>
-
-
-namespace nlohmann
-{
->>>>>>> origin/backend-mansi
 namespace detail
 {
 
@@ -12132,10 +9834,6 @@ static inline bool little_endianness(int num = 1) noexcept
     return *reinterpret_cast<char*>(&num) == 1;
 }
 
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/backend-mansi
 ///////////////////
 // binary reader //
 ///////////////////
@@ -12143,11 +9841,7 @@ static inline bool little_endianness(int num = 1) noexcept
 /*!
 @brief deserialization of CBOR, MessagePack, and UBJSON values
 */
-<<<<<<< HEAD
 template<typename BasicJsonType, typename InputAdapterType, typename SAX = json_sax_dom_parser<BasicJsonType, InputAdapterType>>
-=======
-template<typename BasicJsonType, typename InputAdapterType, typename SAX = json_sax_dom_parser<BasicJsonType>>
->>>>>>> origin/backend-mansi
 class binary_reader
 {
     using number_integer_t = typename BasicJsonType::number_integer_t;
@@ -12157,11 +9851,7 @@ class binary_reader
     using binary_t = typename BasicJsonType::binary_t;
     using json_sax_t = SAX;
     using char_type = typename InputAdapterType::char_type;
-<<<<<<< HEAD
     using char_int_type = typename char_traits<char_type>::int_type;
-=======
-    using char_int_type = typename std::char_traits<char_type>::int_type;
->>>>>>> origin/backend-mansi
 
   public:
     /*!
@@ -12169,11 +9859,7 @@ class binary_reader
 
     @param[in] adapter  input adapter to read from
     */
-<<<<<<< HEAD
     explicit binary_reader(InputAdapterType&& adapter, const input_format_t format = input_format_t::json) noexcept : ia(std::move(adapter)), input_format(format)
-=======
-    explicit binary_reader(InputAdapterType&& adapter) noexcept : ia(std::move(adapter))
->>>>>>> origin/backend-mansi
     {
         (void)detail::is_sax_static_asserts<SAX, BasicJsonType> {};
     }
@@ -12217,10 +9903,7 @@ class binary_reader
                 break;
 
             case input_format_t::ubjson:
-<<<<<<< HEAD
             case input_format_t::bjdata:
-=======
->>>>>>> origin/backend-mansi
                 result = parse_ubjson_internal();
                 break;
 
@@ -12232,11 +9915,7 @@ class binary_reader
         // strict mode: next byte must be EOF
         if (result && strict)
         {
-<<<<<<< HEAD
             if (input_format == input_format_t::ubjson || input_format == input_format_t::bjdata)
-=======
-            if (format == input_format_t::ubjson)
->>>>>>> origin/backend-mansi
             {
                 get_ignore_noop();
             }
@@ -12245,17 +9924,10 @@ class binary_reader
                 get();
             }
 
-<<<<<<< HEAD
             if (JSON_HEDLEY_UNLIKELY(current != char_traits<char_type>::eof()))
             {
                 return sax->parse_error(chars_read, get_token_string(), parse_error::create(110, chars_read,
                                         exception_message(input_format, concat("expected end of input; last byte: 0x", get_token_string()), "value"), nullptr));
-=======
-            if (JSON_HEDLEY_UNLIKELY(current != std::char_traits<char_type>::eof()))
-            {
-                return sax->parse_error(chars_read, get_token_string(),
-                                        parse_error::create(110, chars_read, exception_message(format, "expected end of input; last byte: 0x" + get_token_string(), "value"), BasicJsonType()));
->>>>>>> origin/backend-mansi
             }
         }
 
@@ -12276,11 +9948,7 @@ class binary_reader
         std::int32_t document_size{};
         get_number<std::int32_t, true>(input_format_t::bson, document_size);
 
-<<<<<<< HEAD
         if (JSON_HEDLEY_UNLIKELY(!sax->start_object(detail::unknown_size())))
-=======
-        if (JSON_HEDLEY_UNLIKELY(!sax->start_object(static_cast<std::size_t>(-1))))
->>>>>>> origin/backend-mansi
         {
             return false;
         }
@@ -12335,18 +10003,11 @@ class binary_reader
         if (JSON_HEDLEY_UNLIKELY(len < 1))
         {
             auto last_token = get_token_string();
-<<<<<<< HEAD
             return sax->parse_error(chars_read, last_token, parse_error::create(112, chars_read,
                                     exception_message(input_format_t::bson, concat("string length must be at least 1, is ", std::to_string(len)), "string"), nullptr));
         }
 
         return get_string(input_format_t::bson, len - static_cast<NumberType>(1), result) && get() != char_traits<char_type>::eof();
-=======
-            return sax->parse_error(chars_read, last_token, parse_error::create(112, chars_read, exception_message(input_format_t::bson, "string length must be at least 1, is " + std::to_string(len), "string"), BasicJsonType()));
-        }
-
-        return get_string(input_format_t::bson, len - static_cast<NumberType>(1), result) && get() != std::char_traits<char_type>::eof();
->>>>>>> origin/backend-mansi
     }
 
     /*!
@@ -12364,12 +10025,8 @@ class binary_reader
         if (JSON_HEDLEY_UNLIKELY(len < 0))
         {
             auto last_token = get_token_string();
-<<<<<<< HEAD
             return sax->parse_error(chars_read, last_token, parse_error::create(112, chars_read,
                                     exception_message(input_format_t::bson, concat("byte array length cannot be negative, is ", std::to_string(len)), "binary"), nullptr));
-=======
-            return sax->parse_error(chars_read, last_token, parse_error::create(112, chars_read, exception_message(input_format_t::bson, "byte array length cannot be negative, is " + std::to_string(len), "binary"), BasicJsonType()));
->>>>>>> origin/backend-mansi
         }
 
         // All BSON binary values have a subtype
@@ -12447,26 +10104,19 @@ class binary_reader
                 return get_number<std::int64_t, true>(input_format_t::bson, value) && sax->number_integer(value);
             }
 
-<<<<<<< HEAD
             case 0x11: // uint64
             {
                 std::uint64_t value{};
                 return get_number<std::uint64_t, true>(input_format_t::bson, value) && sax->number_unsigned(value);
             }
 
-=======
->>>>>>> origin/backend-mansi
             default: // anything else not supported (yet)
             {
                 std::array<char, 3> cr{{}};
                 static_cast<void>((std::snprintf)(cr.data(), cr.size(), "%.2hhX", static_cast<unsigned char>(element_type))); // NOLINT(cppcoreguidelines-pro-type-vararg,hicpp-vararg)
-<<<<<<< HEAD
                 const std::string cr_str{cr.data()};
                 return sax->parse_error(element_type_parse_position, cr_str,
                                         parse_error::create(114, element_type_parse_position, concat("Unsupported BSON record type 0x", cr_str), nullptr));
-=======
-                return sax->parse_error(element_type_parse_position, std::string(cr.data()), parse_error::create(114, element_type_parse_position, "Unsupported BSON record type 0x" + std::string(cr.data()), BasicJsonType()));
->>>>>>> origin/backend-mansi
             }
         }
     }
@@ -12526,11 +10176,7 @@ class binary_reader
         std::int32_t document_size{};
         get_number<std::int32_t, true>(input_format_t::bson, document_size);
 
-<<<<<<< HEAD
         if (JSON_HEDLEY_UNLIKELY(!sax->start_array(detail::unknown_size())))
-=======
-        if (JSON_HEDLEY_UNLIKELY(!sax->start_array(static_cast<std::size_t>(-1))))
->>>>>>> origin/backend-mansi
         {
             return false;
         }
@@ -12561,11 +10207,7 @@ class binary_reader
         switch (get_char ? get() : current)
         {
             // EOF
-<<<<<<< HEAD
             case char_traits<char_type>::eof():
-=======
-            case std::char_traits<char_type>::eof():
->>>>>>> origin/backend-mansi
                 return unexpect_eof(input_format_t::cbor, "value");
 
             // Integer 0x00..0x17 (0..23)
@@ -12766,12 +10408,8 @@ class binary_reader
             case 0x95:
             case 0x96:
             case 0x97:
-<<<<<<< HEAD
                 return get_cbor_array(
                            conditional_static_cast<std::size_t>(static_cast<unsigned int>(current) & 0x1Fu), tag_handler);
-=======
-                return get_cbor_array(static_cast<std::size_t>(static_cast<unsigned int>(current) & 0x1Fu), tag_handler);
->>>>>>> origin/backend-mansi
 
             case 0x98: // array (one-byte uint8_t for n follows)
             {
@@ -12788,29 +10426,17 @@ class binary_reader
             case 0x9A: // array (four-byte uint32_t for n follow)
             {
                 std::uint32_t len{};
-<<<<<<< HEAD
                 return get_number(input_format_t::cbor, len) && get_cbor_array(conditional_static_cast<std::size_t>(len), tag_handler);
-=======
-                return get_number(input_format_t::cbor, len) && get_cbor_array(static_cast<std::size_t>(len), tag_handler);
->>>>>>> origin/backend-mansi
             }
 
             case 0x9B: // array (eight-byte uint64_t for n follow)
             {
                 std::uint64_t len{};
-<<<<<<< HEAD
                 return get_number(input_format_t::cbor, len) && get_cbor_array(conditional_static_cast<std::size_t>(len), tag_handler);
             }
 
             case 0x9F: // array (indefinite length)
                 return get_cbor_array(detail::unknown_size(), tag_handler);
-=======
-                return get_number(input_format_t::cbor, len) && get_cbor_array(detail::conditional_static_cast<std::size_t>(len), tag_handler);
-            }
-
-            case 0x9F: // array (indefinite length)
-                return get_cbor_array(static_cast<std::size_t>(-1), tag_handler);
->>>>>>> origin/backend-mansi
 
             // map (0x00..0x17 pairs of data items follow)
             case 0xA0:
@@ -12837,11 +10463,7 @@ class binary_reader
             case 0xB5:
             case 0xB6:
             case 0xB7:
-<<<<<<< HEAD
                 return get_cbor_object(conditional_static_cast<std::size_t>(static_cast<unsigned int>(current) & 0x1Fu), tag_handler);
-=======
-                return get_cbor_object(static_cast<std::size_t>(static_cast<unsigned int>(current) & 0x1Fu), tag_handler);
->>>>>>> origin/backend-mansi
 
             case 0xB8: // map (one-byte uint8_t for n follows)
             {
@@ -12858,29 +10480,17 @@ class binary_reader
             case 0xBA: // map (four-byte uint32_t for n follow)
             {
                 std::uint32_t len{};
-<<<<<<< HEAD
                 return get_number(input_format_t::cbor, len) && get_cbor_object(conditional_static_cast<std::size_t>(len), tag_handler);
-=======
-                return get_number(input_format_t::cbor, len) && get_cbor_object(static_cast<std::size_t>(len), tag_handler);
->>>>>>> origin/backend-mansi
             }
 
             case 0xBB: // map (eight-byte uint64_t for n follow)
             {
                 std::uint64_t len{};
-<<<<<<< HEAD
                 return get_number(input_format_t::cbor, len) && get_cbor_object(conditional_static_cast<std::size_t>(len), tag_handler);
             }
 
             case 0xBF: // map (indefinite length)
                 return get_cbor_object(detail::unknown_size(), tag_handler);
-=======
-                return get_number(input_format_t::cbor, len) && get_cbor_object(detail::conditional_static_cast<std::size_t>(len), tag_handler);
-            }
-
-            case 0xBF: // map (indefinite length)
-                return get_cbor_object(static_cast<std::size_t>(-1), tag_handler);
->>>>>>> origin/backend-mansi
 
             case 0xC6: // tagged item
             case 0xC7:
@@ -12907,12 +10517,8 @@ class binary_reader
                     case cbor_tag_handler_t::error:
                     {
                         auto last_token = get_token_string();
-<<<<<<< HEAD
                         return sax->parse_error(chars_read, last_token, parse_error::create(112, chars_read,
                                                 exception_message(input_format_t::cbor, concat("invalid byte: 0x", last_token), "value"), nullptr));
-=======
-                        return sax->parse_error(chars_read, last_token, parse_error::create(112, chars_read, exception_message(input_format_t::cbor, "invalid byte: 0x" + last_token, "value"), BasicJsonType()));
->>>>>>> origin/backend-mansi
                     }
 
                     case cbor_tag_handler_t::ignore:
@@ -13069,12 +10675,8 @@ class binary_reader
             default: // anything else (0xFF is handled inside the other types)
             {
                 auto last_token = get_token_string();
-<<<<<<< HEAD
                 return sax->parse_error(chars_read, last_token, parse_error::create(112, chars_read,
                                         exception_message(input_format_t::cbor, concat("invalid byte: 0x", last_token), "value"), nullptr));
-=======
-                return sax->parse_error(chars_read, last_token, parse_error::create(112, chars_read, exception_message(input_format_t::cbor, "invalid byte: 0x" + last_token, "value"), BasicJsonType()));
->>>>>>> origin/backend-mansi
             }
         }
     }
@@ -13169,12 +10771,8 @@ class binary_reader
             default:
             {
                 auto last_token = get_token_string();
-<<<<<<< HEAD
                 return sax->parse_error(chars_read, last_token, parse_error::create(113, chars_read,
                                         exception_message(input_format_t::cbor, concat("expected length specification (0x60-0x7B) or indefinite string type (0x7F); last byte: 0x", last_token), "string"), nullptr));
-=======
-                return sax->parse_error(chars_read, last_token, parse_error::create(113, chars_read, exception_message(input_format_t::cbor, "expected length specification (0x60-0x7B) or indefinite string type (0x7F); last byte: 0x" + last_token, "string"), BasicJsonType()));
->>>>>>> origin/backend-mansi
             }
         }
     }
@@ -13273,22 +10871,14 @@ class binary_reader
             default:
             {
                 auto last_token = get_token_string();
-<<<<<<< HEAD
                 return sax->parse_error(chars_read, last_token, parse_error::create(113, chars_read,
                                         exception_message(input_format_t::cbor, concat("expected length specification (0x40-0x5B) or indefinite binary array type (0x5F); last byte: 0x", last_token), "binary"), nullptr));
-=======
-                return sax->parse_error(chars_read, last_token, parse_error::create(113, chars_read, exception_message(input_format_t::cbor, "expected length specification (0x40-0x5B) or indefinite binary array type (0x5F); last byte: 0x" + last_token, "binary"), BasicJsonType()));
->>>>>>> origin/backend-mansi
             }
         }
     }
 
     /*!
-<<<<<<< HEAD
     @param[in] len  the length of the array or detail::unknown_size() for an
-=======
-    @param[in] len  the length of the array or static_cast<std::size_t>(-1) for an
->>>>>>> origin/backend-mansi
                     array of indefinite size
     @param[in] tag_handler how CBOR tags should be treated
     @return whether array creation completed
@@ -13301,11 +10891,7 @@ class binary_reader
             return false;
         }
 
-<<<<<<< HEAD
         if (len != detail::unknown_size())
-=======
-        if (len != static_cast<std::size_t>(-1))
->>>>>>> origin/backend-mansi
         {
             for (std::size_t i = 0; i < len; ++i)
             {
@@ -13330,11 +10916,7 @@ class binary_reader
     }
 
     /*!
-<<<<<<< HEAD
     @param[in] len  the length of the object or detail::unknown_size() for an
-=======
-    @param[in] len  the length of the object or static_cast<std::size_t>(-1) for an
->>>>>>> origin/backend-mansi
                     object of indefinite size
     @param[in] tag_handler how CBOR tags should be treated
     @return whether object creation completed
@@ -13350,11 +10932,7 @@ class binary_reader
         if (len != 0)
         {
             string_t key;
-<<<<<<< HEAD
             if (len != detail::unknown_size())
-=======
-            if (len != static_cast<std::size_t>(-1))
->>>>>>> origin/backend-mansi
             {
                 for (std::size_t i = 0; i < len; ++i)
                 {
@@ -13404,11 +10982,7 @@ class binary_reader
         switch (get())
         {
             // EOF
-<<<<<<< HEAD
             case char_traits<char_type>::eof():
-=======
-            case std::char_traits<char_type>::eof():
->>>>>>> origin/backend-mansi
                 return unexpect_eof(input_format_t::msgpack, "value");
 
             // positive fixint
@@ -13559,11 +11133,7 @@ class binary_reader
             case 0x8D:
             case 0x8E:
             case 0x8F:
-<<<<<<< HEAD
                 return get_msgpack_object(conditional_static_cast<std::size_t>(static_cast<unsigned int>(current) & 0x0Fu));
-=======
-                return get_msgpack_object(static_cast<std::size_t>(static_cast<unsigned int>(current) & 0x0Fu));
->>>>>>> origin/backend-mansi
 
             // fixarray
             case 0x90:
@@ -13582,11 +11152,7 @@ class binary_reader
             case 0x9D:
             case 0x9E:
             case 0x9F:
-<<<<<<< HEAD
                 return get_msgpack_array(conditional_static_cast<std::size_t>(static_cast<unsigned int>(current) & 0x0Fu));
-=======
-                return get_msgpack_array(static_cast<std::size_t>(static_cast<unsigned int>(current) & 0x0Fu));
->>>>>>> origin/backend-mansi
 
             // fixstr
             case 0xA0:
@@ -13723,11 +11289,7 @@ class binary_reader
             case 0xDD: // array 32
             {
                 std::uint32_t len{};
-<<<<<<< HEAD
                 return get_number(input_format_t::msgpack, len) && get_msgpack_array(conditional_static_cast<std::size_t>(len));
-=======
-                return get_number(input_format_t::msgpack, len) && get_msgpack_array(static_cast<std::size_t>(len));
->>>>>>> origin/backend-mansi
             }
 
             case 0xDE: // map 16
@@ -13739,11 +11301,7 @@ class binary_reader
             case 0xDF: // map 32
             {
                 std::uint32_t len{};
-<<<<<<< HEAD
                 return get_number(input_format_t::msgpack, len) && get_msgpack_object(conditional_static_cast<std::size_t>(len));
-=======
-                return get_number(input_format_t::msgpack, len) && get_msgpack_object(static_cast<std::size_t>(len));
->>>>>>> origin/backend-mansi
             }
 
             // negative fixint
@@ -13784,12 +11342,8 @@ class binary_reader
             default: // anything else
             {
                 auto last_token = get_token_string();
-<<<<<<< HEAD
                 return sax->parse_error(chars_read, last_token, parse_error::create(112, chars_read,
                                         exception_message(input_format_t::msgpack, concat("invalid byte: 0x", last_token), "value"), nullptr));
-=======
-                return sax->parse_error(chars_read, last_token, parse_error::create(112, chars_read, exception_message(input_format_t::msgpack, "invalid byte: 0x" + last_token, "value"), BasicJsonType()));
->>>>>>> origin/backend-mansi
             }
         }
     }
@@ -13871,12 +11425,8 @@ class binary_reader
             default:
             {
                 auto last_token = get_token_string();
-<<<<<<< HEAD
                 return sax->parse_error(chars_read, last_token, parse_error::create(113, chars_read,
                                         exception_message(input_format_t::msgpack, concat("expected length specification (0xA0-0xBF, 0xD9-0xDB); last byte: 0x", last_token), "string"), nullptr));
-=======
-                return sax->parse_error(chars_read, last_token, parse_error::create(113, chars_read, exception_message(input_format_t::msgpack, "expected length specification (0xA0-0xBF, 0xD9-0xDB); last byte: 0x" + last_token, "string"), BasicJsonType()));
->>>>>>> origin/backend-mansi
             }
         }
     }
@@ -14087,11 +11637,7 @@ class binary_reader
             get();  // TODO(niels): may we ignore N here?
         }
 
-<<<<<<< HEAD
         if (JSON_HEDLEY_UNLIKELY(!unexpect_eof(input_format, "value")))
-=======
-        if (JSON_HEDLEY_UNLIKELY(!unexpect_eof(input_format_t::ubjson, "value")))
->>>>>>> origin/backend-mansi
         {
             return false;
         }
@@ -14101,47 +11647,30 @@ class binary_reader
             case 'U':
             {
                 std::uint8_t len{};
-<<<<<<< HEAD
                 return get_number(input_format, len) && get_string(input_format, len, result);
-=======
-                return get_number(input_format_t::ubjson, len) && get_string(input_format_t::ubjson, len, result);
->>>>>>> origin/backend-mansi
             }
 
             case 'i':
             {
                 std::int8_t len{};
-<<<<<<< HEAD
                 return get_number(input_format, len) && get_string(input_format, len, result);
-=======
-                return get_number(input_format_t::ubjson, len) && get_string(input_format_t::ubjson, len, result);
->>>>>>> origin/backend-mansi
             }
 
             case 'I':
             {
                 std::int16_t len{};
-<<<<<<< HEAD
                 return get_number(input_format, len) && get_string(input_format, len, result);
-=======
-                return get_number(input_format_t::ubjson, len) && get_string(input_format_t::ubjson, len, result);
->>>>>>> origin/backend-mansi
             }
 
             case 'l':
             {
                 std::int32_t len{};
-<<<<<<< HEAD
                 return get_number(input_format, len) && get_string(input_format, len, result);
-=======
-                return get_number(input_format_t::ubjson, len) && get_string(input_format_t::ubjson, len, result);
->>>>>>> origin/backend-mansi
             }
 
             case 'L':
             {
                 std::int64_t len{};
-<<<<<<< HEAD
                 return get_number(input_format, len) && get_string(input_format, len, result);
             }
 
@@ -14248,20 +11777,10 @@ class binary_reader
             }
         }
         return true;
-=======
-                return get_number(input_format_t::ubjson, len) && get_string(input_format_t::ubjson, len, result);
-            }
-
-            default:
-                auto last_token = get_token_string();
-                return sax->parse_error(chars_read, last_token, parse_error::create(113, chars_read, exception_message(input_format_t::ubjson, "expected length type specification (U, i, I, l, L); last byte: 0x" + last_token, "string"), BasicJsonType()));
-        }
->>>>>>> origin/backend-mansi
     }
 
     /*!
     @param[out] result  determined size
-<<<<<<< HEAD
     @param[in,out] is_ndarray  for input, `true` means already inside an ndarray vector
                                or ndarray dimension is not allowed; `false` means ndarray
                                is allowed; for output, `true` means an ndarray is found;
@@ -14279,22 +11798,11 @@ class binary_reader
         }
 
         switch (prefix)
-=======
-    @return whether size determination completed
-    */
-    bool get_ubjson_size_value(std::size_t& result)
-    {
-        switch (get_ignore_noop())
->>>>>>> origin/backend-mansi
         {
             case 'U':
             {
                 std::uint8_t number{};
-<<<<<<< HEAD
                 if (JSON_HEDLEY_UNLIKELY(!get_number(input_format, number)))
-=======
-                if (JSON_HEDLEY_UNLIKELY(!get_number(input_format_t::ubjson, number)))
->>>>>>> origin/backend-mansi
                 {
                     return false;
                 }
@@ -14305,7 +11813,6 @@ class binary_reader
             case 'i':
             {
                 std::int8_t number{};
-<<<<<<< HEAD
                 if (JSON_HEDLEY_UNLIKELY(!get_number(input_format, number)))
                 {
                     return false;
@@ -14315,12 +11822,6 @@ class binary_reader
                     return sax->parse_error(chars_read, get_token_string(), parse_error::create(113, chars_read,
                                             exception_message(input_format, "count in an optimized container must be positive", "size"), nullptr));
                 }
-=======
-                if (JSON_HEDLEY_UNLIKELY(!get_number(input_format_t::ubjson, number)))
-                {
-                    return false;
-                }
->>>>>>> origin/backend-mansi
                 result = static_cast<std::size_t>(number); // NOLINT(bugprone-signed-char-misuse,cert-str34-c): number is not a char
                 return true;
             }
@@ -14328,7 +11829,6 @@ class binary_reader
             case 'I':
             {
                 std::int16_t number{};
-<<<<<<< HEAD
                 if (JSON_HEDLEY_UNLIKELY(!get_number(input_format, number)))
                 {
                     return false;
@@ -14338,12 +11838,6 @@ class binary_reader
                     return sax->parse_error(chars_read, get_token_string(), parse_error::create(113, chars_read,
                                             exception_message(input_format, "count in an optimized container must be positive", "size"), nullptr));
                 }
-=======
-                if (JSON_HEDLEY_UNLIKELY(!get_number(input_format_t::ubjson, number)))
-                {
-                    return false;
-                }
->>>>>>> origin/backend-mansi
                 result = static_cast<std::size_t>(number);
                 return true;
             }
@@ -14351,7 +11845,6 @@ class binary_reader
             case 'l':
             {
                 std::int32_t number{};
-<<<<<<< HEAD
                 if (JSON_HEDLEY_UNLIKELY(!get_number(input_format, number)))
                 {
                     return false;
@@ -14361,12 +11854,6 @@ class binary_reader
                     return sax->parse_error(chars_read, get_token_string(), parse_error::create(113, chars_read,
                                             exception_message(input_format, "count in an optimized container must be positive", "size"), nullptr));
                 }
-=======
-                if (JSON_HEDLEY_UNLIKELY(!get_number(input_format_t::ubjson, number)))
-                {
-                    return false;
-                }
->>>>>>> origin/backend-mansi
                 result = static_cast<std::size_t>(number);
                 return true;
             }
@@ -14374,7 +11861,6 @@ class binary_reader
             case 'L':
             {
                 std::int64_t number{};
-<<<<<<< HEAD
                 if (JSON_HEDLEY_UNLIKELY(!get_number(input_format, number)))
                 {
                     return false;
@@ -14401,9 +11887,6 @@ class binary_reader
                 }
                 std::uint16_t number{};
                 if (JSON_HEDLEY_UNLIKELY(!get_number(input_format, number)))
-=======
-                if (JSON_HEDLEY_UNLIKELY(!get_number(input_format_t::ubjson, number)))
->>>>>>> origin/backend-mansi
                 {
                     return false;
                 }
@@ -14411,7 +11894,6 @@ class binary_reader
                 return true;
             }
 
-<<<<<<< HEAD
             case 'm':
             {
                 if (input_format != input_format_t::bjdata)
@@ -14518,14 +12000,6 @@ class binary_reader
             message = "expected length type specification (U, i, u, I, m, l, M, L) after '#'; last byte: 0x" + last_token;
         }
         return sax->parse_error(chars_read, last_token, parse_error::create(113, chars_read, exception_message(input_format, message, "size"), nullptr));
-=======
-            default:
-            {
-                auto last_token = get_token_string();
-                return sax->parse_error(chars_read, last_token, parse_error::create(113, chars_read, exception_message(input_format_t::ubjson, "expected length type specification (U, i, I, l, L) after '#'; last byte: 0x" + last_token, "size"), BasicJsonType()));
-            }
-        }
->>>>>>> origin/backend-mansi
     }
 
     /*!
@@ -14535,7 +12009,6 @@ class binary_reader
     for a more compact representation.
 
     @param[out] result  pair of the size and the type
-<<<<<<< HEAD
     @param[in] inside_ndarray  whether the parser is parsing an ND array dimensional vector
 
     @return whether pair creation completed
@@ -14545,22 +12018,12 @@ class binary_reader
         result.first = npos; // size
         result.second = 0; // type
         bool is_ndarray = false;
-=======
-
-    @return whether pair creation completed
-    */
-    bool get_ubjson_size_type(std::pair<std::size_t, char_int_type>& result)
-    {
-        result.first = string_t::npos; // size
-        result.second = 0; // type
->>>>>>> origin/backend-mansi
 
         get_ignore_noop();
 
         if (current == '$')
         {
             result.second = get();  // must not ignore 'N', because 'N' maybe the type
-<<<<<<< HEAD
             if (input_format == input_format_t::bjdata
                     && JSON_HEDLEY_UNLIKELY(std::binary_search(bjd_optimized_type_markers.begin(), bjd_optimized_type_markers.end(), result.second)))
             {
@@ -14570,9 +12033,6 @@ class binary_reader
             }
 
             if (JSON_HEDLEY_UNLIKELY(!unexpect_eof(input_format, "type")))
-=======
-            if (JSON_HEDLEY_UNLIKELY(!unexpect_eof(input_format_t::ubjson, "type")))
->>>>>>> origin/backend-mansi
             {
                 return false;
             }
@@ -14580,16 +12040,11 @@ class binary_reader
             get_ignore_noop();
             if (JSON_HEDLEY_UNLIKELY(current != '#'))
             {
-<<<<<<< HEAD
                 if (JSON_HEDLEY_UNLIKELY(!unexpect_eof(input_format, "value")))
-=======
-                if (JSON_HEDLEY_UNLIKELY(!unexpect_eof(input_format_t::ubjson, "value")))
->>>>>>> origin/backend-mansi
                 {
                     return false;
                 }
                 auto last_token = get_token_string();
-<<<<<<< HEAD
                 return sax->parse_error(chars_read, last_token, parse_error::create(112, chars_read,
                                         exception_message(input_format, concat("expected '#' after type information; last byte: 0x", last_token), "size"), nullptr));
             }
@@ -14605,17 +12060,10 @@ class binary_reader
                 result.second |= (1 << 8); // use bit 8 to indicate ndarray, all UBJSON and BJData markers should be ASCII letters
             }
             return is_error;
-=======
-                return sax->parse_error(chars_read, last_token, parse_error::create(112, chars_read, exception_message(input_format_t::ubjson, "expected '#' after type information; last byte: 0x" + last_token, "size"), BasicJsonType()));
-            }
-
-            return get_ubjson_size_value(result.first);
->>>>>>> origin/backend-mansi
         }
 
         if (current == '#')
         {
-<<<<<<< HEAD
             const bool is_error = get_ubjson_size_value(result.first, is_ndarray);
             if (input_format == input_format_t::bjdata && is_ndarray)
             {
@@ -14623,9 +12071,6 @@ class binary_reader
                                         exception_message(input_format, "ndarray requires both type and size", "size"), nullptr));
             }
             return is_error;
-=======
-            return get_ubjson_size_value(result.first);
->>>>>>> origin/backend-mansi
         }
 
         return true;
@@ -14639,13 +12084,8 @@ class binary_reader
     {
         switch (prefix)
         {
-<<<<<<< HEAD
             case char_traits<char_type>::eof():  // EOF
                 return unexpect_eof(input_format, "value");
-=======
-            case std::char_traits<char_type>::eof():  // EOF
-                return unexpect_eof(input_format_t::ubjson, "value");
->>>>>>> origin/backend-mansi
 
             case 'T':  // true
                 return sax->boolean(true);
@@ -14655,7 +12095,6 @@ class binary_reader
             case 'Z':  // null
                 return sax->null();
 
-<<<<<<< HEAD
             case 'B':  // byte
             {
                 if (input_format != input_format_t::bjdata)
@@ -14670,48 +12109,29 @@ class binary_reader
             {
                 std::uint8_t number{};
                 return get_number(input_format, number) && sax->number_unsigned(number);
-=======
-            case 'U':
-            {
-                std::uint8_t number{};
-                return get_number(input_format_t::ubjson, number) && sax->number_unsigned(number);
->>>>>>> origin/backend-mansi
             }
 
             case 'i':
             {
                 std::int8_t number{};
-<<<<<<< HEAD
                 return get_number(input_format, number) && sax->number_integer(number);
-=======
-                return get_number(input_format_t::ubjson, number) && sax->number_integer(number);
->>>>>>> origin/backend-mansi
             }
 
             case 'I':
             {
                 std::int16_t number{};
-<<<<<<< HEAD
                 return get_number(input_format, number) && sax->number_integer(number);
-=======
-                return get_number(input_format_t::ubjson, number) && sax->number_integer(number);
->>>>>>> origin/backend-mansi
             }
 
             case 'l':
             {
                 std::int32_t number{};
-<<<<<<< HEAD
                 return get_number(input_format, number) && sax->number_integer(number);
-=======
-                return get_number(input_format_t::ubjson, number) && sax->number_integer(number);
->>>>>>> origin/backend-mansi
             }
 
             case 'L':
             {
                 std::int64_t number{};
-<<<<<<< HEAD
                 return get_number(input_format, number) && sax->number_integer(number);
             }
 
@@ -14795,29 +12215,18 @@ class binary_reader
                 return sax->number_float((half & 0x8000u) != 0
                                          ? static_cast<number_float_t>(-val)
                                          : static_cast<number_float_t>(val), "");
-=======
-                return get_number(input_format_t::ubjson, number) && sax->number_integer(number);
->>>>>>> origin/backend-mansi
             }
 
             case 'd':
             {
                 float number{};
-<<<<<<< HEAD
                 return get_number(input_format, number) && sax->number_float(static_cast<number_float_t>(number), "");
-=======
-                return get_number(input_format_t::ubjson, number) && sax->number_float(static_cast<number_float_t>(number), "");
->>>>>>> origin/backend-mansi
             }
 
             case 'D':
             {
                 double number{};
-<<<<<<< HEAD
                 return get_number(input_format, number) && sax->number_float(static_cast<number_float_t>(number), "");
-=======
-                return get_number(input_format_t::ubjson, number) && sax->number_float(static_cast<number_float_t>(number), "");
->>>>>>> origin/backend-mansi
             }
 
             case 'H':
@@ -14828,23 +12237,15 @@ class binary_reader
             case 'C':  // char
             {
                 get();
-<<<<<<< HEAD
                 if (JSON_HEDLEY_UNLIKELY(!unexpect_eof(input_format, "char")))
-=======
-                if (JSON_HEDLEY_UNLIKELY(!unexpect_eof(input_format_t::ubjson, "char")))
->>>>>>> origin/backend-mansi
                 {
                     return false;
                 }
                 if (JSON_HEDLEY_UNLIKELY(current > 127))
                 {
                     auto last_token = get_token_string();
-<<<<<<< HEAD
                     return sax->parse_error(chars_read, last_token, parse_error::create(113, chars_read,
                                             exception_message(input_format, concat("byte after 'C' must be in range 0x00..0x7F; last byte: 0x", last_token), "char"), nullptr));
-=======
-                    return sax->parse_error(chars_read, last_token, parse_error::create(113, chars_read, exception_message(input_format_t::ubjson, "byte after 'C' must be in range 0x00..0x7F; last byte: 0x" + last_token, "char"), BasicJsonType()));
->>>>>>> origin/backend-mansi
                 }
                 string_t s(1, static_cast<typename string_t::value_type>(current));
                 return sax->string(s);
@@ -14863,18 +12264,10 @@ class binary_reader
                 return get_ubjson_object();
 
             default: // anything else
-<<<<<<< HEAD
                 break;
         }
         auto last_token = get_token_string();
         return sax->parse_error(chars_read, last_token, parse_error::create(112, chars_read, exception_message(input_format, "invalid byte: 0x" + last_token, "value"), nullptr));
-=======
-            {
-                auto last_token = get_token_string();
-                return sax->parse_error(chars_read, last_token, parse_error::create(112, chars_read, exception_message(input_format_t::ubjson, "invalid byte: 0x" + last_token, "value"), BasicJsonType()));
-            }
-        }
->>>>>>> origin/backend-mansi
     }
 
     /*!
@@ -14888,7 +12281,6 @@ class binary_reader
             return false;
         }
 
-<<<<<<< HEAD
         // if bit-8 of size_and_type.second is set to 1, encode bjdata ndarray as an object in JData annotated array format (https://github.com/NeuroJSON/jdata):
         // {"_ArrayType_" : "typeid", "_ArraySize_" : [n1, n2, ...], "_ArrayData_" : [v1, v2, ...]}
 
@@ -14943,9 +12335,6 @@ class binary_reader
         }
 
         if (size_and_type.first != npos)
-=======
-        if (size_and_type.first != string_t::npos)
->>>>>>> origin/backend-mansi
         {
             if (JSON_HEDLEY_UNLIKELY(!sax->start_array(size_and_type.first)))
             {
@@ -14978,11 +12367,7 @@ class binary_reader
         }
         else
         {
-<<<<<<< HEAD
             if (JSON_HEDLEY_UNLIKELY(!sax->start_array(detail::unknown_size())))
-=======
-            if (JSON_HEDLEY_UNLIKELY(!sax->start_array(static_cast<std::size_t>(-1))))
->>>>>>> origin/backend-mansi
             {
                 return false;
             }
@@ -15011,7 +12396,6 @@ class binary_reader
             return false;
         }
 
-<<<<<<< HEAD
         // do not accept ND-array size in objects in BJData
         if (input_format == input_format_t::bjdata && size_and_type.first != npos && (size_and_type.second & (1 << 8)) != 0)
         {
@@ -15022,10 +12406,6 @@ class binary_reader
 
         string_t key;
         if (size_and_type.first != npos)
-=======
-        string_t key;
-        if (size_and_type.first != string_t::npos)
->>>>>>> origin/backend-mansi
         {
             if (JSON_HEDLEY_UNLIKELY(!sax->start_object(size_and_type.first)))
             {
@@ -15065,11 +12445,7 @@ class binary_reader
         }
         else
         {
-<<<<<<< HEAD
             if (JSON_HEDLEY_UNLIKELY(!sax->start_object(detail::unknown_size())))
-=======
-            if (JSON_HEDLEY_UNLIKELY(!sax->start_object(static_cast<std::size_t>(-1))))
->>>>>>> origin/backend-mansi
             {
                 return false;
             }
@@ -15099,12 +12475,8 @@ class binary_reader
     {
         // get size of following number string
         std::size_t size{};
-<<<<<<< HEAD
         bool no_ndarray = true;
         auto res = get_ubjson_size_value(size, no_ndarray);
-=======
-        auto res = get_ubjson_size_value(size);
->>>>>>> origin/backend-mansi
         if (JSON_HEDLEY_UNLIKELY(!res))
         {
             return res;
@@ -15115,11 +12487,7 @@ class binary_reader
         for (std::size_t i = 0; i < size; ++i)
         {
             get();
-<<<<<<< HEAD
             if (JSON_HEDLEY_UNLIKELY(!unexpect_eof(input_format, "number")))
-=======
-            if (JSON_HEDLEY_UNLIKELY(!unexpect_eof(input_format_t::ubjson, "number")))
->>>>>>> origin/backend-mansi
             {
                 return false;
             }
@@ -15137,12 +12505,8 @@ class binary_reader
 
         if (JSON_HEDLEY_UNLIKELY(result_remainder != token_type::end_of_input))
         {
-<<<<<<< HEAD
             return sax->parse_error(chars_read, number_string, parse_error::create(115, chars_read,
                                     exception_message(input_format, concat("invalid number text: ", number_lexer.get_token_string()), "high-precision number"), nullptr));
-=======
-            return sax->parse_error(chars_read, number_string, parse_error::create(115, chars_read, exception_message(input_format_t::ubjson, "invalid number text: " + number_lexer.get_token_string(), "high-precision number"), BasicJsonType()));
->>>>>>> origin/backend-mansi
         }
 
         switch (result_number)
@@ -15168,12 +12532,8 @@ class binary_reader
             case token_type::end_of_input:
             case token_type::literal_or_value:
             default:
-<<<<<<< HEAD
                 return sax->parse_error(chars_read, number_string, parse_error::create(115, chars_read,
                                         exception_message(input_format, concat("invalid number text: ", number_lexer.get_token_string()), "high-precision number"), nullptr));
-=======
-                return sax->parse_error(chars_read, number_string, parse_error::create(115, chars_read, exception_message(input_format_t::ubjson, "invalid number text: " + number_lexer.get_token_string(), "high-precision number"), BasicJsonType()));
->>>>>>> origin/backend-mansi
         }
     }
 
@@ -15186,11 +12546,7 @@ class binary_reader
 
     This function provides the interface to the used input adapter. It does
     not throw in case the input reached EOF, but returns a -'ve valued
-<<<<<<< HEAD
     `char_traits<char_type>::eof()` in that case.
-=======
-    `std::char_traits<char_type>::eof()` in that case.
->>>>>>> origin/backend-mansi
 
     @return character read from the input
     */
@@ -15201,7 +12557,6 @@ class binary_reader
     }
 
     /*!
-<<<<<<< HEAD
     @brief get_to read into a primitive type
 
     This function provides the interface to the used input adapter. It does
@@ -15225,8 +12580,6 @@ class binary_reader
     }
 
     /*!
-=======
->>>>>>> origin/backend-mansi
     @return character read from the input after ignoring all 'N' entries
     */
     char_int_type get_ignore_noop()
@@ -15240,7 +12593,6 @@ class binary_reader
         return current;
     }
 
-<<<<<<< HEAD
     template<class NumberType>
     static void byte_swap(NumberType& number)
     {
@@ -15263,8 +12615,6 @@ class binary_reader
         }
     }
 
-=======
->>>>>>> origin/backend-mansi
     /*
     @brief read a number from the input
 
@@ -15277,16 +12627,12 @@ class binary_reader
     @note This function needs to respect the system's endianness, because
           bytes in CBOR, MessagePack, and UBJSON are stored in network order
           (big endian) and therefore need reordering on little endian systems.
-<<<<<<< HEAD
           On the other hand, BSON and BJData use little endian and should reorder
           on big endian systems.
-=======
->>>>>>> origin/backend-mansi
     */
     template<typename NumberType, bool InputIsLittleEndian = false>
     bool get_number(const input_format_t format, NumberType& result)
     {
-<<<<<<< HEAD
         // read in the original format
 
         if (JSON_HEDLEY_UNLIKELY(!get_to(result, format, "number")))
@@ -15297,31 +12643,6 @@ class binary_reader
         {
             byte_swap(result);
         }
-=======
-        // step 1: read input into array with system's byte order
-        std::array<std::uint8_t, sizeof(NumberType)> vec{};
-        for (std::size_t i = 0; i < sizeof(NumberType); ++i)
-        {
-            get();
-            if (JSON_HEDLEY_UNLIKELY(!unexpect_eof(format, "number")))
-            {
-                return false;
-            }
-
-            // reverse byte order prior to conversion if necessary
-            if (is_little_endian != InputIsLittleEndian)
-            {
-                vec[sizeof(NumberType) - i - 1] = static_cast<std::uint8_t>(current);
-            }
-            else
-            {
-                vec[i] = static_cast<std::uint8_t>(current); // LCOV_EXCL_LINE
-            }
-        }
-
-        // step 2: convert array into number of type T and return
-        std::memcpy(&result, vec.data(), sizeof(NumberType));
->>>>>>> origin/backend-mansi
         return true;
     }
 
@@ -15399,17 +12720,10 @@ class binary_reader
     JSON_HEDLEY_NON_NULL(3)
     bool unexpect_eof(const input_format_t format, const char* context) const
     {
-<<<<<<< HEAD
         if (JSON_HEDLEY_UNLIKELY(current == char_traits<char_type>::eof()))
         {
             return sax->parse_error(chars_read, "<end of file>",
                                     parse_error::create(110, chars_read, exception_message(format, "unexpected end of input", context), nullptr));
-=======
-        if (JSON_HEDLEY_UNLIKELY(current == std::char_traits<char_type>::eof()))
-        {
-            return sax->parse_error(chars_read, "<end of file>",
-                                    parse_error::create(110, chars_read, exception_message(format, "unexpected end of input", context), BasicJsonType()));
->>>>>>> origin/backend-mansi
         }
         return true;
     }
@@ -15454,40 +12768,26 @@ class binary_reader
                 error_msg += "BSON";
                 break;
 
-<<<<<<< HEAD
             case input_format_t::bjdata:
                 error_msg += "BJData";
                 break;
 
-=======
->>>>>>> origin/backend-mansi
             case input_format_t::json: // LCOV_EXCL_LINE
             default:            // LCOV_EXCL_LINE
                 JSON_ASSERT(false); // NOLINT(cert-dcl03-c,hicpp-static-assert,misc-static-assert) LCOV_EXCL_LINE
         }
 
-<<<<<<< HEAD
         return concat(error_msg, ' ', context, ": ", detail);
     }
 
   private:
     static JSON_INLINE_VARIABLE constexpr std::size_t npos = detail::unknown_size();
 
-=======
-        return error_msg + " " + context + ": " + detail;
-    }
-
-  private:
->>>>>>> origin/backend-mansi
     /// input adapter
     InputAdapterType ia;
 
     /// the current character
-<<<<<<< HEAD
     char_int_type current = char_traits<char_type>::eof();
-=======
-    char_int_type current = std::char_traits<char_type>::eof();
->>>>>>> origin/backend-mansi
 
     /// the number of characters read
     std::size_t chars_read = 0;
@@ -15495,7 +12795,6 @@ class binary_reader
     /// whether we can assume little endianness
     const bool is_little_endian = little_endianness();
 
-<<<<<<< HEAD
     /// input format
     const input_format_t input_format = input_format_t::json;
 
@@ -15543,20 +12842,12 @@ class binary_reader
 
 }  // namespace detail
 NLOHMANN_JSON_NAMESPACE_END
-=======
-    /// the SAX parser
-    json_sax_t* sax = nullptr;
-};
-}  // namespace detail
-}  // namespace nlohmann
->>>>>>> origin/backend-mansi
 
 // #include <nlohmann/detail/input/input_adapters.hpp>
 
 // #include <nlohmann/detail/input/lexer.hpp>
 
 // #include <nlohmann/detail/input/parser.hpp>
-<<<<<<< HEAD
 //     __ _____ _____ _____
 //  __|  |   __|     |   | |  JSON for Modern C++
 // |  |  |__   |  |  | | | |  version 3.12.0
@@ -15565,8 +12856,6 @@ NLOHMANN_JSON_NAMESPACE_END
 // SPDX-FileCopyrightText: 2013 - 2025 Niels Lohmann <https://nlohmann.me>
 // SPDX-License-Identifier: MIT
 
-=======
->>>>>>> origin/backend-mansi
 
 
 #include <cmath> // isfinite
@@ -15588,20 +12877,12 @@ NLOHMANN_JSON_NAMESPACE_END
 
 // #include <nlohmann/detail/meta/is_sax.hpp>
 
-<<<<<<< HEAD
 // #include <nlohmann/detail/string_concat.hpp>
 
 // #include <nlohmann/detail/value_t.hpp>
 
 
 NLOHMANN_JSON_NAMESPACE_BEGIN
-=======
-// #include <nlohmann/detail/value_t.hpp>
-
-
-namespace nlohmann
-{
->>>>>>> origin/backend-mansi
 namespace detail
 {
 ////////////
@@ -15646,17 +12927,10 @@ class parser
   public:
     /// a parser reading from an input adapter
     explicit parser(InputAdapterType&& adapter,
-<<<<<<< HEAD
                     parser_callback_t<BasicJsonType> cb = nullptr,
                     const bool allow_exceptions_ = true,
                     const bool skip_comments = false)
         : callback(std::move(cb))
-=======
-                    const parser_callback_t<BasicJsonType> cb = nullptr,
-                    const bool allow_exceptions_ = true,
-                    const bool skip_comments = false)
-        : callback(cb)
->>>>>>> origin/backend-mansi
         , m_lexer(std::move(adapter), skip_comments)
         , allow_exceptions(allow_exceptions_)
     {
@@ -15678,11 +12952,7 @@ class parser
     {
         if (callback)
         {
-<<<<<<< HEAD
             json_sax_dom_callback_parser<BasicJsonType, InputAdapterType> sdp(result, callback, allow_exceptions, &m_lexer);
-=======
-            json_sax_dom_callback_parser<BasicJsonType> sdp(result, callback, allow_exceptions);
->>>>>>> origin/backend-mansi
             sax_parse_internal(&sdp);
 
             // in strict mode, input must be completely read
@@ -15691,11 +12961,7 @@ class parser
                 sdp.parse_error(m_lexer.get_position(),
                                 m_lexer.get_token_string(),
                                 parse_error::create(101, m_lexer.get_position(),
-<<<<<<< HEAD
                                                     exception_message(token_type::end_of_input, "value"), nullptr));
-=======
-                                                    exception_message(token_type::end_of_input, "value"), BasicJsonType()));
->>>>>>> origin/backend-mansi
             }
 
             // in case of an error, return discarded value
@@ -15714,11 +12980,7 @@ class parser
         }
         else
         {
-<<<<<<< HEAD
             json_sax_dom_parser<BasicJsonType, InputAdapterType> sdp(result, allow_exceptions, &m_lexer);
-=======
-            json_sax_dom_parser<BasicJsonType> sdp(result, allow_exceptions);
->>>>>>> origin/backend-mansi
             sax_parse_internal(&sdp);
 
             // in strict mode, input must be completely read
@@ -15726,11 +12988,7 @@ class parser
             {
                 sdp.parse_error(m_lexer.get_position(),
                                 m_lexer.get_token_string(),
-<<<<<<< HEAD
                                 parse_error::create(101, m_lexer.get_position(), exception_message(token_type::end_of_input, "value"), nullptr));
-=======
-                                parse_error::create(101, m_lexer.get_position(), exception_message(token_type::end_of_input, "value"), BasicJsonType()));
->>>>>>> origin/backend-mansi
             }
 
             // in case of an error, return discarded value
@@ -15768,11 +13026,7 @@ class parser
         {
             return sax->parse_error(m_lexer.get_position(),
                                     m_lexer.get_token_string(),
-<<<<<<< HEAD
                                     parse_error::create(101, m_lexer.get_position(), exception_message(token_type::end_of_input, "value"), nullptr));
-=======
-                                    parse_error::create(101, m_lexer.get_position(), exception_message(token_type::end_of_input, "value"), BasicJsonType()));
->>>>>>> origin/backend-mansi
         }
 
         return result;
@@ -15798,11 +13052,7 @@ class parser
                 {
                     case token_type::begin_object:
                     {
-<<<<<<< HEAD
                         if (JSON_HEDLEY_UNLIKELY(!sax->start_object(detail::unknown_size())))
-=======
-                        if (JSON_HEDLEY_UNLIKELY(!sax->start_object(static_cast<std::size_t>(-1))))
->>>>>>> origin/backend-mansi
                         {
                             return false;
                         }
@@ -15822,11 +13072,7 @@ class parser
                         {
                             return sax->parse_error(m_lexer.get_position(),
                                                     m_lexer.get_token_string(),
-<<<<<<< HEAD
                                                     parse_error::create(101, m_lexer.get_position(), exception_message(token_type::value_string, "object key"), nullptr));
-=======
-                                                    parse_error::create(101, m_lexer.get_position(), exception_message(token_type::value_string, "object key"), BasicJsonType()));
->>>>>>> origin/backend-mansi
                         }
                         if (JSON_HEDLEY_UNLIKELY(!sax->key(m_lexer.get_string())))
                         {
@@ -15838,11 +13084,7 @@ class parser
                         {
                             return sax->parse_error(m_lexer.get_position(),
                                                     m_lexer.get_token_string(),
-<<<<<<< HEAD
                                                     parse_error::create(101, m_lexer.get_position(), exception_message(token_type::name_separator, "object separator"), nullptr));
-=======
-                                                    parse_error::create(101, m_lexer.get_position(), exception_message(token_type::name_separator, "object separator"), BasicJsonType()));
->>>>>>> origin/backend-mansi
                         }
 
                         // remember we are now inside an object
@@ -15855,11 +13097,7 @@ class parser
 
                     case token_type::begin_array:
                     {
-<<<<<<< HEAD
                         if (JSON_HEDLEY_UNLIKELY(!sax->start_array(detail::unknown_size())))
-=======
-                        if (JSON_HEDLEY_UNLIKELY(!sax->start_array(static_cast<std::size_t>(-1))))
->>>>>>> origin/backend-mansi
                         {
                             return false;
                         }
@@ -15889,11 +13127,7 @@ class parser
                         {
                             return sax->parse_error(m_lexer.get_position(),
                                                     m_lexer.get_token_string(),
-<<<<<<< HEAD
                                                     out_of_range::create(406, concat("number overflow parsing '", m_lexer.get_token_string(), '\''), nullptr));
-=======
-                                                    out_of_range::create(406, "number overflow parsing '" + m_lexer.get_token_string() + "'", BasicJsonType()));
->>>>>>> origin/backend-mansi
                         }
 
                         if (JSON_HEDLEY_UNLIKELY(!sax->number_float(res, m_lexer.get_string())))
@@ -15963,7 +13197,6 @@ class parser
                         // using "uninitialized" to avoid "expected" message
                         return sax->parse_error(m_lexer.get_position(),
                                                 m_lexer.get_token_string(),
-<<<<<<< HEAD
                                                 parse_error::create(101, m_lexer.get_position(), exception_message(token_type::uninitialized, "value"), nullptr));
                     }
                     case token_type::end_of_input:
@@ -15980,30 +13213,17 @@ class parser
                                                 m_lexer.get_token_string(),
                                                 parse_error::create(101, m_lexer.get_position(), exception_message(token_type::literal_or_value, "value"), nullptr));
                     }
-=======
-                                                parse_error::create(101, m_lexer.get_position(), exception_message(token_type::uninitialized, "value"), BasicJsonType()));
-                    }
-
->>>>>>> origin/backend-mansi
                     case token_type::uninitialized:
                     case token_type::end_array:
                     case token_type::end_object:
                     case token_type::name_separator:
                     case token_type::value_separator:
-<<<<<<< HEAD
-=======
-                    case token_type::end_of_input:
->>>>>>> origin/backend-mansi
                     case token_type::literal_or_value:
                     default: // the last token was unexpected
                     {
                         return sax->parse_error(m_lexer.get_position(),
                                                 m_lexer.get_token_string(),
-<<<<<<< HEAD
                                                 parse_error::create(101, m_lexer.get_position(), exception_message(token_type::literal_or_value, "value"), nullptr));
-=======
-                                                parse_error::create(101, m_lexer.get_position(), exception_message(token_type::literal_or_value, "value"), BasicJsonType()));
->>>>>>> origin/backend-mansi
                     }
                 }
             }
@@ -16049,11 +13269,7 @@ class parser
 
                 return sax->parse_error(m_lexer.get_position(),
                                         m_lexer.get_token_string(),
-<<<<<<< HEAD
                                         parse_error::create(101, m_lexer.get_position(), exception_message(token_type::end_array, "array"), nullptr));
-=======
-                                        parse_error::create(101, m_lexer.get_position(), exception_message(token_type::end_array, "array"), BasicJsonType()));
->>>>>>> origin/backend-mansi
             }
 
             // states.back() is false -> object
@@ -16066,11 +13282,7 @@ class parser
                 {
                     return sax->parse_error(m_lexer.get_position(),
                                             m_lexer.get_token_string(),
-<<<<<<< HEAD
                                             parse_error::create(101, m_lexer.get_position(), exception_message(token_type::value_string, "object key"), nullptr));
-=======
-                                            parse_error::create(101, m_lexer.get_position(), exception_message(token_type::value_string, "object key"), BasicJsonType()));
->>>>>>> origin/backend-mansi
                 }
 
                 if (JSON_HEDLEY_UNLIKELY(!sax->key(m_lexer.get_string())))
@@ -16083,11 +13295,7 @@ class parser
                 {
                     return sax->parse_error(m_lexer.get_position(),
                                             m_lexer.get_token_string(),
-<<<<<<< HEAD
                                             parse_error::create(101, m_lexer.get_position(), exception_message(token_type::name_separator, "object separator"), nullptr));
-=======
-                                            parse_error::create(101, m_lexer.get_position(), exception_message(token_type::name_separator, "object separator"), BasicJsonType()));
->>>>>>> origin/backend-mansi
                 }
 
                 // parse values
@@ -16115,11 +13323,7 @@ class parser
 
             return sax->parse_error(m_lexer.get_position(),
                                     m_lexer.get_token_string(),
-<<<<<<< HEAD
                                     parse_error::create(101, m_lexer.get_position(), exception_message(token_type::end_object, "object"), nullptr));
-=======
-                                    parse_error::create(101, m_lexer.get_position(), exception_message(token_type::end_object, "object"), BasicJsonType()));
->>>>>>> origin/backend-mansi
         }
     }
 
@@ -16135,41 +13339,24 @@ class parser
 
         if (!context.empty())
         {
-<<<<<<< HEAD
             error_msg += concat("while parsing ", context, ' ');
-=======
-            error_msg += "while parsing " + context + " ";
->>>>>>> origin/backend-mansi
         }
 
         error_msg += "- ";
 
         if (last_token == token_type::parse_error)
         {
-<<<<<<< HEAD
             error_msg += concat(m_lexer.get_error_message(), "; last read: '",
                                 m_lexer.get_token_string(), '\'');
         }
         else
         {
             error_msg += concat("unexpected ", lexer_t::token_type_name(last_token));
-=======
-            error_msg += std::string(m_lexer.get_error_message()) + "; last read: '" +
-                         m_lexer.get_token_string() + "'";
-        }
-        else
-        {
-            error_msg += "unexpected " + std::string(lexer_t::token_type_name(last_token));
->>>>>>> origin/backend-mansi
         }
 
         if (expected != token_type::uninitialized)
         {
-<<<<<<< HEAD
             error_msg += concat("; expected ", lexer_t::token_type_name(expected));
-=======
-            error_msg += "; expected " + std::string(lexer_t::token_type_name(expected));
->>>>>>> origin/backend-mansi
         }
 
         return error_msg;
@@ -16187,7 +13374,6 @@ class parser
 };
 
 }  // namespace detail
-<<<<<<< HEAD
 NLOHMANN_JSON_NAMESPACE_END
 
 // #include <nlohmann/detail/iterators/internal_iterator.hpp>
@@ -16212,14 +13398,6 @@ NLOHMANN_JSON_NAMESPACE_END
 // SPDX-FileCopyrightText: 2013 - 2025 Niels Lohmann <https://nlohmann.me>
 // SPDX-License-Identifier: MIT
 
-=======
-}  // namespace nlohmann
-
-// #include <nlohmann/detail/iterators/internal_iterator.hpp>
-
-
-// #include <nlohmann/detail/iterators/primitive_iterator.hpp>
->>>>>>> origin/backend-mansi
 
 
 #include <cstddef> // ptrdiff_t
@@ -16228,17 +13406,10 @@ NLOHMANN_JSON_NAMESPACE_END
 // #include <nlohmann/detail/macro_scope.hpp>
 
 
-<<<<<<< HEAD
 NLOHMANN_JSON_NAMESPACE_BEGIN
 namespace detail
 {
 
-=======
-namespace nlohmann
-{
-namespace detail
-{
->>>>>>> origin/backend-mansi
 /*
 @brief an iterator for primitive JSON types
 
@@ -16317,11 +13488,7 @@ class primitive_iterator_t
         return *this;
     }
 
-<<<<<<< HEAD
     primitive_iterator_t operator++(int)& noexcept // NOLINT(cert-dcl21-cpp)
-=======
-    primitive_iterator_t const operator++(int) noexcept // NOLINT(readability-const-return-type)
->>>>>>> origin/backend-mansi
     {
         auto result = *this;
         ++m_it;
@@ -16334,11 +13501,7 @@ class primitive_iterator_t
         return *this;
     }
 
-<<<<<<< HEAD
     primitive_iterator_t operator--(int)& noexcept // NOLINT(cert-dcl21-cpp)
-=======
-    primitive_iterator_t const operator--(int) noexcept // NOLINT(readability-const-return-type)
->>>>>>> origin/backend-mansi
     {
         auto result = *this;
         --m_it;
@@ -16357,7 +13520,6 @@ class primitive_iterator_t
         return *this;
     }
 };
-<<<<<<< HEAD
 
 }  // namespace detail
 NLOHMANN_JSON_NAMESPACE_END
@@ -16367,16 +13529,6 @@ NLOHMANN_JSON_NAMESPACE_BEGIN
 namespace detail
 {
 
-=======
-}  // namespace detail
-}  // namespace nlohmann
-
-
-namespace nlohmann
-{
-namespace detail
-{
->>>>>>> origin/backend-mansi
 /*!
 @brief an iterator value
 
@@ -16392,7 +13544,6 @@ template<typename BasicJsonType> struct internal_iterator
     /// generic iterator for all other types
     primitive_iterator_t primitive_iterator {};
 };
-<<<<<<< HEAD
 
 }  // namespace detail
 NLOHMANN_JSON_NAMESPACE_END
@@ -16406,12 +13557,6 @@ NLOHMANN_JSON_NAMESPACE_END
 // SPDX-FileCopyrightText: 2013 - 2025 Niels Lohmann <https://nlohmann.me>
 // SPDX-License-Identifier: MIT
 
-=======
-}  // namespace detail
-}  // namespace nlohmann
-
-// #include <nlohmann/detail/iterators/iter_impl.hpp>
->>>>>>> origin/backend-mansi
 
 
 #include <iterator> // iterator, random_access_iterator_tag, bidirectional_iterator_tag, advance, next
@@ -16432,17 +13577,10 @@ NLOHMANN_JSON_NAMESPACE_END
 // #include <nlohmann/detail/value_t.hpp>
 
 
-<<<<<<< HEAD
 NLOHMANN_JSON_NAMESPACE_BEGIN
 namespace detail
 {
 
-=======
-namespace nlohmann
-{
-namespace detail
-{
->>>>>>> origin/backend-mansi
 // forward declare, to be able to friend it later on
 template<typename IteratorType> class iteration_proxy;
 template<typename IteratorType> class iteration_proxy_value;
@@ -16479,18 +13617,12 @@ class iter_impl // NOLINT(cppcoreguidelines-special-member-functions,hicpp-speci
     // make sure BasicJsonType is basic_json or const basic_json
     static_assert(is_basic_json<typename std::remove_const<BasicJsonType>::type>::value,
                   "iter_impl only accepts (const) basic_json");
-<<<<<<< HEAD
     // superficial check for the LegacyBidirectionalIterator named requirement
     static_assert(std::is_base_of<std::bidirectional_iterator_tag, std::bidirectional_iterator_tag>::value
                   &&  std::is_base_of<std::bidirectional_iterator_tag, typename std::iterator_traits<typename array_t::iterator>::iterator_category>::value,
                   "basic_json iterator assumes array and object type iterators satisfy the LegacyBidirectionalIterator named requirement.");
 
   public:
-=======
-
-  public:
-
->>>>>>> origin/backend-mansi
     /// The std::iterator class template (used as a base class to provide typedefs) is deprecated in C++17.
     /// The C++ Standard has never required user-defined iterators to derive from std::iterator.
     /// A user-defined iterator should provide publicly accessible typedefs named
@@ -16527,11 +13659,7 @@ class iter_impl // NOLINT(cppcoreguidelines-special-member-functions,hicpp-speci
     {
         JSON_ASSERT(m_object != nullptr);
 
-<<<<<<< HEAD
         switch (m_object->m_data.m_type)
-=======
-        switch (m_object->m_type)
->>>>>>> origin/backend-mansi
         {
             case value_t::object:
             {
@@ -16628,29 +13756,17 @@ class iter_impl // NOLINT(cppcoreguidelines-special-member-functions,hicpp-speci
     {
         JSON_ASSERT(m_object != nullptr);
 
-<<<<<<< HEAD
         switch (m_object->m_data.m_type)
         {
             case value_t::object:
             {
                 m_it.object_iterator = m_object->m_data.m_value.object->begin();
-=======
-        switch (m_object->m_type)
-        {
-            case value_t::object:
-            {
-                m_it.object_iterator = m_object->m_value.object->begin();
->>>>>>> origin/backend-mansi
                 break;
             }
 
             case value_t::array:
             {
-<<<<<<< HEAD
                 m_it.array_iterator = m_object->m_data.m_value.array->begin();
-=======
-                m_it.array_iterator = m_object->m_value.array->begin();
->>>>>>> origin/backend-mansi
                 break;
             }
 
@@ -16684,29 +13800,17 @@ class iter_impl // NOLINT(cppcoreguidelines-special-member-functions,hicpp-speci
     {
         JSON_ASSERT(m_object != nullptr);
 
-<<<<<<< HEAD
         switch (m_object->m_data.m_type)
         {
             case value_t::object:
             {
                 m_it.object_iterator = m_object->m_data.m_value.object->end();
-=======
-        switch (m_object->m_type)
-        {
-            case value_t::object:
-            {
-                m_it.object_iterator = m_object->m_value.object->end();
->>>>>>> origin/backend-mansi
                 break;
             }
 
             case value_t::array:
             {
-<<<<<<< HEAD
                 m_it.array_iterator = m_object->m_data.m_value.array->end();
-=======
-                m_it.array_iterator = m_object->m_value.array->end();
->>>>>>> origin/backend-mansi
                 break;
             }
 
@@ -16735,38 +13839,22 @@ class iter_impl // NOLINT(cppcoreguidelines-special-member-functions,hicpp-speci
     {
         JSON_ASSERT(m_object != nullptr);
 
-<<<<<<< HEAD
         switch (m_object->m_data.m_type)
         {
             case value_t::object:
             {
                 JSON_ASSERT(m_it.object_iterator != m_object->m_data.m_value.object->end());
-=======
-        switch (m_object->m_type)
-        {
-            case value_t::object:
-            {
-                JSON_ASSERT(m_it.object_iterator != m_object->m_value.object->end());
->>>>>>> origin/backend-mansi
                 return m_it.object_iterator->second;
             }
 
             case value_t::array:
             {
-<<<<<<< HEAD
                 JSON_ASSERT(m_it.array_iterator != m_object->m_data.m_value.array->end());
-=======
-                JSON_ASSERT(m_it.array_iterator != m_object->m_value.array->end());
->>>>>>> origin/backend-mansi
                 return *m_it.array_iterator;
             }
 
             case value_t::null:
-<<<<<<< HEAD
                 JSON_THROW(invalid_iterator::create(214, "cannot get value", m_object));
-=======
-                JSON_THROW(invalid_iterator::create(214, "cannot get value", *m_object));
->>>>>>> origin/backend-mansi
 
             case value_t::string:
             case value_t::boolean:
@@ -16782,11 +13870,7 @@ class iter_impl // NOLINT(cppcoreguidelines-special-member-functions,hicpp-speci
                     return *m_object;
                 }
 
-<<<<<<< HEAD
                 JSON_THROW(invalid_iterator::create(214, "cannot get value", m_object));
-=======
-                JSON_THROW(invalid_iterator::create(214, "cannot get value", *m_object));
->>>>>>> origin/backend-mansi
             }
         }
     }
@@ -16799,29 +13883,17 @@ class iter_impl // NOLINT(cppcoreguidelines-special-member-functions,hicpp-speci
     {
         JSON_ASSERT(m_object != nullptr);
 
-<<<<<<< HEAD
         switch (m_object->m_data.m_type)
         {
             case value_t::object:
             {
                 JSON_ASSERT(m_it.object_iterator != m_object->m_data.m_value.object->end());
-=======
-        switch (m_object->m_type)
-        {
-            case value_t::object:
-            {
-                JSON_ASSERT(m_it.object_iterator != m_object->m_value.object->end());
->>>>>>> origin/backend-mansi
                 return &(m_it.object_iterator->second);
             }
 
             case value_t::array:
             {
-<<<<<<< HEAD
                 JSON_ASSERT(m_it.array_iterator != m_object->m_data.m_value.array->end());
-=======
-                JSON_ASSERT(m_it.array_iterator != m_object->m_value.array->end());
->>>>>>> origin/backend-mansi
                 return &*m_it.array_iterator;
             }
 
@@ -16840,11 +13912,7 @@ class iter_impl // NOLINT(cppcoreguidelines-special-member-functions,hicpp-speci
                     return m_object;
                 }
 
-<<<<<<< HEAD
                 JSON_THROW(invalid_iterator::create(214, "cannot get value", m_object));
-=======
-                JSON_THROW(invalid_iterator::create(214, "cannot get value", *m_object));
->>>>>>> origin/backend-mansi
             }
         }
     }
@@ -16853,11 +13921,7 @@ class iter_impl // NOLINT(cppcoreguidelines-special-member-functions,hicpp-speci
     @brief post-increment (it++)
     @pre The iterator is initialized; i.e. `m_object != nullptr`.
     */
-<<<<<<< HEAD
     iter_impl operator++(int)& // NOLINT(cert-dcl21-cpp)
-=======
-    iter_impl const operator++(int) // NOLINT(readability-const-return-type)
->>>>>>> origin/backend-mansi
     {
         auto result = *this;
         ++(*this);
@@ -16872,11 +13936,7 @@ class iter_impl // NOLINT(cppcoreguidelines-special-member-functions,hicpp-speci
     {
         JSON_ASSERT(m_object != nullptr);
 
-<<<<<<< HEAD
         switch (m_object->m_data.m_type)
-=======
-        switch (m_object->m_type)
->>>>>>> origin/backend-mansi
         {
             case value_t::object:
             {
@@ -16912,11 +13972,7 @@ class iter_impl // NOLINT(cppcoreguidelines-special-member-functions,hicpp-speci
     @brief post-decrement (it--)
     @pre The iterator is initialized; i.e. `m_object != nullptr`.
     */
-<<<<<<< HEAD
     iter_impl operator--(int)& // NOLINT(cert-dcl21-cpp)
-=======
-    iter_impl const operator--(int) // NOLINT(readability-const-return-type)
->>>>>>> origin/backend-mansi
     {
         auto result = *this;
         --(*this);
@@ -16931,11 +13987,7 @@ class iter_impl // NOLINT(cppcoreguidelines-special-member-functions,hicpp-speci
     {
         JSON_ASSERT(m_object != nullptr);
 
-<<<<<<< HEAD
         switch (m_object->m_data.m_type)
-=======
-        switch (m_object->m_type)
->>>>>>> origin/backend-mansi
         {
             case value_t::object:
             {
@@ -16969,11 +14021,7 @@ class iter_impl // NOLINT(cppcoreguidelines-special-member-functions,hicpp-speci
 
     /*!
     @brief comparison: equal
-<<<<<<< HEAD
     @pre (1) Both iterators are initialized to point to the same object, or (2) both iterators are value-initialized.
-=======
-    @pre The iterator is initialized; i.e. `m_object != nullptr`.
->>>>>>> origin/backend-mansi
     */
     template < typename IterImpl, detail::enable_if_t < (std::is_same<IterImpl, iter_impl>::value || std::is_same<IterImpl, other_iter_impl>::value), std::nullptr_t > = nullptr >
     bool operator==(const IterImpl& other) const
@@ -16981,7 +14029,6 @@ class iter_impl // NOLINT(cppcoreguidelines-special-member-functions,hicpp-speci
         // if objects are not the same, the comparison is undefined
         if (JSON_HEDLEY_UNLIKELY(m_object != other.m_object))
         {
-<<<<<<< HEAD
             JSON_THROW(invalid_iterator::create(212, "cannot compare iterators of different containers", m_object));
         }
 
@@ -16992,14 +14039,6 @@ class iter_impl // NOLINT(cppcoreguidelines-special-member-functions,hicpp-speci
         }
 
         switch (m_object->m_data.m_type)
-=======
-            JSON_THROW(invalid_iterator::create(212, "cannot compare iterators of different containers", *m_object));
-        }
-
-        JSON_ASSERT(m_object != nullptr);
-
-        switch (m_object->m_type)
->>>>>>> origin/backend-mansi
         {
             case value_t::object:
                 return (m_it.object_iterator == other.m_it.object_iterator);
@@ -17022,11 +14061,7 @@ class iter_impl // NOLINT(cppcoreguidelines-special-member-functions,hicpp-speci
 
     /*!
     @brief comparison: not equal
-<<<<<<< HEAD
     @pre (1) Both iterators are initialized to point to the same object, or (2) both iterators are value-initialized.
-=======
-    @pre The iterator is initialized; i.e. `m_object != nullptr`.
->>>>>>> origin/backend-mansi
     */
     template < typename IterImpl, detail::enable_if_t < (std::is_same<IterImpl, iter_impl>::value || std::is_same<IterImpl, other_iter_impl>::value), std::nullptr_t > = nullptr >
     bool operator!=(const IterImpl& other) const
@@ -17036,18 +14071,13 @@ class iter_impl // NOLINT(cppcoreguidelines-special-member-functions,hicpp-speci
 
     /*!
     @brief comparison: smaller
-<<<<<<< HEAD
     @pre (1) Both iterators are initialized to point to the same object, or (2) both iterators are value-initialized.
-=======
-    @pre The iterator is initialized; i.e. `m_object != nullptr`.
->>>>>>> origin/backend-mansi
     */
     bool operator<(const iter_impl& other) const
     {
         // if objects are not the same, the comparison is undefined
         if (JSON_HEDLEY_UNLIKELY(m_object != other.m_object))
         {
-<<<<<<< HEAD
             JSON_THROW(invalid_iterator::create(212, "cannot compare iterators of different containers", m_object));
         }
 
@@ -17062,17 +14092,6 @@ class iter_impl // NOLINT(cppcoreguidelines-special-member-functions,hicpp-speci
         {
             case value_t::object:
                 JSON_THROW(invalid_iterator::create(213, "cannot compare order of object iterators", m_object));
-=======
-            JSON_THROW(invalid_iterator::create(212, "cannot compare iterators of different containers", *m_object));
-        }
-
-        JSON_ASSERT(m_object != nullptr);
-
-        switch (m_object->m_type)
-        {
-            case value_t::object:
-                JSON_THROW(invalid_iterator::create(213, "cannot compare order of object iterators", *m_object));
->>>>>>> origin/backend-mansi
 
             case value_t::array:
                 return (m_it.array_iterator < other.m_it.array_iterator);
@@ -17092,11 +14111,7 @@ class iter_impl // NOLINT(cppcoreguidelines-special-member-functions,hicpp-speci
 
     /*!
     @brief comparison: less than or equal
-<<<<<<< HEAD
     @pre (1) Both iterators are initialized to point to the same object, or (2) both iterators are value-initialized.
-=======
-    @pre The iterator is initialized; i.e. `m_object != nullptr`.
->>>>>>> origin/backend-mansi
     */
     bool operator<=(const iter_impl& other) const
     {
@@ -17105,11 +14120,7 @@ class iter_impl // NOLINT(cppcoreguidelines-special-member-functions,hicpp-speci
 
     /*!
     @brief comparison: greater than
-<<<<<<< HEAD
     @pre (1) Both iterators are initialized to point to the same object, or (2) both iterators are value-initialized.
-=======
-    @pre The iterator is initialized; i.e. `m_object != nullptr`.
->>>>>>> origin/backend-mansi
     */
     bool operator>(const iter_impl& other) const
     {
@@ -17118,11 +14129,7 @@ class iter_impl // NOLINT(cppcoreguidelines-special-member-functions,hicpp-speci
 
     /*!
     @brief comparison: greater than or equal
-<<<<<<< HEAD
     @pre (1) The iterator is initialized; i.e. `m_object != nullptr`, or (2) both iterators are value-initialized.
-=======
-    @pre The iterator is initialized; i.e. `m_object != nullptr`.
->>>>>>> origin/backend-mansi
     */
     bool operator>=(const iter_impl& other) const
     {
@@ -17137,17 +14144,10 @@ class iter_impl // NOLINT(cppcoreguidelines-special-member-functions,hicpp-speci
     {
         JSON_ASSERT(m_object != nullptr);
 
-<<<<<<< HEAD
         switch (m_object->m_data.m_type)
         {
             case value_t::object:
                 JSON_THROW(invalid_iterator::create(209, "cannot use offsets with object iterators", m_object));
-=======
-        switch (m_object->m_type)
-        {
-            case value_t::object:
-                JSON_THROW(invalid_iterator::create(209, "cannot use offsets with object iterators", *m_object));
->>>>>>> origin/backend-mansi
 
             case value_t::array:
             {
@@ -17223,17 +14223,10 @@ class iter_impl // NOLINT(cppcoreguidelines-special-member-functions,hicpp-speci
     {
         JSON_ASSERT(m_object != nullptr);
 
-<<<<<<< HEAD
         switch (m_object->m_data.m_type)
         {
             case value_t::object:
                 JSON_THROW(invalid_iterator::create(209, "cannot use offsets with object iterators", m_object));
-=======
-        switch (m_object->m_type)
-        {
-            case value_t::object:
-                JSON_THROW(invalid_iterator::create(209, "cannot use offsets with object iterators", *m_object));
->>>>>>> origin/backend-mansi
 
             case value_t::array:
                 return m_it.array_iterator - other.m_it.array_iterator;
@@ -17259,27 +14252,16 @@ class iter_impl // NOLINT(cppcoreguidelines-special-member-functions,hicpp-speci
     {
         JSON_ASSERT(m_object != nullptr);
 
-<<<<<<< HEAD
         switch (m_object->m_data.m_type)
         {
             case value_t::object:
                 JSON_THROW(invalid_iterator::create(208, "cannot use operator[] for object iterators", m_object));
-=======
-        switch (m_object->m_type)
-        {
-            case value_t::object:
-                JSON_THROW(invalid_iterator::create(208, "cannot use operator[] for object iterators", *m_object));
->>>>>>> origin/backend-mansi
 
             case value_t::array:
                 return *std::next(m_it.array_iterator, n);
 
             case value_t::null:
-<<<<<<< HEAD
                 JSON_THROW(invalid_iterator::create(214, "cannot get value", m_object));
-=======
-                JSON_THROW(invalid_iterator::create(214, "cannot get value", *m_object));
->>>>>>> origin/backend-mansi
 
             case value_t::string:
             case value_t::boolean:
@@ -17295,11 +14277,7 @@ class iter_impl // NOLINT(cppcoreguidelines-special-member-functions,hicpp-speci
                     return *m_object;
                 }
 
-<<<<<<< HEAD
                 JSON_THROW(invalid_iterator::create(214, "cannot get value", m_object));
-=======
-                JSON_THROW(invalid_iterator::create(214, "cannot get value", *m_object));
->>>>>>> origin/backend-mansi
             }
         }
     }
@@ -17317,11 +14295,7 @@ class iter_impl // NOLINT(cppcoreguidelines-special-member-functions,hicpp-speci
             return m_it.object_iterator->first;
         }
 
-<<<<<<< HEAD
         JSON_THROW(invalid_iterator::create(207, "cannot use key() for non-object iterators", m_object));
-=======
-        JSON_THROW(invalid_iterator::create(207, "cannot use key() for non-object iterators", *m_object));
->>>>>>> origin/backend-mansi
     }
 
     /*!
@@ -17339,19 +14313,13 @@ class iter_impl // NOLINT(cppcoreguidelines-special-member-functions,hicpp-speci
     /// the actual iterator of the associated instance
     internal_iterator<typename std::remove_const<BasicJsonType>::type> m_it {};
 };
-<<<<<<< HEAD
 
 }  // namespace detail
 NLOHMANN_JSON_NAMESPACE_END
-=======
-} // namespace detail
-} // namespace nlohmann
->>>>>>> origin/backend-mansi
 
 // #include <nlohmann/detail/iterators/iteration_proxy.hpp>
 
 // #include <nlohmann/detail/iterators/json_reverse_iterator.hpp>
-<<<<<<< HEAD
 //     __ _____ _____ _____
 //  __|  |   __|     |   | |  JSON for Modern C++
 // |  |  |__   |  |  | | | |  version 3.12.0
@@ -17360,15 +14328,12 @@ NLOHMANN_JSON_NAMESPACE_END
 // SPDX-FileCopyrightText: 2013 - 2025 Niels Lohmann <https://nlohmann.me>
 // SPDX-License-Identifier: MIT
 
-=======
->>>>>>> origin/backend-mansi
 
 
 #include <cstddef> // ptrdiff_t
 #include <iterator> // reverse_iterator
 #include <utility> // declval
 
-<<<<<<< HEAD
 // #include <nlohmann/detail/abi_macros.hpp>
 
 
@@ -17376,12 +14341,6 @@ NLOHMANN_JSON_NAMESPACE_BEGIN
 namespace detail
 {
 
-=======
-namespace nlohmann
-{
-namespace detail
-{
->>>>>>> origin/backend-mansi
 //////////////////////
 // reverse_iterator //
 //////////////////////
@@ -17422,11 +14381,7 @@ class json_reverse_iterator : public std::reverse_iterator<Base>
     explicit json_reverse_iterator(const base_iterator& it) noexcept : base_iterator(it) {}
 
     /// post-increment (it++)
-<<<<<<< HEAD
     json_reverse_iterator operator++(int)& // NOLINT(cert-dcl21-cpp)
-=======
-    json_reverse_iterator const operator++(int) // NOLINT(readability-const-return-type)
->>>>>>> origin/backend-mansi
     {
         return static_cast<json_reverse_iterator>(base_iterator::operator++(1));
     }
@@ -17438,11 +14393,7 @@ class json_reverse_iterator : public std::reverse_iterator<Base>
     }
 
     /// post-decrement (it--)
-<<<<<<< HEAD
     json_reverse_iterator operator--(int)& // NOLINT(cert-dcl21-cpp)
-=======
-    json_reverse_iterator const operator--(int) // NOLINT(readability-const-return-type)
->>>>>>> origin/backend-mansi
     {
         return static_cast<json_reverse_iterator>(base_iterator::operator--(1));
     }
@@ -17497,7 +14448,6 @@ class json_reverse_iterator : public std::reverse_iterator<Base>
         return it.operator * ();
     }
 };
-<<<<<<< HEAD
 
 }  // namespace detail
 NLOHMANN_JSON_NAMESPACE_END
@@ -17555,26 +14505,15 @@ NLOHMANN_JSON_NAMESPACE_END
 // SPDX-FileCopyrightText: 2013 - 2025 Niels Lohmann <https://nlohmann.me>
 // SPDX-License-Identifier: MIT
 
-=======
-}  // namespace detail
-}  // namespace nlohmann
-
-// #include <nlohmann/detail/iterators/primitive_iterator.hpp>
-
-// #include <nlohmann/detail/json_pointer.hpp>
->>>>>>> origin/backend-mansi
 
 
 #include <algorithm> // all_of
 #include <cctype> // isdigit
-<<<<<<< HEAD
 #include <cerrno> // errno, ERANGE
 #include <cstdlib> // strtoull
 #ifndef JSON_NO_IO
     #include <iosfwd> // ostream
 #endif  // JSON_NO_IO
-=======
->>>>>>> origin/backend-mansi
 #include <limits> // max
 #include <numeric> // accumulate
 #include <string> // string
@@ -17585,37 +14524,24 @@ NLOHMANN_JSON_NAMESPACE_END
 
 // #include <nlohmann/detail/macro_scope.hpp>
 
-<<<<<<< HEAD
 // #include <nlohmann/detail/string_concat.hpp>
 
-=======
->>>>>>> origin/backend-mansi
 // #include <nlohmann/detail/string_escape.hpp>
 
 // #include <nlohmann/detail/value_t.hpp>
 
 
-<<<<<<< HEAD
 NLOHMANN_JSON_NAMESPACE_BEGIN
 
 /// @brief JSON Pointer defines a string syntax for identifying a specific value within a JSON document
 /// @sa https://json.nlohmann.me/api/json_pointer/
 template<typename RefStringType>
-=======
-namespace nlohmann
-{
-
-/// @brief JSON Pointer defines a string syntax for identifying a specific value within a JSON document
-/// @sa https://json.nlohmann.me/api/json_pointer/
-template<typename BasicJsonType>
->>>>>>> origin/backend-mansi
 class json_pointer
 {
     // allow basic_json to access private members
     NLOHMANN_BASIC_JSON_TPL_DECLARATION
     friend class basic_json;
 
-<<<<<<< HEAD
     template<typename>
     friend class json_pointer;
 
@@ -17638,18 +14564,11 @@ class json_pointer
     /// @brief create JSON pointer
     /// @sa https://json.nlohmann.me/api/json_pointer/json_pointer/
     explicit json_pointer(const string_t& s = "")
-=======
-  public:
-    /// @brief create JSON pointer
-    /// @sa https://json.nlohmann.me/api/json_pointer/json_pointer/
-    explicit json_pointer(const std::string& s = "")
->>>>>>> origin/backend-mansi
         : reference_tokens(split(s))
     {}
 
     /// @brief return a string representation of the JSON pointer
     /// @sa https://json.nlohmann.me/api/json_pointer/to_string/
-<<<<<<< HEAD
     string_t to_string() const
     {
         return std::accumulate(reference_tokens.begin(), reference_tokens.end(),
@@ -17657,31 +14576,17 @@ class json_pointer
                                [](const string_t& a, const string_t& b)
         {
             return detail::concat(a, '/', detail::escape(b));
-=======
-    std::string to_string() const
-    {
-        return std::accumulate(reference_tokens.begin(), reference_tokens.end(),
-                               std::string{},
-                               [](const std::string & a, const std::string & b)
-        {
-            return a + "/" + detail::escape(b);
->>>>>>> origin/backend-mansi
         });
     }
 
     /// @brief return a string representation of the JSON pointer
     /// @sa https://json.nlohmann.me/api/json_pointer/operator_string/
-<<<<<<< HEAD
     JSON_HEDLEY_DEPRECATED_FOR(3.11.0, to_string())
     operator string_t() const
-=======
-    operator std::string() const
->>>>>>> origin/backend-mansi
     {
         return to_string();
     }
 
-<<<<<<< HEAD
 #ifndef JSON_NO_IO
     /// @brief write string representation of the JSON pointer to stream
     /// @sa https://json.nlohmann.me/api/basic_json/operator_ltlt/
@@ -17692,8 +14597,6 @@ class json_pointer
     }
 #endif
 
-=======
->>>>>>> origin/backend-mansi
     /// @brief append another JSON pointer at the end of this JSON pointer
     /// @sa https://json.nlohmann.me/api/json_pointer/operator_slasheq/
     json_pointer& operator/=(const json_pointer& ptr)
@@ -17706,11 +14609,7 @@ class json_pointer
 
     /// @brief append an unescaped reference token at the end of this JSON pointer
     /// @sa https://json.nlohmann.me/api/json_pointer/operator_slasheq/
-<<<<<<< HEAD
     json_pointer& operator/=(string_t token)
-=======
-    json_pointer& operator/=(std::string token)
->>>>>>> origin/backend-mansi
     {
         push_back(std::move(token));
         return *this;
@@ -17733,11 +14632,7 @@ class json_pointer
 
     /// @brief create a new JSON pointer by appending the unescaped token at the end of the JSON pointer
     /// @sa https://json.nlohmann.me/api/json_pointer/operator_slash/
-<<<<<<< HEAD
     friend json_pointer operator/(const json_pointer& lhs, string_t token) // NOLINT(performance-unnecessary-value-param)
-=======
-    friend json_pointer operator/(const json_pointer& lhs, std::string token) // NOLINT(performance-unnecessary-value-param)
->>>>>>> origin/backend-mansi
     {
         return json_pointer(lhs) /= std::move(token);
     }
@@ -17769,11 +14664,7 @@ class json_pointer
     {
         if (JSON_HEDLEY_UNLIKELY(empty()))
         {
-<<<<<<< HEAD
             JSON_THROW(detail::out_of_range::create(405, "JSON pointer has no parent", nullptr));
-=======
-            JSON_THROW(detail::out_of_range::create(405, "JSON pointer has no parent", BasicJsonType()));
->>>>>>> origin/backend-mansi
         }
 
         reference_tokens.pop_back();
@@ -17781,19 +14672,11 @@ class json_pointer
 
     /// @brief return last reference token
     /// @sa https://json.nlohmann.me/api/json_pointer/back/
-<<<<<<< HEAD
     const string_t& back() const
     {
         if (JSON_HEDLEY_UNLIKELY(empty()))
         {
             JSON_THROW(detail::out_of_range::create(405, "JSON pointer has no parent", nullptr));
-=======
-    const std::string& back() const
-    {
-        if (JSON_HEDLEY_UNLIKELY(empty()))
-        {
-            JSON_THROW(detail::out_of_range::create(405, "JSON pointer has no parent", BasicJsonType()));
->>>>>>> origin/backend-mansi
         }
 
         return reference_tokens.back();
@@ -17801,22 +14684,14 @@ class json_pointer
 
     /// @brief append an unescaped token at the end of the reference pointer
     /// @sa https://json.nlohmann.me/api/json_pointer/push_back/
-<<<<<<< HEAD
     void push_back(const string_t& token)
-=======
-    void push_back(const std::string& token)
->>>>>>> origin/backend-mansi
     {
         reference_tokens.push_back(token);
     }
 
     /// @brief append an unescaped token at the end of the reference pointer
     /// @sa https://json.nlohmann.me/api/json_pointer/push_back/
-<<<<<<< HEAD
     void push_back(string_t&& token)
-=======
-    void push_back(std::string&& token)
->>>>>>> origin/backend-mansi
     {
         reference_tokens.push_back(std::move(token));
     }
@@ -17839,29 +14714,20 @@ class json_pointer
     @throw out_of_range.404 if string @a s could not be converted to an integer
     @throw out_of_range.410 if an array index exceeds size_type
     */
-<<<<<<< HEAD
     template<typename BasicJsonType>
     static typename BasicJsonType::size_type array_index(const string_t& s)
-=======
-    static typename BasicJsonType::size_type array_index(const std::string& s)
->>>>>>> origin/backend-mansi
     {
         using size_type = typename BasicJsonType::size_type;
 
         // error condition (cf. RFC 6901, Sect. 4)
         if (JSON_HEDLEY_UNLIKELY(s.size() > 1 && s[0] == '0'))
         {
-<<<<<<< HEAD
             JSON_THROW(detail::parse_error::create(106, 0, detail::concat("array index '", s, "' must not begin with '0'"), nullptr));
-=======
-            JSON_THROW(detail::parse_error::create(106, 0, "array index '" + s + "' must not begin with '0'", BasicJsonType()));
->>>>>>> origin/backend-mansi
         }
 
         // error condition (cf. RFC 6901, Sect. 4)
         if (JSON_HEDLEY_UNLIKELY(s.size() > 1 && !(s[0] >= '1' && s[0] <= '9')))
         {
-<<<<<<< HEAD
             JSON_THROW(detail::parse_error::create(109, 0, detail::concat("array index '", s, "' is not a number"), nullptr));
         }
 
@@ -17874,37 +14740,13 @@ class json_pointer
                 || JSON_HEDLEY_UNLIKELY(static_cast<std::size_t>(p_end - p) != s.size())) // incomplete read
         {
             JSON_THROW(detail::out_of_range::create(404, detail::concat("unresolved reference token '", s, "'"), nullptr));
-=======
-            JSON_THROW(detail::parse_error::create(109, 0, "array index '" + s + "' is not a number", BasicJsonType()));
-        }
-
-        std::size_t processed_chars = 0;
-        unsigned long long res = 0;  // NOLINT(runtime/int)
-        JSON_TRY
-        {
-            res = std::stoull(s, &processed_chars);
-        }
-        JSON_CATCH(std::out_of_range&)
-        {
-            JSON_THROW(detail::out_of_range::create(404, "unresolved reference token '" + s + "'", BasicJsonType()));
-        }
-
-        // check if the string was completely read
-        if (JSON_HEDLEY_UNLIKELY(processed_chars != s.size()))
-        {
-            JSON_THROW(detail::out_of_range::create(404, "unresolved reference token '" + s + "'", BasicJsonType()));
->>>>>>> origin/backend-mansi
         }
 
         // only triggered on special platforms (like 32bit), see also
         // https://github.com/nlohmann/json/pull/2203
         if (res >= static_cast<unsigned long long>((std::numeric_limits<size_type>::max)()))  // NOLINT(runtime/int)
         {
-<<<<<<< HEAD
             JSON_THROW(detail::out_of_range::create(410, detail::concat("array index ", s, " exceeds size_type"), nullptr));   // LCOV_EXCL_LINE
-=======
-            JSON_THROW(detail::out_of_range::create(410, "array index " + s + " exceeds size_type", BasicJsonType())); // LCOV_EXCL_LINE
->>>>>>> origin/backend-mansi
         }
 
         return static_cast<size_type>(res);
@@ -17915,11 +14757,7 @@ class json_pointer
     {
         if (JSON_HEDLEY_UNLIKELY(empty()))
         {
-<<<<<<< HEAD
             JSON_THROW(detail::out_of_range::create(405, "JSON pointer has no parent", nullptr));
-=======
-            JSON_THROW(detail::out_of_range::create(405, "JSON pointer has no parent", BasicJsonType()));
->>>>>>> origin/backend-mansi
         }
 
         json_pointer result = *this;
@@ -17936,10 +14774,7 @@ class json_pointer
     @throw parse_error.109 if array index is not a number
     @throw type_error.313 if value cannot be unflattened
     */
-<<<<<<< HEAD
     template<typename BasicJsonType>
-=======
->>>>>>> origin/backend-mansi
     BasicJsonType& get_and_create(BasicJsonType& j) const
     {
         auto* result = &j;
@@ -17975,11 +14810,7 @@ class json_pointer
                 case detail::value_t::array:
                 {
                     // create an entry in the array
-<<<<<<< HEAD
                     result = &result->operator[](array_index<BasicJsonType>(reference_token));
-=======
-                    result = &result->operator[](array_index(reference_token));
->>>>>>> origin/backend-mansi
                     break;
                 }
 
@@ -17997,11 +14828,7 @@ class json_pointer
                 case detail::value_t::binary:
                 case detail::value_t::discarded:
                 default:
-<<<<<<< HEAD
                     JSON_THROW(detail::type_error::create(313, "invalid value to unflatten", &j));
-=======
-                    JSON_THROW(detail::type_error::create(313, "invalid value to unflatten", j));
->>>>>>> origin/backend-mansi
             }
         }
 
@@ -18027,10 +14854,7 @@ class json_pointer
     @throw parse_error.109   if an array index was not a number
     @throw out_of_range.404  if the JSON pointer can not be resolved
     */
-<<<<<<< HEAD
     template<typename BasicJsonType>
-=======
->>>>>>> origin/backend-mansi
     BasicJsonType& get_unchecked(BasicJsonType* ptr) const
     {
         for (const auto& reference_token : reference_tokens)
@@ -18066,20 +14890,12 @@ class json_pointer
                     if (reference_token == "-")
                     {
                         // explicitly treat "-" as index beyond the end
-<<<<<<< HEAD
                         ptr = &ptr->operator[](ptr->m_data.m_value.array->size());
-=======
-                        ptr = &ptr->operator[](ptr->m_value.array->size());
->>>>>>> origin/backend-mansi
                     }
                     else
                     {
                         // convert array index to number; unchecked access
-<<<<<<< HEAD
                         ptr = &ptr->operator[](array_index<BasicJsonType>(reference_token));
-=======
-                        ptr = &ptr->operator[](array_index(reference_token));
->>>>>>> origin/backend-mansi
                     }
                     break;
                 }
@@ -18093,11 +14909,7 @@ class json_pointer
                 case detail::value_t::binary:
                 case detail::value_t::discarded:
                 default:
-<<<<<<< HEAD
                     JSON_THROW(detail::out_of_range::create(404, detail::concat("unresolved reference token '", reference_token, "'"), ptr));
-=======
-                    JSON_THROW(detail::out_of_range::create(404, "unresolved reference token '" + reference_token + "'", *ptr));
->>>>>>> origin/backend-mansi
             }
         }
 
@@ -18110,10 +14922,7 @@ class json_pointer
     @throw out_of_range.402  if the array index '-' is used
     @throw out_of_range.404  if the JSON pointer can not be resolved
     */
-<<<<<<< HEAD
     template<typename BasicJsonType>
-=======
->>>>>>> origin/backend-mansi
     BasicJsonType& get_checked(BasicJsonType* ptr) const
     {
         for (const auto& reference_token : reference_tokens)
@@ -18132,7 +14941,6 @@ class json_pointer
                     if (JSON_HEDLEY_UNLIKELY(reference_token == "-"))
                     {
                         // "-" always fails the range check
-<<<<<<< HEAD
                         JSON_THROW(detail::out_of_range::create(402, detail::concat(
                                 "array index '-' (", std::to_string(ptr->m_data.m_value.array->size()),
                                 ") is out of range"), ptr));
@@ -18140,15 +14948,6 @@ class json_pointer
 
                     // note: at performs range check
                     ptr = &ptr->at(array_index<BasicJsonType>(reference_token));
-=======
-                        JSON_THROW(detail::out_of_range::create(402,
-                                                                "array index '-' (" + std::to_string(ptr->m_value.array->size()) +
-                                                                ") is out of range", *ptr));
-                    }
-
-                    // note: at performs range check
-                    ptr = &ptr->at(array_index(reference_token));
->>>>>>> origin/backend-mansi
                     break;
                 }
 
@@ -18161,11 +14960,7 @@ class json_pointer
                 case detail::value_t::binary:
                 case detail::value_t::discarded:
                 default:
-<<<<<<< HEAD
                     JSON_THROW(detail::out_of_range::create(404, detail::concat("unresolved reference token '", reference_token, "'"), ptr));
-=======
-                    JSON_THROW(detail::out_of_range::create(404, "unresolved reference token '" + reference_token + "'", *ptr));
->>>>>>> origin/backend-mansi
             }
         }
 
@@ -18185,10 +14980,7 @@ class json_pointer
     @throw out_of_range.402  if the array index '-' is used
     @throw out_of_range.404  if the JSON pointer can not be resolved
     */
-<<<<<<< HEAD
     template<typename BasicJsonType>
-=======
->>>>>>> origin/backend-mansi
     const BasicJsonType& get_unchecked(const BasicJsonType* ptr) const
     {
         for (const auto& reference_token : reference_tokens)
@@ -18207,19 +14999,11 @@ class json_pointer
                     if (JSON_HEDLEY_UNLIKELY(reference_token == "-"))
                     {
                         // "-" cannot be used for const access
-<<<<<<< HEAD
                         JSON_THROW(detail::out_of_range::create(402, detail::concat("array index '-' (", std::to_string(ptr->m_data.m_value.array->size()), ") is out of range"), ptr));
                     }
 
                     // use unchecked array access
                     ptr = &ptr->operator[](array_index<BasicJsonType>(reference_token));
-=======
-                        JSON_THROW(detail::out_of_range::create(402, "array index '-' (" + std::to_string(ptr->m_value.array->size()) + ") is out of range", *ptr));
-                    }
-
-                    // use unchecked array access
-                    ptr = &ptr->operator[](array_index(reference_token));
->>>>>>> origin/backend-mansi
                     break;
                 }
 
@@ -18232,11 +15016,7 @@ class json_pointer
                 case detail::value_t::binary:
                 case detail::value_t::discarded:
                 default:
-<<<<<<< HEAD
                     JSON_THROW(detail::out_of_range::create(404, detail::concat("unresolved reference token '", reference_token, "'"), ptr));
-=======
-                    JSON_THROW(detail::out_of_range::create(404, "unresolved reference token '" + reference_token + "'", *ptr));
->>>>>>> origin/backend-mansi
             }
         }
 
@@ -18249,10 +15029,7 @@ class json_pointer
     @throw out_of_range.402  if the array index '-' is used
     @throw out_of_range.404  if the JSON pointer can not be resolved
     */
-<<<<<<< HEAD
     template<typename BasicJsonType>
-=======
->>>>>>> origin/backend-mansi
     const BasicJsonType& get_checked(const BasicJsonType* ptr) const
     {
         for (const auto& reference_token : reference_tokens)
@@ -18271,7 +15048,6 @@ class json_pointer
                     if (JSON_HEDLEY_UNLIKELY(reference_token == "-"))
                     {
                         // "-" always fails the range check
-<<<<<<< HEAD
                         JSON_THROW(detail::out_of_range::create(402, detail::concat(
                                 "array index '-' (", std::to_string(ptr->m_data.m_value.array->size()),
                                 ") is out of range"), ptr));
@@ -18279,15 +15055,6 @@ class json_pointer
 
                     // note: at performs range check
                     ptr = &ptr->at(array_index<BasicJsonType>(reference_token));
-=======
-                        JSON_THROW(detail::out_of_range::create(402,
-                                                                "array index '-' (" + std::to_string(ptr->m_value.array->size()) +
-                                                                ") is out of range", *ptr));
-                    }
-
-                    // note: at performs range check
-                    ptr = &ptr->at(array_index(reference_token));
->>>>>>> origin/backend-mansi
                     break;
                 }
 
@@ -18300,11 +15067,7 @@ class json_pointer
                 case detail::value_t::binary:
                 case detail::value_t::discarded:
                 default:
-<<<<<<< HEAD
                     JSON_THROW(detail::out_of_range::create(404, detail::concat("unresolved reference token '", reference_token, "'"), ptr));
-=======
-                    JSON_THROW(detail::out_of_range::create(404, "unresolved reference token '" + reference_token + "'", *ptr));
->>>>>>> origin/backend-mansi
             }
         }
 
@@ -18315,10 +15078,7 @@ class json_pointer
     @throw parse_error.106   if an array index begins with '0'
     @throw parse_error.109   if an array index was not a number
     */
-<<<<<<< HEAD
     template<typename BasicJsonType>
-=======
->>>>>>> origin/backend-mansi
     bool contains(const BasicJsonType* ptr) const
     {
         for (const auto& reference_token : reference_tokens)
@@ -18366,11 +15126,7 @@ class json_pointer
                         }
                     }
 
-<<<<<<< HEAD
                     const auto idx = array_index<BasicJsonType>(reference_token);
-=======
-                    const auto idx = array_index(reference_token);
->>>>>>> origin/backend-mansi
                     if (idx >= ptr->size())
                     {
                         // index out of range
@@ -18411,15 +15167,9 @@ class json_pointer
     @throw parse_error.107  if the pointer is not empty or begins with '/'
     @throw parse_error.108  if character '~' is not followed by '0' or '1'
     */
-<<<<<<< HEAD
     static std::vector<string_t> split(const string_t& reference_string)
     {
         std::vector<string_t> result;
-=======
-    static std::vector<std::string> split(const std::string& reference_string)
-    {
-        std::vector<std::string> result;
->>>>>>> origin/backend-mansi
 
         // special case: empty reference string -> no reference tokens
         if (reference_string.empty())
@@ -18430,11 +15180,7 @@ class json_pointer
         // check if nonempty reference string begins with slash
         if (JSON_HEDLEY_UNLIKELY(reference_string[0] != '/'))
         {
-<<<<<<< HEAD
             JSON_THROW(detail::parse_error::create(107, 1, detail::concat("JSON pointer must be empty or begin with '/' - was: '", reference_string, "'"), nullptr));
-=======
-            JSON_THROW(detail::parse_error::create(107, 1, "JSON pointer must be empty or begin with '/' - was: '" + reference_string + "'", BasicJsonType()));
->>>>>>> origin/backend-mansi
         }
 
         // extract the reference tokens:
@@ -18445,19 +15191,11 @@ class json_pointer
             std::size_t slash = reference_string.find_first_of('/', 1),
             // set the beginning of the first reference token
             start = 1;
-<<<<<<< HEAD
             // we can stop if start == 0 (if slash == string_t::npos)
             start != 0;
             // set the beginning of the next reference token
             // (will eventually be 0 if slash == string_t::npos)
             start = (slash == string_t::npos) ? 0 : slash + 1,
-=======
-            // we can stop if start == 0 (if slash == std::string::npos)
-            start != 0;
-            // set the beginning of the next reference token
-            // (will eventually be 0 if slash == std::string::npos)
-            start = (slash == std::string::npos) ? 0 : slash + 1,
->>>>>>> origin/backend-mansi
             // find next slash
             slash = reference_string.find_first_of('/', start))
         {
@@ -18467,11 +15205,7 @@ class json_pointer
 
             // check reference tokens are properly escaped
             for (std::size_t pos = reference_token.find_first_of('~');
-<<<<<<< HEAD
                     pos != string_t::npos;
-=======
-                    pos != std::string::npos;
->>>>>>> origin/backend-mansi
                     pos = reference_token.find_first_of('~', pos + 1))
             {
                 JSON_ASSERT(reference_token[pos] == '~');
@@ -18481,11 +15215,7 @@ class json_pointer
                                          (reference_token[pos + 1] != '0' &&
                                           reference_token[pos + 1] != '1')))
                 {
-<<<<<<< HEAD
                     JSON_THROW(detail::parse_error::create(108, 0, "escape character '~' must be followed with '0' or '1'", nullptr));
-=======
-                    JSON_THROW(detail::parse_error::create(108, 0, "escape character '~' must be followed with '0' or '1'", BasicJsonType()));
->>>>>>> origin/backend-mansi
                 }
             }
 
@@ -18505,12 +15235,8 @@ class json_pointer
 
     @note Empty objects or arrays are flattened to `null`.
     */
-<<<<<<< HEAD
     template<typename BasicJsonType>
     static void flatten(const string_t& reference_string,
-=======
-    static void flatten(const std::string& reference_string,
->>>>>>> origin/backend-mansi
                         const BasicJsonType& value,
                         BasicJsonType& result)
     {
@@ -18518,11 +15244,7 @@ class json_pointer
         {
             case detail::value_t::array:
             {
-<<<<<<< HEAD
                 if (value.m_data.m_value.array->empty())
-=======
-                if (value.m_value.array->empty())
->>>>>>> origin/backend-mansi
                 {
                     // flatten empty array as null
                     result[reference_string] = nullptr;
@@ -18530,17 +15252,10 @@ class json_pointer
                 else
                 {
                     // iterate array and use index as reference string
-<<<<<<< HEAD
                     for (std::size_t i = 0; i < value.m_data.m_value.array->size(); ++i)
                     {
                         flatten(detail::concat<string_t>(reference_string, '/', std::to_string(i)),
                                 value.m_data.m_value.array->operator[](i), result);
-=======
-                    for (std::size_t i = 0; i < value.m_value.array->size(); ++i)
-                    {
-                        flatten(reference_string + "/" + std::to_string(i),
-                                value.m_value.array->operator[](i), result);
->>>>>>> origin/backend-mansi
                     }
                 }
                 break;
@@ -18548,11 +15263,7 @@ class json_pointer
 
             case detail::value_t::object:
             {
-<<<<<<< HEAD
                 if (value.m_data.m_value.object->empty())
-=======
-                if (value.m_value.object->empty())
->>>>>>> origin/backend-mansi
                 {
                     // flatten empty object as null
                     result[reference_string] = nullptr;
@@ -18560,15 +15271,9 @@ class json_pointer
                 else
                 {
                     // iterate object and use keys as reference string
-<<<<<<< HEAD
                     for (const auto& element : *value.m_data.m_value.object)
                     {
                         flatten(detail::concat<string_t>(reference_string, '/', detail::escape(element.first)), element.second, result);
-=======
-                    for (const auto& element : *value.m_value.object)
-                    {
-                        flatten(reference_string + "/" + detail::escape(element.first), element.second, result);
->>>>>>> origin/backend-mansi
                     }
                 }
                 break;
@@ -18601,38 +15306,23 @@ class json_pointer
     @throw type_error.315  if object values are not primitive
     @throw type_error.313  if value cannot be unflattened
     */
-<<<<<<< HEAD
     template<typename BasicJsonType>
-=======
->>>>>>> origin/backend-mansi
     static BasicJsonType
     unflatten(const BasicJsonType& value)
     {
         if (JSON_HEDLEY_UNLIKELY(!value.is_object()))
         {
-<<<<<<< HEAD
             JSON_THROW(detail::type_error::create(314, "only objects can be unflattened", &value));
-=======
-            JSON_THROW(detail::type_error::create(314, "only objects can be unflattened", value));
->>>>>>> origin/backend-mansi
         }
 
         BasicJsonType result;
 
         // iterate the JSON object values
-<<<<<<< HEAD
         for (const auto& element : *value.m_data.m_value.object)
         {
             if (JSON_HEDLEY_UNLIKELY(!element.second.is_primitive()))
             {
                 JSON_THROW(detail::type_error::create(315, "values in object must be primitive", &element.second));
-=======
-        for (const auto& element : *value.m_value.object)
-        {
-            if (JSON_HEDLEY_UNLIKELY(!element.second.is_primitive()))
-            {
-                JSON_THROW(detail::type_error::create(315, "values in object must be primitive", element.second));
->>>>>>> origin/backend-mansi
             }
 
             // assign value to reference pointed to by JSON pointer; Note that if
@@ -18645,7 +15335,6 @@ class json_pointer
         return result;
     }
 
-<<<<<<< HEAD
     // can't use conversion operator because of ambiguity
     json_pointer<string_t> convert() const&
     {
@@ -18811,54 +15500,11 @@ NLOHMANN_JSON_NAMESPACE_END
 // SPDX-FileCopyrightText: 2013 - 2025 Niels Lohmann <https://nlohmann.me>
 // SPDX-License-Identifier: MIT
 
-=======
-    /*!
-    @brief compares two JSON pointers for equality
-
-    @param[in] lhs  JSON pointer to compare
-    @param[in] rhs  JSON pointer to compare
-    @return whether @a lhs is equal to @a rhs
-
-    @complexity Linear in the length of the JSON pointer
-
-    @exceptionsafety No-throw guarantee: this function never throws exceptions.
-    */
-    friend bool operator==(json_pointer const& lhs,
-                           json_pointer const& rhs) noexcept
-    {
-        return lhs.reference_tokens == rhs.reference_tokens;
-    }
-
-    /*!
-    @brief compares two JSON pointers for inequality
-
-    @param[in] lhs  JSON pointer to compare
-    @param[in] rhs  JSON pointer to compare
-    @return whether @a lhs is not equal @a rhs
-
-    @complexity Linear in the length of the JSON pointer
-
-    @exceptionsafety No-throw guarantee: this function never throws exceptions.
-    */
-    friend bool operator!=(json_pointer const& lhs,
-                           json_pointer const& rhs) noexcept
-    {
-        return !(lhs == rhs);
-    }
-
-    /// the reference tokens
-    std::vector<std::string> reference_tokens;
-};
-}  // namespace nlohmann
-
-// #include <nlohmann/detail/json_ref.hpp>
->>>>>>> origin/backend-mansi
 
 
 #include <initializer_list>
 #include <utility>
 
-<<<<<<< HEAD
 // #include <nlohmann/detail/abi_macros.hpp>
 
 // #include <nlohmann/detail/meta/type_traits.hpp>
@@ -18868,15 +15514,6 @@ NLOHMANN_JSON_NAMESPACE_BEGIN
 namespace detail
 {
 
-=======
-// #include <nlohmann/detail/meta/type_traits.hpp>
-
-
-namespace nlohmann
-{
-namespace detail
-{
->>>>>>> origin/backend-mansi
 template<typename BasicJsonType>
 class json_ref
 {
@@ -18932,7 +15569,6 @@ class json_ref
     mutable value_type owned_value = nullptr;
     value_type const* value_ref = nullptr;
 };
-<<<<<<< HEAD
 
 }  // namespace detail
 NLOHMANN_JSON_NAMESPACE_END
@@ -18945,21 +15581,11 @@ NLOHMANN_JSON_NAMESPACE_END
 
 // #include <nlohmann/detail/string_utils.hpp>
 
-=======
-}  // namespace detail
-}  // namespace nlohmann
-
-// #include <nlohmann/detail/macro_scope.hpp>
-
-// #include <nlohmann/detail/string_escape.hpp>
-
->>>>>>> origin/backend-mansi
 // #include <nlohmann/detail/meta/cpp_future.hpp>
 
 // #include <nlohmann/detail/meta/type_traits.hpp>
 
 // #include <nlohmann/detail/output/binary_writer.hpp>
-<<<<<<< HEAD
 //     __ _____ _____ _____
 //  __|  |   __|     |   | |  JSON for Modern C++
 // |  |  |__   |  |  | | | |  version 3.12.0
@@ -18968,29 +15594,24 @@ NLOHMANN_JSON_NAMESPACE_END
 // SPDX-FileCopyrightText: 2013 - 2025 Niels Lohmann <https://nlohmann.me>
 // SPDX-License-Identifier: MIT
 
-=======
->>>>>>> origin/backend-mansi
 
 
 #include <algorithm> // reverse
 #include <array> // array
-<<<<<<< HEAD
 #include <map> // map
-=======
->>>>>>> origin/backend-mansi
 #include <cmath> // isnan, isinf
 #include <cstdint> // uint8_t, uint16_t, uint32_t, uint64_t
 #include <cstring> // memcpy
 #include <limits> // numeric_limits
 #include <string> // string
 #include <utility> // move
+#include <vector> // vector
 
 // #include <nlohmann/detail/input/binary_reader.hpp>
 
 // #include <nlohmann/detail/macro_scope.hpp>
 
 // #include <nlohmann/detail/output/output_adapters.hpp>
-<<<<<<< HEAD
 //     __ _____ _____ _____
 //  __|  |   __|     |   | |  JSON for Modern C++
 // |  |  |__   |  |  | | | |  version 3.12.0
@@ -18999,8 +15620,6 @@ NLOHMANN_JSON_NAMESPACE_END
 // SPDX-FileCopyrightText: 2013 - 2025 Niels Lohmann <https://nlohmann.me>
 // SPDX-License-Identifier: MIT
 
-=======
->>>>>>> origin/backend-mansi
 
 
 #include <algorithm> // copy
@@ -19018,17 +15637,10 @@ NLOHMANN_JSON_NAMESPACE_END
 // #include <nlohmann/detail/macro_scope.hpp>
 
 
-<<<<<<< HEAD
 NLOHMANN_JSON_NAMESPACE_BEGIN
 namespace detail
 {
 
-=======
-namespace nlohmann
-{
-namespace detail
-{
->>>>>>> origin/backend-mansi
 /// abstract output adapter interface
 template<typename CharType> struct output_adapter_protocol
 {
@@ -19064,11 +15676,7 @@ class output_vector_adapter : public output_adapter_protocol<CharType>
     JSON_HEDLEY_NON_NULL(2)
     void write_characters(const CharType* s, std::size_t length) override
     {
-<<<<<<< HEAD
         v.insert(v.end(), s, s + length);
-=======
-        std::copy(s, s + length, std::back_inserter(v));
->>>>>>> origin/backend-mansi
     }
 
   private:
@@ -19149,7 +15757,6 @@ class output_adapter
   private:
     output_adapter_t<CharType> oa = nullptr;
 };
-<<<<<<< HEAD
 
 }  // namespace detail
 NLOHMANN_JSON_NAMESPACE_END
@@ -19168,16 +15775,6 @@ enum class bjdata_version_t
     draft3,
 };
 
-=======
-}  // namespace detail
-}  // namespace nlohmann
-
-
-namespace nlohmann
-{
-namespace detail
-{
->>>>>>> origin/backend-mansi
 ///////////////////
 // binary writer //
 ///////////////////
@@ -19213,11 +15810,7 @@ class binary_writer
         {
             case value_t::object:
             {
-<<<<<<< HEAD
                 write_bson_object(*j.m_data.m_value.object);
-=======
-                write_bson_object(*j.m_value.object);
->>>>>>> origin/backend-mansi
                 break;
             }
 
@@ -19232,11 +15825,7 @@ class binary_writer
             case value_t::discarded:
             default:
             {
-<<<<<<< HEAD
                 JSON_THROW(type_error::create(317, concat("to serialize to BSON, top-level type must be object, but is ", j.type_name()), &j));
-=======
-                JSON_THROW(type_error::create(317, "to serialize to BSON, top-level type must be object, but is " + std::string(j.type_name()), j));
->>>>>>> origin/backend-mansi
             }
         }
     }
@@ -19256,11 +15845,7 @@ class binary_writer
 
             case value_t::boolean:
             {
-<<<<<<< HEAD
                 oa->write_character(j.m_data.m_value.boolean
-=======
-                oa->write_character(j.m_value.boolean
->>>>>>> origin/backend-mansi
                                     ? to_char_type(0xF5)
                                     : to_char_type(0xF4));
                 break;
@@ -19268,16 +15853,11 @@ class binary_writer
 
             case value_t::number_integer:
             {
-<<<<<<< HEAD
                 if (j.m_data.m_value.number_integer >= 0)
-=======
-                if (j.m_value.number_integer >= 0)
->>>>>>> origin/backend-mansi
                 {
                     // CBOR does not differentiate between positive signed
                     // integers and unsigned integers. Therefore, we used the
                     // code from the value_t::number_unsigned case here.
-<<<<<<< HEAD
                     if (j.m_data.m_value.number_integer <= 0x17)
                     {
                         write_number(static_cast<std::uint8_t>(j.m_data.m_value.number_integer));
@@ -19296,48 +15876,19 @@ class binary_writer
                     {
                         oa->write_character(to_char_type(0x1A));
                         write_number(static_cast<std::uint32_t>(j.m_data.m_value.number_integer));
-=======
-                    if (j.m_value.number_integer <= 0x17)
-                    {
-                        write_number(static_cast<std::uint8_t>(j.m_value.number_integer));
-                    }
-                    else if (j.m_value.number_integer <= (std::numeric_limits<std::uint8_t>::max)())
-                    {
-                        oa->write_character(to_char_type(0x18));
-                        write_number(static_cast<std::uint8_t>(j.m_value.number_integer));
-                    }
-                    else if (j.m_value.number_integer <= (std::numeric_limits<std::uint16_t>::max)())
-                    {
-                        oa->write_character(to_char_type(0x19));
-                        write_number(static_cast<std::uint16_t>(j.m_value.number_integer));
-                    }
-                    else if (j.m_value.number_integer <= (std::numeric_limits<std::uint32_t>::max)())
-                    {
-                        oa->write_character(to_char_type(0x1A));
-                        write_number(static_cast<std::uint32_t>(j.m_value.number_integer));
->>>>>>> origin/backend-mansi
                     }
                     else
                     {
                         oa->write_character(to_char_type(0x1B));
-<<<<<<< HEAD
                         write_number(static_cast<std::uint64_t>(j.m_data.m_value.number_integer));
-=======
-                        write_number(static_cast<std::uint64_t>(j.m_value.number_integer));
->>>>>>> origin/backend-mansi
                     }
                 }
                 else
                 {
                     // The conversions below encode the sign in the first
                     // byte, and the value is converted to a positive number.
-<<<<<<< HEAD
                     const auto positive_number = -1 - j.m_data.m_value.number_integer;
                     if (j.m_data.m_value.number_integer >= -24)
-=======
-                    const auto positive_number = -1 - j.m_value.number_integer;
-                    if (j.m_value.number_integer >= -24)
->>>>>>> origin/backend-mansi
                     {
                         write_number(static_cast<std::uint8_t>(0x20 + positive_number));
                     }
@@ -19367,7 +15918,6 @@ class binary_writer
 
             case value_t::number_unsigned:
             {
-<<<<<<< HEAD
                 if (j.m_data.m_value.number_unsigned <= 0x17)
                 {
                     write_number(static_cast<std::uint8_t>(j.m_data.m_value.number_unsigned));
@@ -19386,74 +15936,34 @@ class binary_writer
                 {
                     oa->write_character(to_char_type(0x1A));
                     write_number(static_cast<std::uint32_t>(j.m_data.m_value.number_unsigned));
-=======
-                if (j.m_value.number_unsigned <= 0x17)
-                {
-                    write_number(static_cast<std::uint8_t>(j.m_value.number_unsigned));
-                }
-                else if (j.m_value.number_unsigned <= (std::numeric_limits<std::uint8_t>::max)())
-                {
-                    oa->write_character(to_char_type(0x18));
-                    write_number(static_cast<std::uint8_t>(j.m_value.number_unsigned));
-                }
-                else if (j.m_value.number_unsigned <= (std::numeric_limits<std::uint16_t>::max)())
-                {
-                    oa->write_character(to_char_type(0x19));
-                    write_number(static_cast<std::uint16_t>(j.m_value.number_unsigned));
-                }
-                else if (j.m_value.number_unsigned <= (std::numeric_limits<std::uint32_t>::max)())
-                {
-                    oa->write_character(to_char_type(0x1A));
-                    write_number(static_cast<std::uint32_t>(j.m_value.number_unsigned));
->>>>>>> origin/backend-mansi
                 }
                 else
                 {
                     oa->write_character(to_char_type(0x1B));
-<<<<<<< HEAD
                     write_number(static_cast<std::uint64_t>(j.m_data.m_value.number_unsigned));
-=======
-                    write_number(static_cast<std::uint64_t>(j.m_value.number_unsigned));
->>>>>>> origin/backend-mansi
                 }
                 break;
             }
 
             case value_t::number_float:
             {
-<<<<<<< HEAD
                 if (std::isnan(j.m_data.m_value.number_float))
-=======
-                if (std::isnan(j.m_value.number_float))
->>>>>>> origin/backend-mansi
                 {
                     // NaN is 0xf97e00 in CBOR
                     oa->write_character(to_char_type(0xF9));
                     oa->write_character(to_char_type(0x7E));
                     oa->write_character(to_char_type(0x00));
                 }
-<<<<<<< HEAD
                 else if (std::isinf(j.m_data.m_value.number_float))
                 {
                     // Infinity is 0xf97c00, -Infinity is 0xf9fc00
                     oa->write_character(to_char_type(0xf9));
                     oa->write_character(j.m_data.m_value.number_float > 0 ? to_char_type(0x7C) : to_char_type(0xFC));
-=======
-                else if (std::isinf(j.m_value.number_float))
-                {
-                    // Infinity is 0xf97c00, -Infinity is 0xf9fc00
-                    oa->write_character(to_char_type(0xf9));
-                    oa->write_character(j.m_value.number_float > 0 ? to_char_type(0x7C) : to_char_type(0xFC));
->>>>>>> origin/backend-mansi
                     oa->write_character(to_char_type(0x00));
                 }
                 else
                 {
-<<<<<<< HEAD
                     write_compact_float(j.m_data.m_value.number_float, detail::input_format_t::cbor);
-=======
-                    write_compact_float(j.m_value.number_float, detail::input_format_t::cbor);
->>>>>>> origin/backend-mansi
                 }
                 break;
             }
@@ -19461,11 +15971,7 @@ class binary_writer
             case value_t::string:
             {
                 // step 1: write control byte and the string length
-<<<<<<< HEAD
                 const auto N = j.m_data.m_value.string->size();
-=======
-                const auto N = j.m_value.string->size();
->>>>>>> origin/backend-mansi
                 if (N <= 0x17)
                 {
                     write_number(static_cast<std::uint8_t>(0x60 + N));
@@ -19495,24 +16001,15 @@ class binary_writer
 
                 // step 2: write the string
                 oa->write_characters(
-<<<<<<< HEAD
                     reinterpret_cast<const CharType*>(j.m_data.m_value.string->c_str()),
                     j.m_data.m_value.string->size());
-=======
-                    reinterpret_cast<const CharType*>(j.m_value.string->c_str()),
-                    j.m_value.string->size());
->>>>>>> origin/backend-mansi
                 break;
             }
 
             case value_t::array:
             {
                 // step 1: write control byte and the array size
-<<<<<<< HEAD
                 const auto N = j.m_data.m_value.array->size();
-=======
-                const auto N = j.m_value.array->size();
->>>>>>> origin/backend-mansi
                 if (N <= 0x17)
                 {
                     write_number(static_cast<std::uint8_t>(0x80 + N));
@@ -19541,11 +16038,7 @@ class binary_writer
                 // LCOV_EXCL_STOP
 
                 // step 2: write each element
-<<<<<<< HEAD
                 for (const auto& el : *j.m_data.m_value.array)
-=======
-                for (const auto& el : *j.m_value.array)
->>>>>>> origin/backend-mansi
                 {
                     write_cbor(el);
                 }
@@ -19554,7 +16047,6 @@ class binary_writer
 
             case value_t::binary:
             {
-<<<<<<< HEAD
                 if (j.m_data.m_value.binary->has_subtype())
                 {
                     if (j.m_data.m_value.binary->subtype() <= (std::numeric_limits<std::uint8_t>::max)())
@@ -19576,38 +16068,11 @@ class binary_writer
                     {
                         write_number(static_cast<std::uint8_t>(0xdb));
                         write_number(static_cast<std::uint64_t>(j.m_data.m_value.binary->subtype()));
-=======
-                if (j.m_value.binary->has_subtype())
-                {
-                    if (j.m_value.binary->subtype() <= (std::numeric_limits<std::uint8_t>::max)())
-                    {
-                        write_number(static_cast<std::uint8_t>(0xd8));
-                        write_number(static_cast<std::uint8_t>(j.m_value.binary->subtype()));
-                    }
-                    else if (j.m_value.binary->subtype() <= (std::numeric_limits<std::uint16_t>::max)())
-                    {
-                        write_number(static_cast<std::uint8_t>(0xd9));
-                        write_number(static_cast<std::uint16_t>(j.m_value.binary->subtype()));
-                    }
-                    else if (j.m_value.binary->subtype() <= (std::numeric_limits<std::uint32_t>::max)())
-                    {
-                        write_number(static_cast<std::uint8_t>(0xda));
-                        write_number(static_cast<std::uint32_t>(j.m_value.binary->subtype()));
-                    }
-                    else if (j.m_value.binary->subtype() <= (std::numeric_limits<std::uint64_t>::max)())
-                    {
-                        write_number(static_cast<std::uint8_t>(0xdb));
-                        write_number(static_cast<std::uint64_t>(j.m_value.binary->subtype()));
->>>>>>> origin/backend-mansi
                     }
                 }
 
                 // step 1: write control byte and the binary array size
-<<<<<<< HEAD
                 const auto N = j.m_data.m_value.binary->size();
-=======
-                const auto N = j.m_value.binary->size();
->>>>>>> origin/backend-mansi
                 if (N <= 0x17)
                 {
                     write_number(static_cast<std::uint8_t>(0x40 + N));
@@ -19637,11 +16102,7 @@ class binary_writer
 
                 // step 2: write each element
                 oa->write_characters(
-<<<<<<< HEAD
                     reinterpret_cast<const CharType*>(j.m_data.m_value.binary->data()),
-=======
-                    reinterpret_cast<const CharType*>(j.m_value.binary->data()),
->>>>>>> origin/backend-mansi
                     N);
 
                 break;
@@ -19650,11 +16111,7 @@ class binary_writer
             case value_t::object:
             {
                 // step 1: write control byte and the object size
-<<<<<<< HEAD
                 const auto N = j.m_data.m_value.object->size();
-=======
-                const auto N = j.m_value.object->size();
->>>>>>> origin/backend-mansi
                 if (N <= 0x17)
                 {
                     write_number(static_cast<std::uint8_t>(0xA0 + N));
@@ -19683,11 +16140,7 @@ class binary_writer
                 // LCOV_EXCL_STOP
 
                 // step 2: write each element
-<<<<<<< HEAD
                 for (const auto& el : *j.m_data.m_value.object)
-=======
-                for (const auto& el : *j.m_value.object)
->>>>>>> origin/backend-mansi
                 {
                     write_cbor(el.first);
                     write_cbor(el.second);
@@ -19716,11 +16169,7 @@ class binary_writer
 
             case value_t::boolean: // true and false
             {
-<<<<<<< HEAD
                 oa->write_character(j.m_data.m_value.boolean
-=======
-                oa->write_character(j.m_value.boolean
->>>>>>> origin/backend-mansi
                                     ? to_char_type(0xC3)
                                     : to_char_type(0xC2));
                 break;
@@ -19728,16 +16177,11 @@ class binary_writer
 
             case value_t::number_integer:
             {
-<<<<<<< HEAD
                 if (j.m_data.m_value.number_integer >= 0)
-=======
-                if (j.m_value.number_integer >= 0)
->>>>>>> origin/backend-mansi
                 {
                     // MessagePack does not differentiate between positive
                     // signed integers and unsigned integers. Therefore, we used
                     // the code from the value_t::number_unsigned case here.
-<<<<<<< HEAD
                     if (j.m_data.m_value.number_unsigned < 128)
                     {
                         // positive fixnum
@@ -19766,41 +16210,10 @@ class binary_writer
                         // uint 64
                         oa->write_character(to_char_type(0xCF));
                         write_number(static_cast<std::uint64_t>(j.m_data.m_value.number_integer));
-=======
-                    if (j.m_value.number_unsigned < 128)
-                    {
-                        // positive fixnum
-                        write_number(static_cast<std::uint8_t>(j.m_value.number_integer));
-                    }
-                    else if (j.m_value.number_unsigned <= (std::numeric_limits<std::uint8_t>::max)())
-                    {
-                        // uint 8
-                        oa->write_character(to_char_type(0xCC));
-                        write_number(static_cast<std::uint8_t>(j.m_value.number_integer));
-                    }
-                    else if (j.m_value.number_unsigned <= (std::numeric_limits<std::uint16_t>::max)())
-                    {
-                        // uint 16
-                        oa->write_character(to_char_type(0xCD));
-                        write_number(static_cast<std::uint16_t>(j.m_value.number_integer));
-                    }
-                    else if (j.m_value.number_unsigned <= (std::numeric_limits<std::uint32_t>::max)())
-                    {
-                        // uint 32
-                        oa->write_character(to_char_type(0xCE));
-                        write_number(static_cast<std::uint32_t>(j.m_value.number_integer));
-                    }
-                    else if (j.m_value.number_unsigned <= (std::numeric_limits<std::uint64_t>::max)())
-                    {
-                        // uint 64
-                        oa->write_character(to_char_type(0xCF));
-                        write_number(static_cast<std::uint64_t>(j.m_value.number_integer));
->>>>>>> origin/backend-mansi
                     }
                 }
                 else
                 {
-<<<<<<< HEAD
                     if (j.m_data.m_value.number_integer >= -32)
                     {
                         // negative fixnum
@@ -19833,40 +16246,6 @@ class binary_writer
                         // int 64
                         oa->write_character(to_char_type(0xD3));
                         write_number(static_cast<std::int64_t>(j.m_data.m_value.number_integer));
-=======
-                    if (j.m_value.number_integer >= -32)
-                    {
-                        // negative fixnum
-                        write_number(static_cast<std::int8_t>(j.m_value.number_integer));
-                    }
-                    else if (j.m_value.number_integer >= (std::numeric_limits<std::int8_t>::min)() &&
-                             j.m_value.number_integer <= (std::numeric_limits<std::int8_t>::max)())
-                    {
-                        // int 8
-                        oa->write_character(to_char_type(0xD0));
-                        write_number(static_cast<std::int8_t>(j.m_value.number_integer));
-                    }
-                    else if (j.m_value.number_integer >= (std::numeric_limits<std::int16_t>::min)() &&
-                             j.m_value.number_integer <= (std::numeric_limits<std::int16_t>::max)())
-                    {
-                        // int 16
-                        oa->write_character(to_char_type(0xD1));
-                        write_number(static_cast<std::int16_t>(j.m_value.number_integer));
-                    }
-                    else if (j.m_value.number_integer >= (std::numeric_limits<std::int32_t>::min)() &&
-                             j.m_value.number_integer <= (std::numeric_limits<std::int32_t>::max)())
-                    {
-                        // int 32
-                        oa->write_character(to_char_type(0xD2));
-                        write_number(static_cast<std::int32_t>(j.m_value.number_integer));
-                    }
-                    else if (j.m_value.number_integer >= (std::numeric_limits<std::int64_t>::min)() &&
-                             j.m_value.number_integer <= (std::numeric_limits<std::int64_t>::max)())
-                    {
-                        // int 64
-                        oa->write_character(to_char_type(0xD3));
-                        write_number(static_cast<std::int64_t>(j.m_value.number_integer));
->>>>>>> origin/backend-mansi
                     }
                 }
                 break;
@@ -19874,7 +16253,6 @@ class binary_writer
 
             case value_t::number_unsigned:
             {
-<<<<<<< HEAD
                 if (j.m_data.m_value.number_unsigned < 128)
                 {
                     // positive fixnum
@@ -19903,58 +16281,20 @@ class binary_writer
                     // uint 64
                     oa->write_character(to_char_type(0xCF));
                     write_number(static_cast<std::uint64_t>(j.m_data.m_value.number_integer));
-=======
-                if (j.m_value.number_unsigned < 128)
-                {
-                    // positive fixnum
-                    write_number(static_cast<std::uint8_t>(j.m_value.number_integer));
-                }
-                else if (j.m_value.number_unsigned <= (std::numeric_limits<std::uint8_t>::max)())
-                {
-                    // uint 8
-                    oa->write_character(to_char_type(0xCC));
-                    write_number(static_cast<std::uint8_t>(j.m_value.number_integer));
-                }
-                else if (j.m_value.number_unsigned <= (std::numeric_limits<std::uint16_t>::max)())
-                {
-                    // uint 16
-                    oa->write_character(to_char_type(0xCD));
-                    write_number(static_cast<std::uint16_t>(j.m_value.number_integer));
-                }
-                else if (j.m_value.number_unsigned <= (std::numeric_limits<std::uint32_t>::max)())
-                {
-                    // uint 32
-                    oa->write_character(to_char_type(0xCE));
-                    write_number(static_cast<std::uint32_t>(j.m_value.number_integer));
-                }
-                else if (j.m_value.number_unsigned <= (std::numeric_limits<std::uint64_t>::max)())
-                {
-                    // uint 64
-                    oa->write_character(to_char_type(0xCF));
-                    write_number(static_cast<std::uint64_t>(j.m_value.number_integer));
->>>>>>> origin/backend-mansi
                 }
                 break;
             }
 
             case value_t::number_float:
             {
-<<<<<<< HEAD
                 write_compact_float(j.m_data.m_value.number_float, detail::input_format_t::msgpack);
-=======
-                write_compact_float(j.m_value.number_float, detail::input_format_t::msgpack);
->>>>>>> origin/backend-mansi
                 break;
             }
 
             case value_t::string:
             {
                 // step 1: write control byte and the string length
-<<<<<<< HEAD
                 const auto N = j.m_data.m_value.string->size();
-=======
-                const auto N = j.m_value.string->size();
->>>>>>> origin/backend-mansi
                 if (N <= 31)
                 {
                     // fixstr
@@ -19981,24 +16321,15 @@ class binary_writer
 
                 // step 2: write the string
                 oa->write_characters(
-<<<<<<< HEAD
                     reinterpret_cast<const CharType*>(j.m_data.m_value.string->c_str()),
                     j.m_data.m_value.string->size());
-=======
-                    reinterpret_cast<const CharType*>(j.m_value.string->c_str()),
-                    j.m_value.string->size());
->>>>>>> origin/backend-mansi
                 break;
             }
 
             case value_t::array:
             {
                 // step 1: write control byte and the array size
-<<<<<<< HEAD
                 const auto N = j.m_data.m_value.array->size();
-=======
-                const auto N = j.m_value.array->size();
->>>>>>> origin/backend-mansi
                 if (N <= 15)
                 {
                     // fixarray
@@ -20018,11 +16349,7 @@ class binary_writer
                 }
 
                 // step 2: write each element
-<<<<<<< HEAD
                 for (const auto& el : *j.m_data.m_value.array)
-=======
-                for (const auto& el : *j.m_value.array)
->>>>>>> origin/backend-mansi
                 {
                     write_msgpack(el);
                 }
@@ -20032,19 +16359,11 @@ class binary_writer
             case value_t::binary:
             {
                 // step 0: determine if the binary type has a set subtype to
-<<<<<<< HEAD
                 // determine whether to use the ext or fixext types
                 const bool use_ext = j.m_data.m_value.binary->has_subtype();
 
                 // step 1: write control byte and the byte string length
                 const auto N = j.m_data.m_value.binary->size();
-=======
-                // determine whether or not to use the ext or fixext types
-                const bool use_ext = j.m_value.binary->has_subtype();
-
-                // step 1: write control byte and the byte string length
-                const auto N = j.m_value.binary->size();
->>>>>>> origin/backend-mansi
                 if (N <= (std::numeric_limits<std::uint8_t>::max)())
                 {
                     std::uint8_t output_type{};
@@ -20089,30 +16408,18 @@ class binary_writer
                 }
                 else if (N <= (std::numeric_limits<std::uint16_t>::max)())
                 {
-<<<<<<< HEAD
                     const std::uint8_t output_type = use_ext
                                                      ? 0xC8 // ext 16
                                                      : 0xC5; // bin 16
-=======
-                    std::uint8_t output_type = use_ext
-                                               ? 0xC8 // ext 16
-                                               : 0xC5; // bin 16
->>>>>>> origin/backend-mansi
 
                     oa->write_character(to_char_type(output_type));
                     write_number(static_cast<std::uint16_t>(N));
                 }
                 else if (N <= (std::numeric_limits<std::uint32_t>::max)())
                 {
-<<<<<<< HEAD
                     const std::uint8_t output_type = use_ext
                                                      ? 0xC9 // ext 32
                                                      : 0xC6; // bin 32
-=======
-                    std::uint8_t output_type = use_ext
-                                               ? 0xC9 // ext 32
-                                               : 0xC6; // bin 32
->>>>>>> origin/backend-mansi
 
                     oa->write_character(to_char_type(output_type));
                     write_number(static_cast<std::uint32_t>(N));
@@ -20121,20 +16428,12 @@ class binary_writer
                 // step 1.5: if this is an ext type, write the subtype
                 if (use_ext)
                 {
-<<<<<<< HEAD
                     write_number(static_cast<std::int8_t>(j.m_data.m_value.binary->subtype()));
-=======
-                    write_number(static_cast<std::int8_t>(j.m_value.binary->subtype()));
->>>>>>> origin/backend-mansi
                 }
 
                 // step 2: write the byte string
                 oa->write_characters(
-<<<<<<< HEAD
                     reinterpret_cast<const CharType*>(j.m_data.m_value.binary->data()),
-=======
-                    reinterpret_cast<const CharType*>(j.m_value.binary->data()),
->>>>>>> origin/backend-mansi
                     N);
 
                 break;
@@ -20143,11 +16442,7 @@ class binary_writer
             case value_t::object:
             {
                 // step 1: write control byte and the object size
-<<<<<<< HEAD
                 const auto N = j.m_data.m_value.object->size();
-=======
-                const auto N = j.m_value.object->size();
->>>>>>> origin/backend-mansi
                 if (N <= 15)
                 {
                     // fixmap
@@ -20167,11 +16462,7 @@ class binary_writer
                 }
 
                 // step 2: write each element
-<<<<<<< HEAD
                 for (const auto& el : *j.m_data.m_value.object)
-=======
-                for (const auto& el : *j.m_value.object)
->>>>>>> origin/backend-mansi
                 {
                     write_msgpack(el.first);
                     write_msgpack(el.second);
@@ -20190,7 +16481,6 @@ class binary_writer
     @param[in] use_count   whether to use '#' prefixes (optimized format)
     @param[in] use_type    whether to use '$' prefixes (optimized format)
     @param[in] add_prefix  whether prefixes need to be used for this value
-<<<<<<< HEAD
     @param[in] use_bjdata  whether write in BJData format, default is false
     @param[in] bjdata_version  which BJData version to use, default is draft2
     */
@@ -20200,12 +16490,6 @@ class binary_writer
     {
         const bool bjdata_draft3 = use_bjdata && bjdata_version == bjdata_version_t::draft3;
 
-=======
-    */
-    void write_ubjson(const BasicJsonType& j, const bool use_count,
-                      const bool use_type, const bool add_prefix = true)
-    {
->>>>>>> origin/backend-mansi
         switch (j.type())
         {
             case value_t::null:
@@ -20221,11 +16505,7 @@ class binary_writer
             {
                 if (add_prefix)
                 {
-<<<<<<< HEAD
                     oa->write_character(j.m_data.m_value.boolean
-=======
-                    oa->write_character(j.m_value.boolean
->>>>>>> origin/backend-mansi
                                         ? to_char_type('T')
                                         : to_char_type('F'));
                 }
@@ -20234,31 +16514,19 @@ class binary_writer
 
             case value_t::number_integer:
             {
-<<<<<<< HEAD
                 write_number_with_ubjson_prefix(j.m_data.m_value.number_integer, add_prefix, use_bjdata);
-=======
-                write_number_with_ubjson_prefix(j.m_value.number_integer, add_prefix);
->>>>>>> origin/backend-mansi
                 break;
             }
 
             case value_t::number_unsigned:
             {
-<<<<<<< HEAD
                 write_number_with_ubjson_prefix(j.m_data.m_value.number_unsigned, add_prefix, use_bjdata);
-=======
-                write_number_with_ubjson_prefix(j.m_value.number_unsigned, add_prefix);
->>>>>>> origin/backend-mansi
                 break;
             }
 
             case value_t::number_float:
             {
-<<<<<<< HEAD
                 write_number_with_ubjson_prefix(j.m_data.m_value.number_float, add_prefix, use_bjdata);
-=======
-                write_number_with_ubjson_prefix(j.m_value.number_float, add_prefix);
->>>>>>> origin/backend-mansi
                 break;
             }
 
@@ -20268,17 +16536,10 @@ class binary_writer
                 {
                     oa->write_character(to_char_type('S'));
                 }
-<<<<<<< HEAD
                 write_number_with_ubjson_prefix(j.m_data.m_value.string->size(), true, use_bjdata);
                 oa->write_characters(
                     reinterpret_cast<const CharType*>(j.m_data.m_value.string->c_str()),
                     j.m_data.m_value.string->size());
-=======
-                write_number_with_ubjson_prefix(j.m_value.string->size(), true);
-                oa->write_characters(
-                    reinterpret_cast<const CharType*>(j.m_value.string->c_str()),
-                    j.m_value.string->size());
->>>>>>> origin/backend-mansi
                 break;
             }
 
@@ -20290,7 +16551,6 @@ class binary_writer
                 }
 
                 bool prefix_required = true;
-<<<<<<< HEAD
                 if (use_type && !j.m_data.m_value.array->empty())
                 {
                     JSON_ASSERT(use_count);
@@ -20304,19 +16564,6 @@ class binary_writer
                     std::vector<CharType> bjdx = {'[', '{', 'S', 'H', 'T', 'F', 'N', 'Z'}; // excluded markers in bjdata optimized type
 
                     if (same_prefix && !(use_bjdata && std::find(bjdx.begin(), bjdx.end(), first_prefix) != bjdx.end()))
-=======
-                if (use_type && !j.m_value.array->empty())
-                {
-                    JSON_ASSERT(use_count);
-                    const CharType first_prefix = ubjson_prefix(j.front());
-                    const bool same_prefix = std::all_of(j.begin() + 1, j.end(),
-                                                         [this, first_prefix](const BasicJsonType & v)
-                    {
-                        return ubjson_prefix(v) == first_prefix;
-                    });
-
-                    if (same_prefix)
->>>>>>> origin/backend-mansi
                     {
                         prefix_required = false;
                         oa->write_character(to_char_type('$'));
@@ -20327,21 +16574,12 @@ class binary_writer
                 if (use_count)
                 {
                     oa->write_character(to_char_type('#'));
-<<<<<<< HEAD
                     write_number_with_ubjson_prefix(j.m_data.m_value.array->size(), true, use_bjdata);
                 }
 
                 for (const auto& el : *j.m_data.m_value.array)
                 {
                     write_ubjson(el, use_count, use_type, prefix_required, use_bjdata, bjdata_version);
-=======
-                    write_number_with_ubjson_prefix(j.m_value.array->size(), true);
-                }
-
-                for (const auto& el : *j.m_value.array)
-                {
-                    write_ubjson(el, use_count, use_type, prefix_required);
->>>>>>> origin/backend-mansi
                 }
 
                 if (!use_count)
@@ -20359,35 +16597,22 @@ class binary_writer
                     oa->write_character(to_char_type('['));
                 }
 
-<<<<<<< HEAD
                 if (use_type && (bjdata_draft3 || !j.m_data.m_value.binary->empty()))
                 {
                     JSON_ASSERT(use_count);
                     oa->write_character(to_char_type('$'));
                     oa->write_character(bjdata_draft3 ? 'B' : 'U');
-=======
-                if (use_type && !j.m_value.binary->empty())
-                {
-                    JSON_ASSERT(use_count);
-                    oa->write_character(to_char_type('$'));
-                    oa->write_character('U');
->>>>>>> origin/backend-mansi
                 }
 
                 if (use_count)
                 {
                     oa->write_character(to_char_type('#'));
-<<<<<<< HEAD
                     write_number_with_ubjson_prefix(j.m_data.m_value.binary->size(), true, use_bjdata);
-=======
-                    write_number_with_ubjson_prefix(j.m_value.binary->size(), true);
->>>>>>> origin/backend-mansi
                 }
 
                 if (use_type)
                 {
                     oa->write_characters(
-<<<<<<< HEAD
                         reinterpret_cast<const CharType*>(j.m_data.m_value.binary->data()),
                         j.m_data.m_value.binary->size());
                 }
@@ -20397,17 +16622,6 @@ class binary_writer
                     {
                         oa->write_character(to_char_type(bjdata_draft3 ? 'B' : 'U'));
                         oa->write_character(j.m_data.m_value.binary->data()[i]);
-=======
-                        reinterpret_cast<const CharType*>(j.m_value.binary->data()),
-                        j.m_value.binary->size());
-                }
-                else
-                {
-                    for (size_t i = 0; i < j.m_value.binary->size(); ++i)
-                    {
-                        oa->write_character(to_char_type('U'));
-                        oa->write_character(j.m_value.binary->data()[i]);
->>>>>>> origin/backend-mansi
                     }
                 }
 
@@ -20421,7 +16635,6 @@ class binary_writer
 
             case value_t::object:
             {
-<<<<<<< HEAD
                 if (use_bjdata && j.m_data.m_value.object->size() == 3 && j.m_data.m_value.object->find("_ArrayType_") != j.m_data.m_value.object->end() && j.m_data.m_value.object->find("_ArraySize_") != j.m_data.m_value.object->end() && j.m_data.m_value.object->find("_ArrayData_") != j.m_data.m_value.object->end())
                 {
                     if (!write_bjdata_ndarray(*j.m_data.m_value.object, use_count, use_type, bjdata_version))  // decode bjdata ndarray in the JData format (https://github.com/NeuroJSON/jdata)
@@ -20430,15 +16643,12 @@ class binary_writer
                     }
                 }
 
-=======
->>>>>>> origin/backend-mansi
                 if (add_prefix)
                 {
                     oa->write_character(to_char_type('{'));
                 }
 
                 bool prefix_required = true;
-<<<<<<< HEAD
                 if (use_type && !j.m_data.m_value.object->empty())
                 {
                     JSON_ASSERT(use_count);
@@ -20452,19 +16662,6 @@ class binary_writer
                     std::vector<CharType> bjdx = {'[', '{', 'S', 'H', 'T', 'F', 'N', 'Z'}; // excluded markers in bjdata optimized type
 
                     if (same_prefix && !(use_bjdata && std::find(bjdx.begin(), bjdx.end(), first_prefix) != bjdx.end()))
-=======
-                if (use_type && !j.m_value.object->empty())
-                {
-                    JSON_ASSERT(use_count);
-                    const CharType first_prefix = ubjson_prefix(j.front());
-                    const bool same_prefix = std::all_of(j.begin(), j.end(),
-                                                         [this, first_prefix](const BasicJsonType & v)
-                    {
-                        return ubjson_prefix(v) == first_prefix;
-                    });
-
-                    if (same_prefix)
->>>>>>> origin/backend-mansi
                     {
                         prefix_required = false;
                         oa->write_character(to_char_type('$'));
@@ -20475,7 +16672,6 @@ class binary_writer
                 if (use_count)
                 {
                     oa->write_character(to_char_type('#'));
-<<<<<<< HEAD
                     write_number_with_ubjson_prefix(j.m_data.m_value.object->size(), true, use_bjdata);
                 }
 
@@ -20486,18 +16682,6 @@ class binary_writer
                         reinterpret_cast<const CharType*>(el.first.c_str()),
                         el.first.size());
                     write_ubjson(el.second, use_count, use_type, prefix_required, use_bjdata, bjdata_version);
-=======
-                    write_number_with_ubjson_prefix(j.m_value.object->size(), true);
-                }
-
-                for (const auto& el : *j.m_value.object)
-                {
-                    write_number_with_ubjson_prefix(el.first.size(), true);
-                    oa->write_characters(
-                        reinterpret_cast<const CharType*>(el.first.c_str()),
-                        el.first.size());
-                    write_ubjson(el.second, use_count, use_type, prefix_required);
->>>>>>> origin/backend-mansi
                 }
 
                 if (!use_count)
@@ -20528,11 +16712,7 @@ class binary_writer
         const auto it = name.find(static_cast<typename string_t::value_type>(0));
         if (JSON_HEDLEY_UNLIKELY(it != BasicJsonType::string_t::npos))
         {
-<<<<<<< HEAD
             JSON_THROW(out_of_range::create(409, concat("BSON key cannot contain code point U+0000 (at byte ", std::to_string(it), ")"), &j));
-=======
-            JSON_THROW(out_of_range::create(409, "BSON key cannot contain code point U+0000 (at byte " + std::to_string(it) + ")", j));
->>>>>>> origin/backend-mansi
             static_cast<void>(j);
         }
 
@@ -20568,11 +16748,7 @@ class binary_writer
                            const double value)
     {
         write_bson_entry_header(name, 0x01);
-<<<<<<< HEAD
         write_number<double>(value, true);
-=======
-        write_number<double, true>(value);
->>>>>>> origin/backend-mansi
     }
 
     /*!
@@ -20591,11 +16767,7 @@ class binary_writer
     {
         write_bson_entry_header(name, 0x02);
 
-<<<<<<< HEAD
         write_number<std::int32_t>(static_cast<std::int32_t>(value.size() + 1ul), true);
-=======
-        write_number<std::int32_t, true>(static_cast<std::int32_t>(value.size() + 1ul));
->>>>>>> origin/backend-mansi
         oa->write_characters(
             reinterpret_cast<const CharType*>(value.c_str()),
             value.size() + 1);
@@ -20628,20 +16800,12 @@ class binary_writer
         if ((std::numeric_limits<std::int32_t>::min)() <= value && value <= (std::numeric_limits<std::int32_t>::max)())
         {
             write_bson_entry_header(name, 0x10); // int32
-<<<<<<< HEAD
             write_number<std::int32_t>(static_cast<std::int32_t>(value), true);
-=======
-            write_number<std::int32_t, true>(static_cast<std::int32_t>(value));
->>>>>>> origin/backend-mansi
         }
         else
         {
             write_bson_entry_header(name, 0x12); // int64
-<<<<<<< HEAD
             write_number<std::int64_t>(static_cast<std::int64_t>(value), true);
-=======
-            write_number<std::int64_t, true>(static_cast<std::int64_t>(value));
->>>>>>> origin/backend-mansi
         }
     }
 
@@ -20661,7 +16825,6 @@ class binary_writer
     void write_bson_unsigned(const string_t& name,
                              const BasicJsonType& j)
     {
-<<<<<<< HEAD
         if (j.m_data.m_value.number_unsigned <= static_cast<std::uint64_t>((std::numeric_limits<std::int32_t>::max)()))
         {
             write_bson_entry_header(name, 0x10 /* int32 */);
@@ -20676,21 +16839,6 @@ class binary_writer
         {
             write_bson_entry_header(name, 0x11 /* uint64 */);
             write_number<std::uint64_t>(static_cast<std::uint64_t>(j.m_data.m_value.number_unsigned), true);
-=======
-        if (j.m_value.number_unsigned <= static_cast<std::uint64_t>((std::numeric_limits<std::int32_t>::max)()))
-        {
-            write_bson_entry_header(name, 0x10 /* int32 */);
-            write_number<std::int32_t, true>(static_cast<std::int32_t>(j.m_value.number_unsigned));
-        }
-        else if (j.m_value.number_unsigned <= static_cast<std::uint64_t>((std::numeric_limits<std::int64_t>::max)()))
-        {
-            write_bson_entry_header(name, 0x12 /* int64 */);
-            write_number<std::int64_t, true>(static_cast<std::int64_t>(j.m_value.number_unsigned));
-        }
-        else
-        {
-            JSON_THROW(out_of_range::create(407, "integer number " + std::to_string(j.m_value.number_unsigned) + " cannot be represented by BSON as it does not fit int64", j));
->>>>>>> origin/backend-mansi
         }
     }
 
@@ -20734,11 +16882,7 @@ class binary_writer
                           const typename BasicJsonType::array_t& value)
     {
         write_bson_entry_header(name, 0x04); // array
-<<<<<<< HEAD
         write_number<std::int32_t>(static_cast<std::int32_t>(calc_bson_array_size(value)), true);
-=======
-        write_number<std::int32_t, true>(static_cast<std::int32_t>(calc_bson_array_size(value)));
->>>>>>> origin/backend-mansi
 
         std::size_t array_index = 0ul;
 
@@ -20758,11 +16902,7 @@ class binary_writer
     {
         write_bson_entry_header(name, 0x05);
 
-<<<<<<< HEAD
         write_number<std::int32_t>(static_cast<std::int32_t>(value.size()), true);
-=======
-        write_number<std::int32_t, true>(static_cast<std::int32_t>(value.size()));
->>>>>>> origin/backend-mansi
         write_number(value.has_subtype() ? static_cast<std::uint8_t>(value.subtype()) : static_cast<std::uint8_t>(0x00));
 
         oa->write_characters(reinterpret_cast<const CharType*>(value.data()), value.size());
@@ -20779,7 +16919,6 @@ class binary_writer
         switch (j.type())
         {
             case value_t::object:
-<<<<<<< HEAD
                 return header_size + calc_bson_object_size(*j.m_data.m_value.object);
 
             case value_t::array:
@@ -20787,15 +16926,6 @@ class binary_writer
 
             case value_t::binary:
                 return header_size + calc_bson_binary_size(*j.m_data.m_value.binary);
-=======
-                return header_size + calc_bson_object_size(*j.m_value.object);
-
-            case value_t::array:
-                return header_size + calc_bson_array_size(*j.m_value.array);
-
-            case value_t::binary:
-                return header_size + calc_bson_binary_size(*j.m_value.binary);
->>>>>>> origin/backend-mansi
 
             case value_t::boolean:
                 return header_size + 1ul;
@@ -20804,7 +16934,6 @@ class binary_writer
                 return header_size + 8ul;
 
             case value_t::number_integer:
-<<<<<<< HEAD
                 return header_size + calc_bson_integer_size(j.m_data.m_value.number_integer);
 
             case value_t::number_unsigned:
@@ -20812,15 +16941,6 @@ class binary_writer
 
             case value_t::string:
                 return header_size + calc_bson_string_size(*j.m_data.m_value.string);
-=======
-                return header_size + calc_bson_integer_size(j.m_value.number_integer);
-
-            case value_t::number_unsigned:
-                return header_size + calc_bson_unsigned_size(j.m_value.number_unsigned);
-
-            case value_t::string:
-                return header_size + calc_bson_string_size(*j.m_value.string);
->>>>>>> origin/backend-mansi
 
             case value_t::null:
                 return header_size + 0ul;
@@ -20846,7 +16966,6 @@ class binary_writer
         switch (j.type())
         {
             case value_t::object:
-<<<<<<< HEAD
                 return write_bson_object_entry(name, *j.m_data.m_value.object);
 
             case value_t::array:
@@ -20863,34 +16982,12 @@ class binary_writer
 
             case value_t::number_integer:
                 return write_bson_integer(name, j.m_data.m_value.number_integer);
-=======
-                return write_bson_object_entry(name, *j.m_value.object);
-
-            case value_t::array:
-                return write_bson_array(name, *j.m_value.array);
-
-            case value_t::binary:
-                return write_bson_binary(name, *j.m_value.binary);
-
-            case value_t::boolean:
-                return write_bson_boolean(name, j.m_value.boolean);
-
-            case value_t::number_float:
-                return write_bson_double(name, j.m_value.number_float);
-
-            case value_t::number_integer:
-                return write_bson_integer(name, j.m_value.number_integer);
->>>>>>> origin/backend-mansi
 
             case value_t::number_unsigned:
                 return write_bson_unsigned(name, j);
 
             case value_t::string:
-<<<<<<< HEAD
                 return write_bson_string(name, *j.m_data.m_value.string);
-=======
-                return write_bson_string(name, *j.m_value.string);
->>>>>>> origin/backend-mansi
 
             case value_t::null:
                 return write_bson_null(name);
@@ -20912,13 +17009,8 @@ class binary_writer
     */
     static std::size_t calc_bson_object_size(const typename BasicJsonType::object_t& value)
     {
-<<<<<<< HEAD
         const std::size_t document_size = std::accumulate(value.begin(), value.end(), static_cast<std::size_t>(0),
                                           [](size_t result, const typename BasicJsonType::object_t::value_type & el)
-=======
-        std::size_t document_size = std::accumulate(value.begin(), value.end(), static_cast<std::size_t>(0),
-                                    [](size_t result, const typename BasicJsonType::object_t::value_type & el)
->>>>>>> origin/backend-mansi
         {
             return result += calc_bson_element_size(el.first, el.second);
         });
@@ -20932,11 +17024,7 @@ class binary_writer
     */
     void write_bson_object(const typename BasicJsonType::object_t& value)
     {
-<<<<<<< HEAD
         write_number<std::int32_t>(static_cast<std::int32_t>(calc_bson_object_size(value)), true);
-=======
-        write_number<std::int32_t, true>(static_cast<std::int32_t>(calc_bson_object_size(value)));
->>>>>>> origin/backend-mansi
 
         for (const auto& el : value)
         {
@@ -20982,34 +17070,22 @@ class binary_writer
     template<typename NumberType, typename std::enable_if<
                  std::is_floating_point<NumberType>::value, int>::type = 0>
     void write_number_with_ubjson_prefix(const NumberType n,
-<<<<<<< HEAD
                                          const bool add_prefix,
                                          const bool use_bjdata)
-=======
-                                         const bool add_prefix)
->>>>>>> origin/backend-mansi
     {
         if (add_prefix)
         {
             oa->write_character(get_ubjson_float_prefix(n));
         }
-<<<<<<< HEAD
         write_number(n, use_bjdata);
-=======
-        write_number(n);
->>>>>>> origin/backend-mansi
     }
 
     // UBJSON: write number (unsigned integer)
     template<typename NumberType, typename std::enable_if<
                  std::is_unsigned<NumberType>::value, int>::type = 0>
     void write_number_with_ubjson_prefix(const NumberType n,
-<<<<<<< HEAD
                                          const bool add_prefix,
                                          const bool use_bjdata)
-=======
-                                         const bool add_prefix)
->>>>>>> origin/backend-mansi
     {
         if (n <= static_cast<std::uint64_t>((std::numeric_limits<std::int8_t>::max)()))
         {
@@ -21017,11 +17093,7 @@ class binary_writer
             {
                 oa->write_character(to_char_type('i'));  // int8
             }
-<<<<<<< HEAD
             write_number(static_cast<std::uint8_t>(n), use_bjdata);
-=======
-            write_number(static_cast<std::uint8_t>(n));
->>>>>>> origin/backend-mansi
         }
         else if (n <= (std::numeric_limits<std::uint8_t>::max)())
         {
@@ -21029,11 +17101,7 @@ class binary_writer
             {
                 oa->write_character(to_char_type('U'));  // uint8
             }
-<<<<<<< HEAD
             write_number(static_cast<std::uint8_t>(n), use_bjdata);
-=======
-            write_number(static_cast<std::uint8_t>(n));
->>>>>>> origin/backend-mansi
         }
         else if (n <= static_cast<std::uint64_t>((std::numeric_limits<std::int16_t>::max)()))
         {
@@ -21041,7 +17109,6 @@ class binary_writer
             {
                 oa->write_character(to_char_type('I'));  // int16
             }
-<<<<<<< HEAD
             write_number(static_cast<std::int16_t>(n), use_bjdata);
         }
         else if (use_bjdata && n <= static_cast<uint64_t>((std::numeric_limits<uint16_t>::max)()))
@@ -21051,9 +17118,6 @@ class binary_writer
                 oa->write_character(to_char_type('u'));  // uint16 - bjdata only
             }
             write_number(static_cast<std::uint16_t>(n), use_bjdata);
-=======
-            write_number(static_cast<std::int16_t>(n));
->>>>>>> origin/backend-mansi
         }
         else if (n <= static_cast<std::uint64_t>((std::numeric_limits<std::int32_t>::max)()))
         {
@@ -21061,7 +17125,6 @@ class binary_writer
             {
                 oa->write_character(to_char_type('l'));  // int32
             }
-<<<<<<< HEAD
             write_number(static_cast<std::int32_t>(n), use_bjdata);
         }
         else if (use_bjdata && n <= static_cast<uint64_t>((std::numeric_limits<uint32_t>::max)()))
@@ -21071,9 +17134,6 @@ class binary_writer
                 oa->write_character(to_char_type('m'));  // uint32 - bjdata only
             }
             write_number(static_cast<std::uint32_t>(n), use_bjdata);
-=======
-            write_number(static_cast<std::int32_t>(n));
->>>>>>> origin/backend-mansi
         }
         else if (n <= static_cast<std::uint64_t>((std::numeric_limits<std::int64_t>::max)()))
         {
@@ -21081,7 +17141,6 @@ class binary_writer
             {
                 oa->write_character(to_char_type('L'));  // int64
             }
-<<<<<<< HEAD
             write_number(static_cast<std::int64_t>(n), use_bjdata);
         }
         else if (use_bjdata && n <= (std::numeric_limits<uint64_t>::max)())
@@ -21091,9 +17150,6 @@ class binary_writer
                 oa->write_character(to_char_type('M'));  // uint64 - bjdata only
             }
             write_number(static_cast<std::uint64_t>(n), use_bjdata);
-=======
-            write_number(static_cast<std::int64_t>(n));
->>>>>>> origin/backend-mansi
         }
         else
         {
@@ -21103,11 +17159,7 @@ class binary_writer
             }
 
             const auto number = BasicJsonType(n).dump();
-<<<<<<< HEAD
             write_number_with_ubjson_prefix(number.size(), true, use_bjdata);
-=======
-            write_number_with_ubjson_prefix(number.size(), true);
->>>>>>> origin/backend-mansi
             for (std::size_t i = 0; i < number.size(); ++i)
             {
                 oa->write_character(to_char_type(static_cast<std::uint8_t>(number[i])));
@@ -21120,12 +17172,8 @@ class binary_writer
                    std::is_signed<NumberType>::value&&
                    !std::is_floating_point<NumberType>::value, int >::type = 0 >
     void write_number_with_ubjson_prefix(const NumberType n,
-<<<<<<< HEAD
                                          const bool add_prefix,
                                          const bool use_bjdata)
-=======
-                                         const bool add_prefix)
->>>>>>> origin/backend-mansi
     {
         if ((std::numeric_limits<std::int8_t>::min)() <= n && n <= (std::numeric_limits<std::int8_t>::max)())
         {
@@ -21133,11 +17181,7 @@ class binary_writer
             {
                 oa->write_character(to_char_type('i'));  // int8
             }
-<<<<<<< HEAD
             write_number(static_cast<std::int8_t>(n), use_bjdata);
-=======
-            write_number(static_cast<std::int8_t>(n));
->>>>>>> origin/backend-mansi
         }
         else if (static_cast<std::int64_t>((std::numeric_limits<std::uint8_t>::min)()) <= n && n <= static_cast<std::int64_t>((std::numeric_limits<std::uint8_t>::max)()))
         {
@@ -21145,11 +17189,7 @@ class binary_writer
             {
                 oa->write_character(to_char_type('U'));  // uint8
             }
-<<<<<<< HEAD
             write_number(static_cast<std::uint8_t>(n), use_bjdata);
-=======
-            write_number(static_cast<std::uint8_t>(n));
->>>>>>> origin/backend-mansi
         }
         else if ((std::numeric_limits<std::int16_t>::min)() <= n && n <= (std::numeric_limits<std::int16_t>::max)())
         {
@@ -21157,7 +17197,6 @@ class binary_writer
             {
                 oa->write_character(to_char_type('I'));  // int16
             }
-<<<<<<< HEAD
             write_number(static_cast<std::int16_t>(n), use_bjdata);
         }
         else if (use_bjdata && (static_cast<std::int64_t>((std::numeric_limits<std::uint16_t>::min)()) <= n && n <= static_cast<std::int64_t>((std::numeric_limits<std::uint16_t>::max)())))
@@ -21167,9 +17206,6 @@ class binary_writer
                 oa->write_character(to_char_type('u'));  // uint16 - bjdata only
             }
             write_number(static_cast<uint16_t>(n), use_bjdata);
-=======
-            write_number(static_cast<std::int16_t>(n));
->>>>>>> origin/backend-mansi
         }
         else if ((std::numeric_limits<std::int32_t>::min)() <= n && n <= (std::numeric_limits<std::int32_t>::max)())
         {
@@ -21177,7 +17213,6 @@ class binary_writer
             {
                 oa->write_character(to_char_type('l'));  // int32
             }
-<<<<<<< HEAD
             write_number(static_cast<std::int32_t>(n), use_bjdata);
         }
         else if (use_bjdata && (static_cast<std::int64_t>((std::numeric_limits<std::uint32_t>::min)()) <= n && n <= static_cast<std::int64_t>((std::numeric_limits<std::uint32_t>::max)())))
@@ -21187,9 +17222,6 @@ class binary_writer
                 oa->write_character(to_char_type('m'));  // uint32 - bjdata only
             }
             write_number(static_cast<uint32_t>(n), use_bjdata);
-=======
-            write_number(static_cast<std::int32_t>(n));
->>>>>>> origin/backend-mansi
         }
         else if ((std::numeric_limits<std::int64_t>::min)() <= n && n <= (std::numeric_limits<std::int64_t>::max)())
         {
@@ -21197,11 +17229,7 @@ class binary_writer
             {
                 oa->write_character(to_char_type('L'));  // int64
             }
-<<<<<<< HEAD
             write_number(static_cast<std::int64_t>(n), use_bjdata);
-=======
-            write_number(static_cast<std::int64_t>(n));
->>>>>>> origin/backend-mansi
         }
         // LCOV_EXCL_START
         else
@@ -21212,11 +17240,7 @@ class binary_writer
             }
 
             const auto number = BasicJsonType(n).dump();
-<<<<<<< HEAD
             write_number_with_ubjson_prefix(number.size(), true, use_bjdata);
-=======
-            write_number_with_ubjson_prefix(number.size(), true);
->>>>>>> origin/backend-mansi
             for (std::size_t i = 0; i < number.size(); ++i)
             {
                 oa->write_character(to_char_type(static_cast<std::uint8_t>(number[i])));
@@ -21228,11 +17252,7 @@ class binary_writer
     /*!
     @brief determine the type prefix of container values
     */
-<<<<<<< HEAD
     CharType ubjson_prefix(const BasicJsonType& j, const bool use_bjdata) const noexcept
-=======
-    CharType ubjson_prefix(const BasicJsonType& j) const noexcept
->>>>>>> origin/backend-mansi
     {
         switch (j.type())
         {
@@ -21240,7 +17260,6 @@ class binary_writer
                 return 'Z';
 
             case value_t::boolean:
-<<<<<<< HEAD
                 return j.m_data.m_value.boolean ? 'T' : 'F';
 
             case value_t::number_integer:
@@ -21270,29 +17289,6 @@ class binary_writer
                     return 'm';
                 }
                 if ((std::numeric_limits<std::int64_t>::min)() <= j.m_data.m_value.number_integer && j.m_data.m_value.number_integer <= (std::numeric_limits<std::int64_t>::max)())
-=======
-                return j.m_value.boolean ? 'T' : 'F';
-
-            case value_t::number_integer:
-            {
-                if ((std::numeric_limits<std::int8_t>::min)() <= j.m_value.number_integer && j.m_value.number_integer <= (std::numeric_limits<std::int8_t>::max)())
-                {
-                    return 'i';
-                }
-                if ((std::numeric_limits<std::uint8_t>::min)() <= j.m_value.number_integer && j.m_value.number_integer <= (std::numeric_limits<std::uint8_t>::max)())
-                {
-                    return 'U';
-                }
-                if ((std::numeric_limits<std::int16_t>::min)() <= j.m_value.number_integer && j.m_value.number_integer <= (std::numeric_limits<std::int16_t>::max)())
-                {
-                    return 'I';
-                }
-                if ((std::numeric_limits<std::int32_t>::min)() <= j.m_value.number_integer && j.m_value.number_integer <= (std::numeric_limits<std::int32_t>::max)())
-                {
-                    return 'l';
-                }
-                if ((std::numeric_limits<std::int64_t>::min)() <= j.m_value.number_integer && j.m_value.number_integer <= (std::numeric_limits<std::int64_t>::max)())
->>>>>>> origin/backend-mansi
                 {
                     return 'L';
                 }
@@ -21302,7 +17298,6 @@ class binary_writer
 
             case value_t::number_unsigned:
             {
-<<<<<<< HEAD
                 if (j.m_data.m_value.number_unsigned <= static_cast<std::uint64_t>((std::numeric_limits<std::int8_t>::max)()))
                 {
                     return 'i';
@@ -21335,38 +17330,12 @@ class binary_writer
                 {
                     return 'M';
                 }
-=======
-                if (j.m_value.number_unsigned <= static_cast<std::uint64_t>((std::numeric_limits<std::int8_t>::max)()))
-                {
-                    return 'i';
-                }
-                if (j.m_value.number_unsigned <= static_cast<std::uint64_t>((std::numeric_limits<std::uint8_t>::max)()))
-                {
-                    return 'U';
-                }
-                if (j.m_value.number_unsigned <= static_cast<std::uint64_t>((std::numeric_limits<std::int16_t>::max)()))
-                {
-                    return 'I';
-                }
-                if (j.m_value.number_unsigned <= static_cast<std::uint64_t>((std::numeric_limits<std::int32_t>::max)()))
-                {
-                    return 'l';
-                }
-                if (j.m_value.number_unsigned <= static_cast<std::uint64_t>((std::numeric_limits<std::int64_t>::max)()))
-                {
-                    return 'L';
-                }
->>>>>>> origin/backend-mansi
                 // anything else is treated as high-precision number
                 return 'H'; // LCOV_EXCL_LINE
             }
 
             case value_t::number_float:
-<<<<<<< HEAD
                 return get_ubjson_float_prefix(j.m_data.m_value.number_float);
-=======
-                return get_ubjson_float_prefix(j.m_value.number_float);
->>>>>>> origin/backend-mansi
 
             case value_t::string:
                 return 'S';
@@ -21394,7 +17363,6 @@ class binary_writer
         return 'D';  // float 64
     }
 
-<<<<<<< HEAD
     /*!
     @return false if the object is successfully converted to a bjdata ndarray, true if the type or size is invalid
     */
@@ -21508,8 +17476,6 @@ class binary_writer
         return false;
     }
 
-=======
->>>>>>> origin/backend-mansi
     ///////////////////////
     // Utility functions //
     ///////////////////////
@@ -21517,30 +17483,18 @@ class binary_writer
     /*
     @brief write a number to output input
     @param[in] n number of type @a NumberType
-<<<<<<< HEAD
     @param[in] OutputIsLittleEndian Set to true if output data is
                                  required to be little endian
     @tparam NumberType the type of the number
-=======
-    @tparam NumberType the type of the number
-    @tparam OutputIsLittleEndian Set to true if output data is
-                                 required to be little endian
->>>>>>> origin/backend-mansi
 
     @note This function needs to respect the system's endianness, because bytes
           in CBOR, MessagePack, and UBJSON are stored in network order (big
           endian) and therefore need reordering on little endian systems.
-<<<<<<< HEAD
           On the other hand, BSON and BJData use little endian and should reorder
           on big endian systems.
     */
     template<typename NumberType>
     void write_number(const NumberType n, const bool OutputIsLittleEndian = false)
-=======
-    */
-    template<typename NumberType, bool OutputIsLittleEndian = false>
-    void write_number(const NumberType n)
->>>>>>> origin/backend-mansi
     {
         // step 1: write number to array of length NumberType
         std::array<CharType, sizeof(NumberType)> vec{};
@@ -21631,19 +17585,13 @@ class binary_writer
     /// the output
     output_adapter_t<CharType> oa = nullptr;
 };
-<<<<<<< HEAD
 
 }  // namespace detail
 NLOHMANN_JSON_NAMESPACE_END
-=======
-}  // namespace detail
-}  // namespace nlohmann
->>>>>>> origin/backend-mansi
 
 // #include <nlohmann/detail/output/output_adapters.hpp>
 
 // #include <nlohmann/detail/output/serializer.hpp>
-<<<<<<< HEAD
 //     __ _____ _____ _____
 //  __|  |   __|     |   | |  JSON for Modern C++
 // |  |  |__   |  |  | | | |  version 3.12.0
@@ -21653,8 +17601,6 @@ NLOHMANN_JSON_NAMESPACE_END
 // SPDX-FileCopyrightText: 2013 - 2025 Niels Lohmann <https://nlohmann.me>
 // SPDX-License-Identifier: MIT
 
-=======
->>>>>>> origin/backend-mansi
 
 
 #include <algorithm> // reverse, remove, fill, find, none_of
@@ -21667,15 +17613,10 @@ NLOHMANN_JSON_NAMESPACE_END
 #include <limits> // numeric_limits
 #include <string> // string, char_traits
 #include <iomanip> // setfill, setw
-<<<<<<< HEAD
-=======
-#include <sstream> // stringstream
->>>>>>> origin/backend-mansi
 #include <type_traits> // is_same
 #include <utility> // move
 
 // #include <nlohmann/detail/conversions/to_chars.hpp>
-<<<<<<< HEAD
 //     __ _____ _____ _____
 //  __|  |   __|     |   | |  JSON for Modern C++
 // |  |  |__   |  |  | | | |  version 3.12.0
@@ -21685,8 +17626,6 @@ NLOHMANN_JSON_NAMESPACE_END
 // SPDX-FileCopyrightText: 2013 - 2025 Niels Lohmann <https://nlohmann.me>
 // SPDX-License-Identifier: MIT
 
-=======
->>>>>>> origin/backend-mansi
 
 
 #include <array> // array
@@ -21699,12 +17638,7 @@ NLOHMANN_JSON_NAMESPACE_END
 // #include <nlohmann/detail/macro_scope.hpp>
 
 
-<<<<<<< HEAD
 NLOHMANN_JSON_NAMESPACE_BEGIN
-=======
-namespace nlohmann
-{
->>>>>>> origin/backend-mansi
 namespace detail
 {
 
@@ -21925,17 +17859,10 @@ boundaries compute_boundaries(FloatType value)
     //                       v-     m-     v             m+            v+
 
     const bool lower_boundary_is_closer = F == 0 && E > 1;
-<<<<<<< HEAD
     const diyfp m_plus = diyfp((2 * v.f) + 1, v.e - 1);
     const diyfp m_minus = lower_boundary_is_closer
                           ? diyfp((4 * v.f) - 1, v.e - 2)  // (B)
                           : diyfp((2 * v.f) - 1, v.e - 1); // (A)
-=======
-    const diyfp m_plus = diyfp(2 * v.f + 1, v.e - 1);
-    const diyfp m_minus = lower_boundary_is_closer
-                          ? diyfp(4 * v.f - 1, v.e - 2)  // (B)
-                          : diyfp(2 * v.f - 1, v.e - 1); // (A)
->>>>>>> origin/backend-mansi
 
     // Determine the normalized w+ = m+.
     const diyfp w_plus = diyfp::normalize(m_plus);
@@ -22165,11 +18092,7 @@ inline cached_power get_cached_power_for_binary_exponent(int e)
     JSON_ASSERT(e >= -1500);
     JSON_ASSERT(e <=  1500);
     const int f = kAlpha - e - 1;
-<<<<<<< HEAD
     const int k = ((f * 78913) / (1 << 18)) + static_cast<int>(f > 0);
-=======
-    const int k = (f * 78913) / (1 << 18) + static_cast<int>(f > 0);
->>>>>>> origin/backend-mansi
 
     const int index = (-kCachedPowersMinDecExp + k + (kCachedPowersDecStep - 1)) / kCachedPowersDecStep;
     JSON_ASSERT(index >= 0);
@@ -22606,11 +18529,7 @@ void grisu2(char* buf, int& len, int& decimal_exponent, FloatType value)
     // NB: If the neighbors are computed for single-precision numbers, there is a single float
     //     (7.0385307e-26f) which can't be recovered using strtod. The resulting double precision
     //     value is off by 1 ulp.
-<<<<<<< HEAD
 #if 0 // NOLINT(readability-avoid-unconditional-preprocessor-if)
-=======
-#if 0
->>>>>>> origin/backend-mansi
     const boundaries w = compute_boundaries(static_cast<double>(value));
 #else
     const boundaries w = compute_boundaries(value);
@@ -22651,25 +18570,15 @@ inline char* append_exponent(char* buf, int e)
     }
     else if (k < 100)
     {
-<<<<<<< HEAD
         *buf++ = static_cast<char>('0' + (k / 10));
-=======
-        *buf++ = static_cast<char>('0' + k / 10);
->>>>>>> origin/backend-mansi
         k %= 10;
         *buf++ = static_cast<char>('0' + k);
     }
     else
     {
-<<<<<<< HEAD
         *buf++ = static_cast<char>('0' + (k / 100));
         k %= 100;
         *buf++ = static_cast<char>('0' + (k / 10));
-=======
-        *buf++ = static_cast<char>('0' + k / 100);
-        k %= 100;
-        *buf++ = static_cast<char>('0' + k / 10);
->>>>>>> origin/backend-mansi
         k %= 10;
         *buf++ = static_cast<char>('0' + k);
     }
@@ -22758,11 +18667,7 @@ inline char* format_buffer(char* buf, int len, int decimal_exponent,
     return append_exponent(buf, n - 1);
 }
 
-<<<<<<< HEAD
 }  // namespace dtoa_impl
-=======
-} // namespace dtoa_impl
->>>>>>> origin/backend-mansi
 
 /*!
 @brief generates a decimal representation of the floating-point number value in [first, last).
@@ -22829,13 +18734,8 @@ char* to_chars(char* first, const char* last, FloatType value)
     return dtoa_impl::format_buffer(first, len, decimal_exponent, kMinExp, kMaxExp);
 }
 
-<<<<<<< HEAD
 }  // namespace detail
 NLOHMANN_JSON_NAMESPACE_END
-=======
-} // namespace detail
-} // namespace nlohmann
->>>>>>> origin/backend-mansi
 
 // #include <nlohmann/detail/exceptions.hpp>
 
@@ -22847,7 +18747,6 @@ NLOHMANN_JSON_NAMESPACE_END
 
 // #include <nlohmann/detail/output/output_adapters.hpp>
 
-<<<<<<< HEAD
 // #include <nlohmann/detail/string_concat.hpp>
 
 // #include <nlohmann/detail/value_t.hpp>
@@ -22857,15 +18756,6 @@ NLOHMANN_JSON_NAMESPACE_BEGIN
 namespace detail
 {
 
-=======
-// #include <nlohmann/detail/value_t.hpp>
-
-
-namespace nlohmann
-{
-namespace detail
-{
->>>>>>> origin/backend-mansi
 ///////////////////
 // serialization //
 ///////////////////
@@ -22941,19 +18831,11 @@ class serializer
               const unsigned int indent_step,
               const unsigned int current_indent = 0)
     {
-<<<<<<< HEAD
         switch (val.m_data.m_type)
         {
             case value_t::object:
             {
                 if (val.m_data.m_value.object->empty())
-=======
-        switch (val.m_type)
-        {
-            case value_t::object:
-            {
-                if (val.m_value.object->empty())
->>>>>>> origin/backend-mansi
                 {
                     o->write_characters("{}", 2);
                     return;
@@ -22971,13 +18853,8 @@ class serializer
                     }
 
                     // first n-1 elements
-<<<<<<< HEAD
                     auto i = val.m_data.m_value.object->cbegin();
                     for (std::size_t cnt = 0; cnt < val.m_data.m_value.object->size() - 1; ++cnt, ++i)
-=======
-                    auto i = val.m_value.object->cbegin();
-                    for (std::size_t cnt = 0; cnt < val.m_value.object->size() - 1; ++cnt, ++i)
->>>>>>> origin/backend-mansi
                     {
                         o->write_characters(indent_string.c_str(), new_indent);
                         o->write_character('\"');
@@ -22988,13 +18865,8 @@ class serializer
                     }
 
                     // last element
-<<<<<<< HEAD
                     JSON_ASSERT(i != val.m_data.m_value.object->cend());
                     JSON_ASSERT(std::next(i) == val.m_data.m_value.object->cend());
-=======
-                    JSON_ASSERT(i != val.m_value.object->cend());
-                    JSON_ASSERT(std::next(i) == val.m_value.object->cend());
->>>>>>> origin/backend-mansi
                     o->write_characters(indent_string.c_str(), new_indent);
                     o->write_character('\"');
                     dump_escaped(i->first, ensure_ascii);
@@ -23010,13 +18882,8 @@ class serializer
                     o->write_character('{');
 
                     // first n-1 elements
-<<<<<<< HEAD
                     auto i = val.m_data.m_value.object->cbegin();
                     for (std::size_t cnt = 0; cnt < val.m_data.m_value.object->size() - 1; ++cnt, ++i)
-=======
-                    auto i = val.m_value.object->cbegin();
-                    for (std::size_t cnt = 0; cnt < val.m_value.object->size() - 1; ++cnt, ++i)
->>>>>>> origin/backend-mansi
                     {
                         o->write_character('\"');
                         dump_escaped(i->first, ensure_ascii);
@@ -23026,13 +18893,8 @@ class serializer
                     }
 
                     // last element
-<<<<<<< HEAD
                     JSON_ASSERT(i != val.m_data.m_value.object->cend());
                     JSON_ASSERT(std::next(i) == val.m_data.m_value.object->cend());
-=======
-                    JSON_ASSERT(i != val.m_value.object->cend());
-                    JSON_ASSERT(std::next(i) == val.m_value.object->cend());
->>>>>>> origin/backend-mansi
                     o->write_character('\"');
                     dump_escaped(i->first, ensure_ascii);
                     o->write_characters("\":", 2);
@@ -23046,11 +18908,7 @@ class serializer
 
             case value_t::array:
             {
-<<<<<<< HEAD
                 if (val.m_data.m_value.array->empty())
-=======
-                if (val.m_value.array->empty())
->>>>>>> origin/backend-mansi
                 {
                     o->write_characters("[]", 2);
                     return;
@@ -23068,13 +18926,8 @@ class serializer
                     }
 
                     // first n-1 elements
-<<<<<<< HEAD
                     for (auto i = val.m_data.m_value.array->cbegin();
                             i != val.m_data.m_value.array->cend() - 1; ++i)
-=======
-                    for (auto i = val.m_value.array->cbegin();
-                            i != val.m_value.array->cend() - 1; ++i)
->>>>>>> origin/backend-mansi
                     {
                         o->write_characters(indent_string.c_str(), new_indent);
                         dump(*i, true, ensure_ascii, indent_step, new_indent);
@@ -23082,15 +18935,9 @@ class serializer
                     }
 
                     // last element
-<<<<<<< HEAD
                     JSON_ASSERT(!val.m_data.m_value.array->empty());
                     o->write_characters(indent_string.c_str(), new_indent);
                     dump(val.m_data.m_value.array->back(), true, ensure_ascii, indent_step, new_indent);
-=======
-                    JSON_ASSERT(!val.m_value.array->empty());
-                    o->write_characters(indent_string.c_str(), new_indent);
-                    dump(val.m_value.array->back(), true, ensure_ascii, indent_step, new_indent);
->>>>>>> origin/backend-mansi
 
                     o->write_character('\n');
                     o->write_characters(indent_string.c_str(), current_indent);
@@ -23101,26 +18948,16 @@ class serializer
                     o->write_character('[');
 
                     // first n-1 elements
-<<<<<<< HEAD
                     for (auto i = val.m_data.m_value.array->cbegin();
                             i != val.m_data.m_value.array->cend() - 1; ++i)
-=======
-                    for (auto i = val.m_value.array->cbegin();
-                            i != val.m_value.array->cend() - 1; ++i)
->>>>>>> origin/backend-mansi
                     {
                         dump(*i, false, ensure_ascii, indent_step, current_indent);
                         o->write_character(',');
                     }
 
                     // last element
-<<<<<<< HEAD
                     JSON_ASSERT(!val.m_data.m_value.array->empty());
                     dump(val.m_data.m_value.array->back(), false, ensure_ascii, indent_step, current_indent);
-=======
-                    JSON_ASSERT(!val.m_value.array->empty());
-                    dump(val.m_value.array->back(), false, ensure_ascii, indent_step, current_indent);
->>>>>>> origin/backend-mansi
 
                     o->write_character(']');
                 }
@@ -23131,11 +18968,7 @@ class serializer
             case value_t::string:
             {
                 o->write_character('\"');
-<<<<<<< HEAD
                 dump_escaped(*val.m_data.m_value.string, ensure_ascii);
-=======
-                dump_escaped(*val.m_value.string, ensure_ascii);
->>>>>>> origin/backend-mansi
                 o->write_character('\"');
                 return;
             }
@@ -23157,41 +18990,24 @@ class serializer
 
                     o->write_characters("\"bytes\": [", 10);
 
-<<<<<<< HEAD
                     if (!val.m_data.m_value.binary->empty())
                     {
                         for (auto i = val.m_data.m_value.binary->cbegin();
                                 i != val.m_data.m_value.binary->cend() - 1; ++i)
-=======
-                    if (!val.m_value.binary->empty())
-                    {
-                        for (auto i = val.m_value.binary->cbegin();
-                                i != val.m_value.binary->cend() - 1; ++i)
->>>>>>> origin/backend-mansi
                         {
                             dump_integer(*i);
                             o->write_characters(", ", 2);
                         }
-<<<<<<< HEAD
                         dump_integer(val.m_data.m_value.binary->back());
-=======
-                        dump_integer(val.m_value.binary->back());
->>>>>>> origin/backend-mansi
                     }
 
                     o->write_characters("],\n", 3);
                     o->write_characters(indent_string.c_str(), new_indent);
 
                     o->write_characters("\"subtype\": ", 11);
-<<<<<<< HEAD
                     if (val.m_data.m_value.binary->has_subtype())
                     {
                         dump_integer(val.m_data.m_value.binary->subtype());
-=======
-                    if (val.m_value.binary->has_subtype())
-                    {
-                        dump_integer(val.m_value.binary->subtype());
->>>>>>> origin/backend-mansi
                     }
                     else
                     {
@@ -23205,22 +19021,14 @@ class serializer
                 {
                     o->write_characters("{\"bytes\":[", 10);
 
-<<<<<<< HEAD
                     if (!val.m_data.m_value.binary->empty())
                     {
                         for (auto i = val.m_data.m_value.binary->cbegin();
                                 i != val.m_data.m_value.binary->cend() - 1; ++i)
-=======
-                    if (!val.m_value.binary->empty())
-                    {
-                        for (auto i = val.m_value.binary->cbegin();
-                                i != val.m_value.binary->cend() - 1; ++i)
->>>>>>> origin/backend-mansi
                         {
                             dump_integer(*i);
                             o->write_character(',');
                         }
-<<<<<<< HEAD
                         dump_integer(val.m_data.m_value.binary->back());
                     }
 
@@ -23228,15 +19036,6 @@ class serializer
                     if (val.m_data.m_value.binary->has_subtype())
                     {
                         dump_integer(val.m_data.m_value.binary->subtype());
-=======
-                        dump_integer(val.m_value.binary->back());
-                    }
-
-                    o->write_characters("],\"subtype\":", 12);
-                    if (val.m_value.binary->has_subtype())
-                    {
-                        dump_integer(val.m_value.binary->subtype());
->>>>>>> origin/backend-mansi
                         o->write_character('}');
                     }
                     else
@@ -23249,11 +19048,7 @@ class serializer
 
             case value_t::boolean:
             {
-<<<<<<< HEAD
                 if (val.m_data.m_value.boolean)
-=======
-                if (val.m_value.boolean)
->>>>>>> origin/backend-mansi
                 {
                     o->write_characters("true", 4);
                 }
@@ -23266,31 +19061,19 @@ class serializer
 
             case value_t::number_integer:
             {
-<<<<<<< HEAD
                 dump_integer(val.m_data.m_value.number_integer);
-=======
-                dump_integer(val.m_value.number_integer);
->>>>>>> origin/backend-mansi
                 return;
             }
 
             case value_t::number_unsigned:
             {
-<<<<<<< HEAD
                 dump_integer(val.m_data.m_value.number_unsigned);
-=======
-                dump_integer(val.m_value.number_unsigned);
->>>>>>> origin/backend-mansi
                 return;
             }
 
             case value_t::number_float:
             {
-<<<<<<< HEAD
                 dump_float(val.m_data.m_value.number_float);
-=======
-                dump_float(val.m_value.number_float);
->>>>>>> origin/backend-mansi
                 return;
             }
 
@@ -23448,13 +19231,7 @@ class serializer
                     {
                         case error_handler_t::strict:
                         {
-<<<<<<< HEAD
                             JSON_THROW(type_error::create(316, concat("invalid UTF-8 byte at index ", std::to_string(i), ": 0x", hex_bytes(byte | 0)), nullptr));
-=======
-                            std::stringstream ss;
-                            ss << std::uppercase << std::setfill('0') << std::setw(2) << std::hex << (byte | 0);
-                            JSON_THROW(type_error::create(316, "invalid UTF-8 byte at index " + std::to_string(i) + ": 0x" + ss.str(), BasicJsonType()));
->>>>>>> origin/backend-mansi
                         }
 
                         case error_handler_t::ignore:
@@ -23546,13 +19323,7 @@ class serializer
             {
                 case error_handler_t::strict:
                 {
-<<<<<<< HEAD
                     JSON_THROW(type_error::create(316, concat("incomplete UTF-8 string; last byte: 0x", hex_bytes(static_cast<std::uint8_t>(s.back() | 0))), nullptr));
-=======
-                    std::stringstream ss;
-                    ss << std::uppercase << std::setfill('0') << std::setw(2) << std::hex << (static_cast<std::uint8_t>(s.back()) | 0);
-                    JSON_THROW(type_error::create(316, "incomplete UTF-8 string; last byte: 0x" + ss.str(), BasicJsonType()));
->>>>>>> origin/backend-mansi
                 }
 
                 case error_handler_t::ignore:
@@ -23593,11 +19364,7 @@ class serializer
     @param[in] x  unsigned integer number to count its digits
     @return    number of decimal digits
     */
-<<<<<<< HEAD
     unsigned int count_digits(number_unsigned_t x) noexcept
-=======
-    inline unsigned int count_digits(number_unsigned_t x) noexcept
->>>>>>> origin/backend-mansi
     {
         unsigned int n_digits = 1;
         for (;;)
@@ -23623,7 +19390,6 @@ class serializer
         }
     }
 
-<<<<<<< HEAD
     /*!
      * @brief convert a byte to a uppercase hex representation
      * @param[in] byte byte to represent
@@ -23638,8 +19404,6 @@ class serializer
         return result;
     }
 
-=======
->>>>>>> origin/backend-mansi
     // templates to avoid warnings about useless casts
     template <typename NumberType, enable_if_t<std::is_signed<NumberType>::value, int> = 0>
     bool is_negative_number(NumberType x)
@@ -23883,13 +19647,8 @@ class serializer
                 ? (byte & 0x3fu) | (codep << 6u)
                 : (0xFFu >> type) & (byte);
 
-<<<<<<< HEAD
         const std::size_t index = 256u + (static_cast<size_t>(state) * 16u) + static_cast<size_t>(type);
         JSON_ASSERT(index < utf8d.size());
-=======
-        std::size_t index = 256u + static_cast<size_t>(state) * 16u + static_cast<size_t>(type);
-        JSON_ASSERT(index < 400);
->>>>>>> origin/backend-mansi
         state = utf8d[index];
         return state;
     }
@@ -23914,11 +19673,7 @@ class serializer
      * absolute values of INT_MIN and INT_MAX are usually not the same. See
      * #1708 for details.
      */
-<<<<<<< HEAD
     number_unsigned_t remove_sign(number_integer_t x) noexcept
-=======
-    inline number_unsigned_t remove_sign(number_integer_t x) noexcept
->>>>>>> origin/backend-mansi
     {
         JSON_ASSERT(x < 0 && x < (std::numeric_limits<number_integer_t>::max)()); // NOLINT(misc-redundant-expression)
         return static_cast<number_unsigned_t>(-(x + 1)) + 1;
@@ -23949,21 +19704,15 @@ class serializer
     /// error_handler how to react on decoding errors
     const error_handler_t error_handler;
 };
-<<<<<<< HEAD
 
 }  // namespace detail
 NLOHMANN_JSON_NAMESPACE_END
-=======
-}  // namespace detail
-}  // namespace nlohmann
->>>>>>> origin/backend-mansi
 
 // #include <nlohmann/detail/value_t.hpp>
 
 // #include <nlohmann/json_fwd.hpp>
 
 // #include <nlohmann/ordered_map.hpp>
-<<<<<<< HEAD
 //     __ _____ _____ _____
 //  __|  |   __|     |   | |  JSON for Modern C++
 // |  |  |__   |  |  | | | |  version 3.12.0
@@ -23975,11 +19724,6 @@ NLOHMANN_JSON_NAMESPACE_END
 
 
 #include <functional> // equal_to, less
-=======
-
-
-#include <functional> // less
->>>>>>> origin/backend-mansi
 #include <initializer_list> // initializer_list
 #include <iterator> // input_iterator_tag, iterator_traits
 #include <memory> // allocator
@@ -23990,26 +19734,16 @@ NLOHMANN_JSON_NAMESPACE_END
 
 // #include <nlohmann/detail/macro_scope.hpp>
 
-<<<<<<< HEAD
 // #include <nlohmann/detail/meta/type_traits.hpp>
 
 
 NLOHMANN_JSON_NAMESPACE_BEGIN
-=======
-
-namespace nlohmann
-{
->>>>>>> origin/backend-mansi
 
 /// ordered_map: a minimal map-like container that preserves insertion order
 /// for use within nlohmann::basic_json<ordered_map>
 template <class Key, class T, class IgnoredLess = std::less<Key>,
           class Allocator = std::allocator<std::pair<const Key, T>>>
-<<<<<<< HEAD
               struct ordered_map : std::vector<std::pair<const Key, T>, Allocator>
-=======
-                  struct ordered_map : std::vector<std::pair<const Key, T>, Allocator>
->>>>>>> origin/backend-mansi
 {
     using key_type = Key;
     using mapped_type = T;
@@ -24018,7 +19752,6 @@ template <class Key, class T, class IgnoredLess = std::less<Key>,
     using const_iterator = typename Container::const_iterator;
     using size_type = typename Container::size_type;
     using value_type = typename Container::value_type;
-<<<<<<< HEAD
 #ifdef JSON_HAS_CPP_14
     using key_compare = std::equal_to<>;
 #else
@@ -24033,32 +19766,17 @@ template <class Key, class T, class IgnoredLess = std::less<Key>,
     ordered_map(It first, It last, const Allocator& alloc = Allocator())
         : Container{first, last, alloc} {}
     ordered_map(std::initializer_list<value_type> init, const Allocator& alloc = Allocator() )
-=======
-
-    // Explicit constructors instead of `using Container::Container`
-    // otherwise older compilers choke on it (GCC <= 5.5, xcode <= 9.4)
-    ordered_map(const Allocator& alloc = Allocator()) : Container{alloc} {}
-    template <class It>
-    ordered_map(It first, It last, const Allocator& alloc = Allocator())
-        : Container{first, last, alloc} {}
-    ordered_map(std::initializer_list<T> init, const Allocator& alloc = Allocator() )
->>>>>>> origin/backend-mansi
         : Container{init, alloc} {}
 
     std::pair<iterator, bool> emplace(const key_type& key, T&& t)
     {
         for (auto it = this->begin(); it != this->end(); ++it)
         {
-<<<<<<< HEAD
             if (m_compare(it->first, key))
-=======
-            if (it->first == key)
->>>>>>> origin/backend-mansi
             {
                 return {it, false};
             }
         }
-<<<<<<< HEAD
         Container::emplace_back(key, std::forward<T>(t));
         return {std::prev(this->end()), true};
     }
@@ -24079,18 +19797,10 @@ template <class Key, class T, class IgnoredLess = std::less<Key>,
     }
 
     T& operator[](const key_type& key)
-=======
-        Container::emplace_back(key, t);
-        return {--this->end(), true};
-    }
-
-    T& operator[](const Key& key)
->>>>>>> origin/backend-mansi
     {
         return emplace(key, T{}).first->second;
     }
 
-<<<<<<< HEAD
     template<class KeyType, detail::enable_if_t<
                  detail::is_usable_as_key_type<key_compare, key_type, KeyType>::value, int> = 0>
     T & operator[](KeyType && key)
@@ -24099,14 +19809,10 @@ template <class Key, class T, class IgnoredLess = std::less<Key>,
     }
 
     const T& operator[](const key_type& key) const
-=======
-    const T& operator[](const Key& key) const
->>>>>>> origin/backend-mansi
     {
         return at(key);
     }
 
-<<<<<<< HEAD
     template<class KeyType, detail::enable_if_t<
                  detail::is_usable_as_key_type<key_compare, key_type, KeyType>::value, int> = 0>
     const T & operator[](KeyType && key) const
@@ -24119,13 +19825,6 @@ template <class Key, class T, class IgnoredLess = std::less<Key>,
         for (auto it = this->begin(); it != this->end(); ++it)
         {
             if (m_compare(it->first, key))
-=======
-    T& at(const Key& key)
-    {
-        for (auto it = this->begin(); it != this->end(); ++it)
-        {
-            if (it->first == key)
->>>>>>> origin/backend-mansi
             {
                 return it->second;
             }
@@ -24134,7 +19833,6 @@ template <class Key, class T, class IgnoredLess = std::less<Key>,
         JSON_THROW(std::out_of_range("key not found"));
     }
 
-<<<<<<< HEAD
     template<class KeyType, detail::enable_if_t<
                  detail::is_usable_as_key_type<key_compare, key_type, KeyType>::value, int> = 0>
     T & at(KeyType && key) // NOLINT(cppcoreguidelines-missing-std-forward)
@@ -24142,13 +19840,6 @@ template <class Key, class T, class IgnoredLess = std::less<Key>,
         for (auto it = this->begin(); it != this->end(); ++it)
         {
             if (m_compare(it->first, key))
-=======
-    const T& at(const Key& key) const
-    {
-        for (auto it = this->begin(); it != this->end(); ++it)
-        {
-            if (it->first == key)
->>>>>>> origin/backend-mansi
             {
                 return it->second;
             }
@@ -24157,7 +19848,6 @@ template <class Key, class T, class IgnoredLess = std::less<Key>,
         JSON_THROW(std::out_of_range("key not found"));
     }
 
-<<<<<<< HEAD
     const T& at(const key_type& key) const
     {
         for (auto it = this->begin(); it != this->end(); ++it)
@@ -24212,13 +19902,6 @@ template <class Key, class T, class IgnoredLess = std::less<Key>,
         for (auto it = this->begin(); it != this->end(); ++it)
         {
             if (m_compare(it->first, key))
-=======
-    size_type erase(const Key& key)
-    {
-        for (auto it = this->begin(); it != this->end(); ++it)
-        {
-            if (it->first == key)
->>>>>>> origin/backend-mansi
             {
                 // Since we cannot move const Keys, re-construct them in place
                 for (auto next = it; ++next != this->end(); ++it)
@@ -24240,14 +19923,11 @@ template <class Key, class T, class IgnoredLess = std::less<Key>,
 
     iterator erase(iterator first, iterator last)
     {
-<<<<<<< HEAD
         if (first == last)
         {
             return first;
         }
 
-=======
->>>>>>> origin/backend-mansi
         const auto elements_affected = std::distance(first, last);
         const auto offset = std::distance(Container::begin(), first);
 
@@ -24294,19 +19974,11 @@ template <class Key, class T, class IgnoredLess = std::less<Key>,
         return Container::begin() + offset;
     }
 
-<<<<<<< HEAD
     size_type count(const key_type& key) const
     {
         for (auto it = this->begin(); it != this->end(); ++it)
         {
             if (m_compare(it->first, key))
-=======
-    size_type count(const Key& key) const
-    {
-        for (auto it = this->begin(); it != this->end(); ++it)
-        {
-            if (it->first == key)
->>>>>>> origin/backend-mansi
             {
                 return 1;
             }
@@ -24314,7 +19986,6 @@ template <class Key, class T, class IgnoredLess = std::less<Key>,
         return 0;
     }
 
-<<<<<<< HEAD
     template<class KeyType, detail::enable_if_t<
                  detail::is_usable_as_key_type<key_compare, key_type, KeyType>::value, int> = 0>
     size_type count(KeyType && key) const // NOLINT(cppcoreguidelines-missing-std-forward)
@@ -24334,13 +20005,6 @@ template <class Key, class T, class IgnoredLess = std::less<Key>,
         for (auto it = this->begin(); it != this->end(); ++it)
         {
             if (m_compare(it->first, key))
-=======
-    iterator find(const Key& key)
-    {
-        for (auto it = this->begin(); it != this->end(); ++it)
-        {
-            if (it->first == key)
->>>>>>> origin/backend-mansi
             {
                 return it;
             }
@@ -24348,7 +20012,6 @@ template <class Key, class T, class IgnoredLess = std::less<Key>,
         return Container::end();
     }
 
-<<<<<<< HEAD
     template<class KeyType, detail::enable_if_t<
                  detail::is_usable_as_key_type<key_compare, key_type, KeyType>::value, int> = 0>
     iterator find(KeyType && key) // NOLINT(cppcoreguidelines-missing-std-forward)
@@ -24368,13 +20031,6 @@ template <class Key, class T, class IgnoredLess = std::less<Key>,
         for (auto it = this->begin(); it != this->end(); ++it)
         {
             if (m_compare(it->first, key))
-=======
-    const_iterator find(const Key& key) const
-    {
-        for (auto it = this->begin(); it != this->end(); ++it)
-        {
-            if (it->first == key)
->>>>>>> origin/backend-mansi
             {
                 return it;
             }
@@ -24391,11 +20047,7 @@ template <class Key, class T, class IgnoredLess = std::less<Key>,
     {
         for (auto it = this->begin(); it != this->end(); ++it)
         {
-<<<<<<< HEAD
             if (m_compare(it->first, value.first))
-=======
-            if (it->first == value.first)
->>>>>>> origin/backend-mansi
             {
                 return {it, false};
             }
@@ -24406,11 +20058,7 @@ template <class Key, class T, class IgnoredLess = std::less<Key>,
 
     template<typename InputIt>
     using require_input_iter = typename std::enable_if<std::is_convertible<typename std::iterator_traits<InputIt>::iterator_category,
-<<<<<<< HEAD
         std::input_iterator_tag>::value>::type;
-=======
-            std::input_iterator_tag>::value>::type;
->>>>>>> origin/backend-mansi
 
     template<typename InputIt, typename = require_input_iter<InputIt>>
     void insert(InputIt first, InputIt last)
@@ -24420,7 +20068,6 @@ template <class Key, class T, class IgnoredLess = std::less<Key>,
             insert(*it);
         }
     }
-<<<<<<< HEAD
 
 private:
     JSON_NO_UNIQUE_ADDRESS key_compare m_compare = key_compare();
@@ -24433,14 +20080,6 @@ NLOHMANN_JSON_NAMESPACE_END
     #if JSON_HAS_STATIC_RTTI
         #include <any>
     #endif
-=======
-};
-
-}  // namespace nlohmann
-
-
-#if defined(JSON_HAS_CPP_17)
->>>>>>> origin/backend-mansi
     #include <string_view>
 #endif
 
@@ -24449,12 +20088,7 @@ NLOHMANN_JSON_NAMESPACE_END
 @see https://github.com/nlohmann
 @since version 1.0.0
 */
-<<<<<<< HEAD
 NLOHMANN_JSON_NAMESPACE_BEGIN
-=======
-namespace nlohmann
-{
->>>>>>> origin/backend-mansi
 
 /*!
 @brief a class to store JSON values
@@ -24476,7 +20110,6 @@ The invariants are checked by member function assert_invariant().
 */
 NLOHMANN_BASIC_JSON_TPL_DECLARATION
 class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-special-member-functions)
-<<<<<<< HEAD
     : public ::nlohmann::detail::json_base_class<CustomBaseClass>
 {
   private:
@@ -24486,12 +20119,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     friend class ::nlohmann::json_pointer;
     // can be restored when json_pointer backwards compatibility is removed
     // friend ::nlohmann::json_pointer<StringType>;
-=======
-{
-  private:
-    template<detail::value_t> friend struct detail::external_constructor;
-    friend ::nlohmann::json_pointer<basic_json>;
->>>>>>> origin/backend-mansi
 
     template<typename BasicJsonType, typename InputType>
     friend class ::nlohmann::detail::parser;
@@ -24502,24 +20129,15 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     friend class ::nlohmann::detail::binary_writer;
     template<typename BasicJsonType, typename InputType, typename SAX>
     friend class ::nlohmann::detail::binary_reader;
-<<<<<<< HEAD
     template<typename BasicJsonType, typename InputAdapterType>
     friend class ::nlohmann::detail::json_sax_dom_parser;
     template<typename BasicJsonType, typename InputAdapterType>
-=======
-    template<typename BasicJsonType>
-    friend class ::nlohmann::detail::json_sax_dom_parser;
-    template<typename BasicJsonType>
->>>>>>> origin/backend-mansi
     friend class ::nlohmann::detail::json_sax_dom_callback_parser;
     friend class ::nlohmann::detail::exception;
 
     /// workaround type for MSVC
     using basic_json_t = NLOHMANN_BASIC_JSON_TPL;
-<<<<<<< HEAD
     using json_base_class_t = ::nlohmann::detail::json_base_class<CustomBaseClass>;
-=======
->>>>>>> origin/backend-mansi
 
   JSON_PRIVATE_UNLESS_TESTED:
     // convenience aliases for types residing in namespace detail;
@@ -24534,11 +20152,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                                  )
     {
         return ::nlohmann::detail::parser<basic_json, InputAdapterType>(std::move(adapter),
-<<<<<<< HEAD
             std::move(cb), allow_exceptions, ignore_comments);
-=======
-                std::move(cb), allow_exceptions, ignore_comments);
->>>>>>> origin/backend-mansi
     }
 
   private:
@@ -24564,22 +20178,15 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
   public:
     using value_t = detail::value_t;
     /// JSON Pointer, see @ref nlohmann::json_pointer
-<<<<<<< HEAD
     using json_pointer = ::nlohmann::json_pointer<StringType>;
-=======
-    using json_pointer = ::nlohmann::json_pointer<basic_json>;
->>>>>>> origin/backend-mansi
     template<typename T, typename SFINAE>
     using json_serializer = JSONSerializer<T, SFINAE>;
     /// how to treat decoding errors
     using error_handler_t = detail::error_handler_t;
     /// how to treat CBOR tags
     using cbor_tag_handler_t = detail::cbor_tag_handler_t;
-<<<<<<< HEAD
     /// how to encode BJData
     using bjdata_version_t = detail::bjdata_version_t;
-=======
->>>>>>> origin/backend-mansi
     /// helper type for initializer lists of basic_json values
     using initializer_list_t = std::initializer_list<detail::json_ref<basic_json>>;
 
@@ -24604,10 +20211,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
 
     /// @}
 
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/backend-mansi
     /////////////////////
     // container types //
     /////////////////////
@@ -24649,10 +20252,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
 
     /// @}
 
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/backend-mansi
     /// @brief returns the allocator associated with the container
     /// @sa https://json.nlohmann.me/api/basic_json/get_allocator/
     static allocator_type get_allocator()
@@ -24667,7 +20266,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     {
         basic_json result;
 
-<<<<<<< HEAD
         result["copyright"] = "(C) 2013-2025 Niels Lohmann";
         result["name"] = "JSON for Modern C++";
         result["url"] = "https://github.com/nlohmann/json";
@@ -24675,15 +20273,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
             detail::concat(std::to_string(NLOHMANN_JSON_VERSION_MAJOR), '.',
                            std::to_string(NLOHMANN_JSON_VERSION_MINOR), '.',
                            std::to_string(NLOHMANN_JSON_VERSION_PATCH));
-=======
-        result["copyright"] = "(C) 2013-2022 Niels Lohmann";
-        result["name"] = "JSON for Modern C++";
-        result["url"] = "https://github.com/nlohmann/json";
-        result["version"]["string"] =
-            std::to_string(NLOHMANN_JSON_VERSION_MAJOR) + "." +
-            std::to_string(NLOHMANN_JSON_VERSION_MINOR) + "." +
-            std::to_string(NLOHMANN_JSON_VERSION_PATCH);
->>>>>>> origin/backend-mansi
         result["version"]["major"] = NLOHMANN_JSON_VERSION_MAJOR;
         result["version"]["minor"] = NLOHMANN_JSON_VERSION_MINOR;
         result["version"]["patch"] = NLOHMANN_JSON_VERSION_PATCH;
@@ -24705,16 +20294,12 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
 #elif defined(__clang__)
         result["compiler"] = {{"family", "clang"}, {"version", __clang_version__}};
 #elif defined(__GNUC__) || defined(__GNUG__)
-<<<<<<< HEAD
         result["compiler"] = {{"family", "gcc"}, {"version", detail::concat(
                     std::to_string(__GNUC__), '.',
                     std::to_string(__GNUC_MINOR__), '.',
                     std::to_string(__GNUC_PATCHLEVEL__))
             }
         };
-=======
-        result["compiler"] = {{"family", "gcc"}, {"version", std::to_string(__GNUC__) + "." + std::to_string(__GNUC_MINOR__) + "." + std::to_string(__GNUC_PATCHLEVEL__)}};
->>>>>>> origin/backend-mansi
 #elif defined(__HP_cc) || defined(__HP_aCC)
         result["compiler"] = "hp"
 #elif defined(__IBMCPP__)
@@ -24729,13 +20314,9 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         result["compiler"] = {{"family", "unknown"}, {"version", "unknown"}};
 #endif
 
-<<<<<<< HEAD
 #if defined(_MSVC_LANG)
         result["compiler"]["c++"] = std::to_string(_MSVC_LANG);
 #elif defined(__cplusplus)
-=======
-#ifdef __cplusplus
->>>>>>> origin/backend-mansi
         result["compiler"]["c++"] = std::to_string(__cplusplus);
 #else
         result["compiler"]["c++"] = "unknown";
@@ -24743,10 +20324,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         return result;
     }
 
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/backend-mansi
     ///////////////////////////
     // JSON value data types //
     ///////////////////////////
@@ -24756,7 +20333,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     /// the template arguments passed to class @ref basic_json.
     /// @{
 
-<<<<<<< HEAD
     /// @brief default object key comparator type
     /// The actual object key comparator type (@ref object_comparator_t) may be
     /// different.
@@ -24767,27 +20343,13 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     using default_object_comparator_t = std::less<>;
 #else
     using default_object_comparator_t = std::less<StringType>;
-=======
-    /// @brief object key comparator type
-    /// @sa https://json.nlohmann.me/api/basic_json/object_comparator_t/
-#if defined(JSON_HAS_CPP_14)
-    // Use transparent comparator if possible, combined with perfect forwarding
-    // on find() and count() calls prevents unnecessary string construction.
-    using object_comparator_t = std::less<>;
-#else
-    using object_comparator_t = std::less<StringType>;
->>>>>>> origin/backend-mansi
 #endif
 
     /// @brief a type for an object
     /// @sa https://json.nlohmann.me/api/basic_json/object_t/
     using object_t = ObjectType<StringType,
           basic_json,
-<<<<<<< HEAD
           default_object_comparator_t,
-=======
-          object_comparator_t,
->>>>>>> origin/backend-mansi
           AllocatorType<std::pair<const StringType,
           basic_json>>>;
 
@@ -24819,13 +20381,10 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     /// @sa https://json.nlohmann.me/api/basic_json/binary_t/
     using binary_t = nlohmann::byte_container_with_subtype<BinaryType>;
 
-<<<<<<< HEAD
     /// @brief object key comparator type
     /// @sa https://json.nlohmann.me/api/basic_json/object_comparator_t/
     using object_comparator_t = detail::actual_object_comparator_t<basic_json>;
 
-=======
->>>>>>> origin/backend-mansi
     /// @}
 
   private:
@@ -24972,11 +20531,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                     object = nullptr;  // silence warning, see #821
                     if (JSON_HEDLEY_UNLIKELY(t == value_t::null))
                     {
-<<<<<<< HEAD
                         JSON_THROW(other_error::create(500, "961c151d2e87f2686a955a9be24d316f1362bf21 3.12.0", nullptr)); // LCOV_EXCL_LINE
-=======
-                        JSON_THROW(other_error::create(500, "961c151d2e87f2686a955a9be24d316f1362bf21 3.10.5", basic_json())); // LCOV_EXCL_LINE
->>>>>>> origin/backend-mansi
                     }
                     break;
                 }
@@ -25015,7 +20570,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
 
         void destroy(value_t t)
         {
-<<<<<<< HEAD
             if (
                 (t == value_t::object && object == nullptr) ||
                 (t == value_t::array && array == nullptr) ||
@@ -25026,8 +20580,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                 //not initialized (e.g. due to exception in the ctor)
                 return;
             }
-=======
->>>>>>> origin/backend-mansi
             if (t == value_t::array || t == value_t::object)
             {
                 // flatten the current json_value to a heap-allocated stack
@@ -25058,7 +20610,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                     // its children to the stack to be processed later
                     if (current_item.is_array())
                     {
-<<<<<<< HEAD
                         std::move(current_item.m_data.m_value.array->begin(), current_item.m_data.m_value.array->end(), std::back_inserter(stack));
 
                         current_item.m_data.m_value.array->clear();
@@ -25066,24 +20617,11 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                     else if (current_item.is_object())
                     {
                         for (auto&& it : *current_item.m_data.m_value.object)
-=======
-                        std::move(current_item.m_value.array->begin(), current_item.m_value.array->end(), std::back_inserter(stack));
-
-                        current_item.m_value.array->clear();
-                    }
-                    else if (current_item.is_object())
-                    {
-                        for (auto&& it : *current_item.m_value.object)
->>>>>>> origin/backend-mansi
                         {
                             stack.push_back(std::move(it.second));
                         }
 
-<<<<<<< HEAD
                         current_item.m_data.m_value.object->clear();
-=======
-                        current_item.m_value.object->clear();
->>>>>>> origin/backend-mansi
                     }
 
                     // it's now safe that current_item get destructed
@@ -25160,17 +20698,10 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     */
     void assert_invariant(bool check_parents = true) const noexcept
     {
-<<<<<<< HEAD
         JSON_ASSERT(m_data.m_type != value_t::object || m_data.m_value.object != nullptr);
         JSON_ASSERT(m_data.m_type != value_t::array || m_data.m_value.array != nullptr);
         JSON_ASSERT(m_data.m_type != value_t::string || m_data.m_value.string != nullptr);
         JSON_ASSERT(m_data.m_type != value_t::binary || m_data.m_value.binary != nullptr);
-=======
-        JSON_ASSERT(m_type != value_t::object || m_value.object != nullptr);
-        JSON_ASSERT(m_type != value_t::array || m_value.array != nullptr);
-        JSON_ASSERT(m_type != value_t::string || m_value.string != nullptr);
-        JSON_ASSERT(m_type != value_t::binary || m_value.binary != nullptr);
->>>>>>> origin/backend-mansi
 
 #if JSON_DIAGNOSTICS
         JSON_TRY
@@ -25189,19 +20720,11 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     void set_parents()
     {
 #if JSON_DIAGNOSTICS
-<<<<<<< HEAD
         switch (m_data.m_type)
         {
             case value_t::array:
             {
                 for (auto& element : *m_data.m_value.array)
-=======
-        switch (m_type)
-        {
-            case value_t::array:
-            {
-                for (auto& element : *m_value.array)
->>>>>>> origin/backend-mansi
                 {
                     element.m_parent = this;
                 }
@@ -25210,11 +20733,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
 
             case value_t::object:
             {
-<<<<<<< HEAD
                 for (auto& element : *m_data.m_value.object)
-=======
-                for (auto& element : *m_value.object)
->>>>>>> origin/backend-mansi
                 {
                     element.second.m_parent = this;
                 }
@@ -25248,7 +20767,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         return it;
     }
 
-<<<<<<< HEAD
     reference set_parent(reference j, std::size_t old_capacity = detail::unknown_size())
     {
 #if JSON_DIAGNOSTICS
@@ -25257,16 +20775,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
             // see https://github.com/nlohmann/json/issues/2838
             JSON_ASSERT(type() == value_t::array);
             if (JSON_HEDLEY_UNLIKELY(m_data.m_value.array->capacity() != old_capacity))
-=======
-    reference set_parent(reference j, std::size_t old_capacity = static_cast<std::size_t>(-1))
-    {
-#if JSON_DIAGNOSTICS
-        if (old_capacity != static_cast<std::size_t>(-1))
-        {
-            // see https://github.com/nlohmann/json/issues/2838
-            JSON_ASSERT(type() == value_t::array);
-            if (JSON_HEDLEY_UNLIKELY(m_value.array->capacity() != old_capacity))
->>>>>>> origin/backend-mansi
             {
                 // capacity has changed: update all parents
                 set_parents();
@@ -25322,22 +20830,14 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     /// @brief create an empty value with a given type
     /// @sa https://json.nlohmann.me/api/basic_json/basic_json/
     basic_json(const value_t v)
-<<<<<<< HEAD
         : m_data(v)
-=======
-        : m_type(v), m_value(v)
->>>>>>> origin/backend-mansi
     {
         assert_invariant();
     }
 
     /// @brief create a null object
     /// @sa https://json.nlohmann.me/api/basic_json/basic_json/
-<<<<<<< HEAD
     basic_json(std::nullptr_t = nullptr) noexcept // NOLINT(bugprone-exception-escape)
-=======
-    basic_json(std::nullptr_t = nullptr) noexcept
->>>>>>> origin/backend-mansi
         : basic_json(value_t::null)
     {
         assert_invariant();
@@ -25350,13 +20850,8 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                detail::enable_if_t <
                    !detail::is_basic_json<U>::value && detail::is_compatible_type<basic_json_t, U>::value, int > = 0 >
     basic_json(CompatibleType && val) noexcept(noexcept( // NOLINT(bugprone-forwarding-reference-overload,bugprone-exception-escape)
-<<<<<<< HEAD
             JSONSerializer<U>::to_json(std::declval<basic_json_t&>(),
                                        std::forward<CompatibleType>(val))))
-=======
-                JSONSerializer<U>::to_json(std::declval<basic_json_t&>(),
-                                           std::forward<CompatibleType>(val))))
->>>>>>> origin/backend-mansi
     {
         JSONSerializer<U>::to_json(*this, std::forward<CompatibleType>(val));
         set_parents();
@@ -25369,13 +20864,10 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                detail::enable_if_t <
                    detail::is_basic_json<BasicJsonType>::value&& !std::is_same<basic_json, BasicJsonType>::value, int > = 0 >
     basic_json(const BasicJsonType& val)
-<<<<<<< HEAD
 #if JSON_DIAGNOSTIC_POSITIONS
         : start_position(val.start_pos()),
           end_position(val.end_pos())
 #endif
-=======
->>>>>>> origin/backend-mansi
     {
         using other_boolean_t = typename BasicJsonType::boolean_t;
         using other_number_float_t = typename BasicJsonType::number_float_t;
@@ -25416,20 +20908,13 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                 *this = nullptr;
                 break;
             case value_t::discarded:
-<<<<<<< HEAD
                 m_data.m_type = value_t::discarded;
-=======
-                m_type = value_t::discarded;
->>>>>>> origin/backend-mansi
                 break;
             default:            // LCOV_EXCL_LINE
                 JSON_ASSERT(false); // NOLINT(cert-dcl03-c,hicpp-static-assert,misc-static-assert) LCOV_EXCL_LINE
         }
-<<<<<<< HEAD
         JSON_ASSERT(m_data.m_type == val.type());
 
-=======
->>>>>>> origin/backend-mansi
         set_parents();
         assert_invariant();
     }
@@ -25445,14 +20930,10 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         bool is_an_object = std::all_of(init.begin(), init.end(),
                                         [](const detail::json_ref<basic_json>& element_ref)
         {
-<<<<<<< HEAD
             // The cast is to ensure op[size_type] is called, bearing in mind size_type may not be int;
             // (many string types can be constructed from 0 via its null-pointer guise, so we get a
             // broken call to op[key_type], the wrong semantics and a 4804 warning on Windows)
             return element_ref->is_array() && element_ref->size() == 2 && (*element_ref)[static_cast<size_type>(0)].is_string();
-=======
-            return element_ref->is_array() && element_ref->size() == 2 && (*element_ref)[0].is_string();
->>>>>>> origin/backend-mansi
         });
 
         // adjust type if type deduction is not wanted
@@ -25467,49 +20948,29 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
             // if object is wanted but impossible, throw an exception
             if (JSON_HEDLEY_UNLIKELY(manual_type == value_t::object && !is_an_object))
             {
-<<<<<<< HEAD
                 JSON_THROW(type_error::create(301, "cannot create object from initializer list", nullptr));
-=======
-                JSON_THROW(type_error::create(301, "cannot create object from initializer list", basic_json()));
->>>>>>> origin/backend-mansi
             }
         }
 
         if (is_an_object)
         {
             // the initializer list is a list of pairs -> create object
-<<<<<<< HEAD
             m_data.m_type = value_t::object;
             m_data.m_value = value_t::object;
-=======
-            m_type = value_t::object;
-            m_value = value_t::object;
->>>>>>> origin/backend-mansi
 
             for (auto& element_ref : init)
             {
                 auto element = element_ref.moved_or_copied();
-<<<<<<< HEAD
                 m_data.m_value.object->emplace(
                     std::move(*((*element.m_data.m_value.array)[0].m_data.m_value.string)),
                     std::move((*element.m_data.m_value.array)[1]));
-=======
-                m_value.object->emplace(
-                    std::move(*((*element.m_value.array)[0].m_value.string)),
-                    std::move((*element.m_value.array)[1]));
->>>>>>> origin/backend-mansi
             }
         }
         else
         {
             // the initializer list describes an array -> create array
-<<<<<<< HEAD
             m_data.m_type = value_t::array;
             m_data.m_value.array = create<array_t>(init.begin(), init.end());
-=======
-            m_type = value_t::array;
-            m_value.array = create<array_t>(init.begin(), init.end());
->>>>>>> origin/backend-mansi
         }
 
         set_parents();
@@ -25522,13 +20983,8 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     static basic_json binary(const typename binary_t::container_type& init)
     {
         auto res = basic_json();
-<<<<<<< HEAD
         res.m_data.m_type = value_t::binary;
         res.m_data.m_value = init;
-=======
-        res.m_type = value_t::binary;
-        res.m_value = init;
->>>>>>> origin/backend-mansi
         return res;
     }
 
@@ -25538,13 +20994,8 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     static basic_json binary(const typename binary_t::container_type& init, typename binary_t::subtype_type subtype)
     {
         auto res = basic_json();
-<<<<<<< HEAD
         res.m_data.m_type = value_t::binary;
         res.m_data.m_value = binary_t(init, subtype);
-=======
-        res.m_type = value_t::binary;
-        res.m_value = binary_t(init, subtype);
->>>>>>> origin/backend-mansi
         return res;
     }
 
@@ -25554,13 +21005,8 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     static basic_json binary(typename binary_t::container_type&& init)
     {
         auto res = basic_json();
-<<<<<<< HEAD
         res.m_data.m_type = value_t::binary;
         res.m_data.m_value = std::move(init);
-=======
-        res.m_type = value_t::binary;
-        res.m_value = std::move(init);
->>>>>>> origin/backend-mansi
         return res;
     }
 
@@ -25570,13 +21016,8 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     static basic_json binary(typename binary_t::container_type&& init, typename binary_t::subtype_type subtype)
     {
         auto res = basic_json();
-<<<<<<< HEAD
         res.m_data.m_type = value_t::binary;
         res.m_data.m_value = binary_t(std::move(init), subtype);
-=======
-        res.m_type = value_t::binary;
-        res.m_value = binary_t(std::move(init), subtype);
->>>>>>> origin/backend-mansi
         return res;
     }
 
@@ -25598,16 +21039,9 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
 
     /// @brief construct an array with count copies of given value
     /// @sa https://json.nlohmann.me/api/basic_json/basic_json/
-<<<<<<< HEAD
     basic_json(size_type cnt, const basic_json& val):
         m_data{cnt, val}
     {
-=======
-    basic_json(size_type cnt, const basic_json& val)
-        : m_type(value_t::array)
-    {
-        m_value.array = create<array_t>(cnt, val);
->>>>>>> origin/backend-mansi
         set_parents();
         assert_invariant();
     }
@@ -25617,11 +21051,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     template < class InputIT, typename std::enable_if <
                    std::is_same<InputIT, typename basic_json_t::iterator>::value ||
                    std::is_same<InputIT, typename basic_json_t::const_iterator>::value, int >::type = 0 >
-<<<<<<< HEAD
     basic_json(InputIT first, InputIT last) // NOLINT(performance-unnecessary-value-param)
-=======
-    basic_json(InputIT first, InputIT last)
->>>>>>> origin/backend-mansi
     {
         JSON_ASSERT(first.m_object != nullptr);
         JSON_ASSERT(last.m_object != nullptr);
@@ -25629,7 +21059,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         // make sure iterator fits the current value
         if (JSON_HEDLEY_UNLIKELY(first.m_object != last.m_object))
         {
-<<<<<<< HEAD
             JSON_THROW(invalid_iterator::create(201, "iterators are not compatible", nullptr));
         }
 
@@ -25638,16 +21067,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
 
         // check if iterator range is complete for primitive values
         switch (m_data.m_type)
-=======
-            JSON_THROW(invalid_iterator::create(201, "iterators are not compatible", basic_json()));
-        }
-
-        // copy type from first iterator
-        m_type = first.m_object->m_type;
-
-        // check if iterator range is complete for primitive values
-        switch (m_type)
->>>>>>> origin/backend-mansi
         {
             case value_t::boolean:
             case value_t::number_float:
@@ -25658,11 +21077,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                 if (JSON_HEDLEY_UNLIKELY(!first.m_it.primitive_iterator.is_begin()
                                          || !last.m_it.primitive_iterator.is_end()))
                 {
-<<<<<<< HEAD
                     JSON_THROW(invalid_iterator::create(204, "iterators out of range", first.m_object));
-=======
-                    JSON_THROW(invalid_iterator::create(204, "iterators out of range", *first.m_object));
->>>>>>> origin/backend-mansi
                 }
                 break;
             }
@@ -25676,114 +21091,68 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                 break;
         }
 
-<<<<<<< HEAD
         switch (m_data.m_type)
         {
             case value_t::number_integer:
             {
                 m_data.m_value.number_integer = first.m_object->m_data.m_value.number_integer;
-=======
-        switch (m_type)
-        {
-            case value_t::number_integer:
-            {
-                m_value.number_integer = first.m_object->m_value.number_integer;
->>>>>>> origin/backend-mansi
                 break;
             }
 
             case value_t::number_unsigned:
             {
-<<<<<<< HEAD
                 m_data.m_value.number_unsigned = first.m_object->m_data.m_value.number_unsigned;
-=======
-                m_value.number_unsigned = first.m_object->m_value.number_unsigned;
->>>>>>> origin/backend-mansi
                 break;
             }
 
             case value_t::number_float:
             {
-<<<<<<< HEAD
                 m_data.m_value.number_float = first.m_object->m_data.m_value.number_float;
-=======
-                m_value.number_float = first.m_object->m_value.number_float;
->>>>>>> origin/backend-mansi
                 break;
             }
 
             case value_t::boolean:
             {
-<<<<<<< HEAD
                 m_data.m_value.boolean = first.m_object->m_data.m_value.boolean;
-=======
-                m_value.boolean = first.m_object->m_value.boolean;
->>>>>>> origin/backend-mansi
                 break;
             }
 
             case value_t::string:
             {
-<<<<<<< HEAD
                 m_data.m_value = *first.m_object->m_data.m_value.string;
-=======
-                m_value = *first.m_object->m_value.string;
->>>>>>> origin/backend-mansi
                 break;
             }
 
             case value_t::object:
             {
-<<<<<<< HEAD
                 m_data.m_value.object = create<object_t>(first.m_it.object_iterator,
                                         last.m_it.object_iterator);
-=======
-                m_value.object = create<object_t>(first.m_it.object_iterator,
-                                                  last.m_it.object_iterator);
->>>>>>> origin/backend-mansi
                 break;
             }
 
             case value_t::array:
             {
-<<<<<<< HEAD
                 m_data.m_value.array = create<array_t>(first.m_it.array_iterator,
                                                        last.m_it.array_iterator);
-=======
-                m_value.array = create<array_t>(first.m_it.array_iterator,
-                                                last.m_it.array_iterator);
->>>>>>> origin/backend-mansi
                 break;
             }
 
             case value_t::binary:
             {
-<<<<<<< HEAD
                 m_data.m_value = *first.m_object->m_data.m_value.binary;
-=======
-                m_value = *first.m_object->m_value.binary;
->>>>>>> origin/backend-mansi
                 break;
             }
 
             case value_t::null:
             case value_t::discarded:
             default:
-<<<<<<< HEAD
                 JSON_THROW(invalid_iterator::create(206, detail::concat("cannot construct with iterators from ", first.m_object->type_name()), first.m_object));
-=======
-                JSON_THROW(invalid_iterator::create(206, "cannot construct with iterators from " + std::string(first.m_object->type_name()), *first.m_object));
->>>>>>> origin/backend-mansi
         }
 
         set_parents();
         assert_invariant();
     }
 
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/backend-mansi
     ///////////////////////////////////////
     // other constructors and destructor //
     ///////////////////////////////////////
@@ -25796,7 +21165,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     /// @brief copy constructor
     /// @sa https://json.nlohmann.me/api/basic_json/basic_json/
     basic_json(const basic_json& other)
-<<<<<<< HEAD
         : json_base_class_t(other)
 #if JSON_DIAGNOSTIC_POSITIONS
         , start_position(other.start_position)
@@ -25812,88 +21180,48 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
             case value_t::object:
             {
                 m_data.m_value = *other.m_data.m_value.object;
-=======
-        : m_type(other.m_type)
-    {
-        // check of passed value is valid
-        other.assert_invariant();
-
-        switch (m_type)
-        {
-            case value_t::object:
-            {
-                m_value = *other.m_value.object;
->>>>>>> origin/backend-mansi
                 break;
             }
 
             case value_t::array:
             {
-<<<<<<< HEAD
                 m_data.m_value = *other.m_data.m_value.array;
-=======
-                m_value = *other.m_value.array;
->>>>>>> origin/backend-mansi
                 break;
             }
 
             case value_t::string:
             {
-<<<<<<< HEAD
                 m_data.m_value = *other.m_data.m_value.string;
-=======
-                m_value = *other.m_value.string;
->>>>>>> origin/backend-mansi
                 break;
             }
 
             case value_t::boolean:
             {
-<<<<<<< HEAD
                 m_data.m_value = other.m_data.m_value.boolean;
-=======
-                m_value = other.m_value.boolean;
->>>>>>> origin/backend-mansi
                 break;
             }
 
             case value_t::number_integer:
             {
-<<<<<<< HEAD
                 m_data.m_value = other.m_data.m_value.number_integer;
-=======
-                m_value = other.m_value.number_integer;
->>>>>>> origin/backend-mansi
                 break;
             }
 
             case value_t::number_unsigned:
             {
-<<<<<<< HEAD
                 m_data.m_value = other.m_data.m_value.number_unsigned;
-=======
-                m_value = other.m_value.number_unsigned;
->>>>>>> origin/backend-mansi
                 break;
             }
 
             case value_t::number_float:
             {
-<<<<<<< HEAD
                 m_data.m_value = other.m_data.m_value.number_float;
-=======
-                m_value = other.m_value.number_float;
->>>>>>> origin/backend-mansi
                 break;
             }
 
             case value_t::binary:
             {
-<<<<<<< HEAD
                 m_data.m_value = *other.m_data.m_value.binary;
-=======
-                m_value = *other.m_value.binary;
->>>>>>> origin/backend-mansi
                 break;
             }
 
@@ -25910,7 +21238,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     /// @brief move constructor
     /// @sa https://json.nlohmann.me/api/basic_json/basic_json/
     basic_json(basic_json&& other) noexcept
-<<<<<<< HEAD
         : json_base_class_t(std::forward<json_base_class_t>(other)),
           m_data(std::move(other.m_data)) // cppcheck-suppress[accessForwarded] TODO check
 #if JSON_DIAGNOSTIC_POSITIONS
@@ -25929,17 +21256,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         other.start_position = std::string::npos;
         other.end_position = std::string::npos;
 #endif
-=======
-        : m_type(std::move(other.m_type)),
-          m_value(std::move(other.m_value))
-    {
-        // check that passed value is valid
-        other.assert_invariant(false);
-
-        // invalidate payload
-        other.m_type = value_t::null;
-        other.m_value = {};
->>>>>>> origin/backend-mansi
 
         set_parents();
         assert_invariant();
@@ -25951,19 +21267,14 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         std::is_nothrow_move_constructible<value_t>::value&&
         std::is_nothrow_move_assignable<value_t>::value&&
         std::is_nothrow_move_constructible<json_value>::value&&
-<<<<<<< HEAD
         std::is_nothrow_move_assignable<json_value>::value&&
         std::is_nothrow_move_assignable<json_base_class_t>::value
-=======
-        std::is_nothrow_move_assignable<json_value>::value
->>>>>>> origin/backend-mansi
     )
     {
         // check that passed value is valid
         other.assert_invariant();
 
         using std::swap;
-<<<<<<< HEAD
         swap(m_data.m_type, other.m_data.m_type);
         swap(m_data.m_value, other.m_data.m_value);
 
@@ -25973,10 +21284,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
 #endif
 
         json_base_class_t::operator=(std::move(other));
-=======
-        swap(m_type, other.m_type);
-        swap(m_value, other.m_value);
->>>>>>> origin/backend-mansi
 
         set_parents();
         assert_invariant();
@@ -25988,10 +21295,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     ~basic_json() noexcept
     {
         assert_invariant(false);
-<<<<<<< HEAD
-=======
-        m_value.destroy(m_type);
->>>>>>> origin/backend-mansi
     }
 
     /// @}
@@ -26031,11 +21334,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     /// @sa https://json.nlohmann.me/api/basic_json/type/
     constexpr value_t type() const noexcept
     {
-<<<<<<< HEAD
         return m_data.m_type;
-=======
-        return m_type;
->>>>>>> origin/backend-mansi
     }
 
     /// @brief return whether type is primitive
@@ -26056,22 +21355,14 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     /// @sa https://json.nlohmann.me/api/basic_json/is_null/
     constexpr bool is_null() const noexcept
     {
-<<<<<<< HEAD
         return m_data.m_type == value_t::null;
-=======
-        return m_type == value_t::null;
->>>>>>> origin/backend-mansi
     }
 
     /// @brief return whether value is a boolean
     /// @sa https://json.nlohmann.me/api/basic_json/is_boolean/
     constexpr bool is_boolean() const noexcept
     {
-<<<<<<< HEAD
         return m_data.m_type == value_t::boolean;
-=======
-        return m_type == value_t::boolean;
->>>>>>> origin/backend-mansi
     }
 
     /// @brief return whether value is a number
@@ -26085,99 +21376,63 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     /// @sa https://json.nlohmann.me/api/basic_json/is_number_integer/
     constexpr bool is_number_integer() const noexcept
     {
-<<<<<<< HEAD
         return m_data.m_type == value_t::number_integer || m_data.m_type == value_t::number_unsigned;
-=======
-        return m_type == value_t::number_integer || m_type == value_t::number_unsigned;
->>>>>>> origin/backend-mansi
     }
 
     /// @brief return whether value is an unsigned integer number
     /// @sa https://json.nlohmann.me/api/basic_json/is_number_unsigned/
     constexpr bool is_number_unsigned() const noexcept
     {
-<<<<<<< HEAD
         return m_data.m_type == value_t::number_unsigned;
-=======
-        return m_type == value_t::number_unsigned;
->>>>>>> origin/backend-mansi
     }
 
     /// @brief return whether value is a floating-point number
     /// @sa https://json.nlohmann.me/api/basic_json/is_number_float/
     constexpr bool is_number_float() const noexcept
     {
-<<<<<<< HEAD
         return m_data.m_type == value_t::number_float;
-=======
-        return m_type == value_t::number_float;
->>>>>>> origin/backend-mansi
     }
 
     /// @brief return whether value is an object
     /// @sa https://json.nlohmann.me/api/basic_json/is_object/
     constexpr bool is_object() const noexcept
     {
-<<<<<<< HEAD
         return m_data.m_type == value_t::object;
-=======
-        return m_type == value_t::object;
->>>>>>> origin/backend-mansi
     }
 
     /// @brief return whether value is an array
     /// @sa https://json.nlohmann.me/api/basic_json/is_array/
     constexpr bool is_array() const noexcept
     {
-<<<<<<< HEAD
         return m_data.m_type == value_t::array;
-=======
-        return m_type == value_t::array;
->>>>>>> origin/backend-mansi
     }
 
     /// @brief return whether value is a string
     /// @sa https://json.nlohmann.me/api/basic_json/is_string/
     constexpr bool is_string() const noexcept
     {
-<<<<<<< HEAD
         return m_data.m_type == value_t::string;
-=======
-        return m_type == value_t::string;
->>>>>>> origin/backend-mansi
     }
 
     /// @brief return whether value is a binary array
     /// @sa https://json.nlohmann.me/api/basic_json/is_binary/
     constexpr bool is_binary() const noexcept
     {
-<<<<<<< HEAD
         return m_data.m_type == value_t::binary;
-=======
-        return m_type == value_t::binary;
->>>>>>> origin/backend-mansi
     }
 
     /// @brief return whether value is discarded
     /// @sa https://json.nlohmann.me/api/basic_json/is_discarded/
     constexpr bool is_discarded() const noexcept
     {
-<<<<<<< HEAD
         return m_data.m_type == value_t::discarded;
-=======
-        return m_type == value_t::discarded;
->>>>>>> origin/backend-mansi
     }
 
     /// @brief return the type of the JSON value (implicit)
     /// @sa https://json.nlohmann.me/api/basic_json/operator_value_t/
     constexpr operator value_t() const noexcept
     {
-<<<<<<< HEAD
         return m_data.m_type;
-=======
-        return m_type;
->>>>>>> origin/backend-mansi
     }
 
     /// @}
@@ -26192,177 +21447,106 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     {
         if (JSON_HEDLEY_LIKELY(is_boolean()))
         {
-<<<<<<< HEAD
             return m_data.m_value.boolean;
         }
 
         JSON_THROW(type_error::create(302, detail::concat("type must be boolean, but is ", type_name()), this));
-=======
-            return m_value.boolean;
-        }
-
-        JSON_THROW(type_error::create(302, "type must be boolean, but is " + std::string(type_name()), *this));
->>>>>>> origin/backend-mansi
     }
 
     /// get a pointer to the value (object)
     object_t* get_impl_ptr(object_t* /*unused*/) noexcept
     {
-<<<<<<< HEAD
         return is_object() ? m_data.m_value.object : nullptr;
-=======
-        return is_object() ? m_value.object : nullptr;
->>>>>>> origin/backend-mansi
     }
 
     /// get a pointer to the value (object)
     constexpr const object_t* get_impl_ptr(const object_t* /*unused*/) const noexcept
     {
-<<<<<<< HEAD
         return is_object() ? m_data.m_value.object : nullptr;
-=======
-        return is_object() ? m_value.object : nullptr;
->>>>>>> origin/backend-mansi
     }
 
     /// get a pointer to the value (array)
     array_t* get_impl_ptr(array_t* /*unused*/) noexcept
     {
-<<<<<<< HEAD
         return is_array() ? m_data.m_value.array : nullptr;
-=======
-        return is_array() ? m_value.array : nullptr;
->>>>>>> origin/backend-mansi
     }
 
     /// get a pointer to the value (array)
     constexpr const array_t* get_impl_ptr(const array_t* /*unused*/) const noexcept
     {
-<<<<<<< HEAD
         return is_array() ? m_data.m_value.array : nullptr;
-=======
-        return is_array() ? m_value.array : nullptr;
->>>>>>> origin/backend-mansi
     }
 
     /// get a pointer to the value (string)
     string_t* get_impl_ptr(string_t* /*unused*/) noexcept
     {
-<<<<<<< HEAD
         return is_string() ? m_data.m_value.string : nullptr;
-=======
-        return is_string() ? m_value.string : nullptr;
->>>>>>> origin/backend-mansi
     }
 
     /// get a pointer to the value (string)
     constexpr const string_t* get_impl_ptr(const string_t* /*unused*/) const noexcept
     {
-<<<<<<< HEAD
         return is_string() ? m_data.m_value.string : nullptr;
-=======
-        return is_string() ? m_value.string : nullptr;
->>>>>>> origin/backend-mansi
     }
 
     /// get a pointer to the value (boolean)
     boolean_t* get_impl_ptr(boolean_t* /*unused*/) noexcept
     {
-<<<<<<< HEAD
         return is_boolean() ? &m_data.m_value.boolean : nullptr;
-=======
-        return is_boolean() ? &m_value.boolean : nullptr;
->>>>>>> origin/backend-mansi
     }
 
     /// get a pointer to the value (boolean)
     constexpr const boolean_t* get_impl_ptr(const boolean_t* /*unused*/) const noexcept
     {
-<<<<<<< HEAD
         return is_boolean() ? &m_data.m_value.boolean : nullptr;
-=======
-        return is_boolean() ? &m_value.boolean : nullptr;
->>>>>>> origin/backend-mansi
     }
 
     /// get a pointer to the value (integer number)
     number_integer_t* get_impl_ptr(number_integer_t* /*unused*/) noexcept
     {
-<<<<<<< HEAD
         return m_data.m_type == value_t::number_integer ? &m_data.m_value.number_integer : nullptr;
-=======
-        return is_number_integer() ? &m_value.number_integer : nullptr;
->>>>>>> origin/backend-mansi
     }
 
     /// get a pointer to the value (integer number)
     constexpr const number_integer_t* get_impl_ptr(const number_integer_t* /*unused*/) const noexcept
     {
-<<<<<<< HEAD
         return m_data.m_type == value_t::number_integer ? &m_data.m_value.number_integer : nullptr;
-=======
-        return is_number_integer() ? &m_value.number_integer : nullptr;
->>>>>>> origin/backend-mansi
     }
 
     /// get a pointer to the value (unsigned number)
     number_unsigned_t* get_impl_ptr(number_unsigned_t* /*unused*/) noexcept
     {
-<<<<<<< HEAD
         return is_number_unsigned() ? &m_data.m_value.number_unsigned : nullptr;
-=======
-        return is_number_unsigned() ? &m_value.number_unsigned : nullptr;
->>>>>>> origin/backend-mansi
     }
 
     /// get a pointer to the value (unsigned number)
     constexpr const number_unsigned_t* get_impl_ptr(const number_unsigned_t* /*unused*/) const noexcept
     {
-<<<<<<< HEAD
         return is_number_unsigned() ? &m_data.m_value.number_unsigned : nullptr;
-=======
-        return is_number_unsigned() ? &m_value.number_unsigned : nullptr;
->>>>>>> origin/backend-mansi
     }
 
     /// get a pointer to the value (floating-point number)
     number_float_t* get_impl_ptr(number_float_t* /*unused*/) noexcept
     {
-<<<<<<< HEAD
         return is_number_float() ? &m_data.m_value.number_float : nullptr;
-=======
-        return is_number_float() ? &m_value.number_float : nullptr;
->>>>>>> origin/backend-mansi
     }
 
     /// get a pointer to the value (floating-point number)
     constexpr const number_float_t* get_impl_ptr(const number_float_t* /*unused*/) const noexcept
     {
-<<<<<<< HEAD
         return is_number_float() ? &m_data.m_value.number_float : nullptr;
-=======
-        return is_number_float() ? &m_value.number_float : nullptr;
->>>>>>> origin/backend-mansi
     }
 
     /// get a pointer to the value (binary)
     binary_t* get_impl_ptr(binary_t* /*unused*/) noexcept
     {
-<<<<<<< HEAD
         return is_binary() ? m_data.m_value.binary : nullptr;
-=======
-        return is_binary() ? m_value.binary : nullptr;
->>>>>>> origin/backend-mansi
     }
 
     /// get a pointer to the value (binary)
     constexpr const binary_t* get_impl_ptr(const binary_t* /*unused*/) const noexcept
     {
-<<<<<<< HEAD
         return is_binary() ? m_data.m_value.binary : nullptr;
-=======
-        return is_binary() ? m_value.binary : nullptr;
->>>>>>> origin/backend-mansi
     }
 
     /*!
@@ -26387,11 +21571,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
             return *ptr;
         }
 
-<<<<<<< HEAD
         JSON_THROW(type_error::create(303, detail::concat("incompatible ReferenceType for get_ref, actual type is ", obj.type_name()), &obj));
-=======
-        JSON_THROW(type_error::create(303, "incompatible ReferenceType for get_ref, actual type is " + std::string(obj.type_name()), obj));
->>>>>>> origin/backend-mansi
     }
 
   public:
@@ -26465,11 +21645,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                    detail::has_from_json<basic_json_t, ValueType>::value,
                    int > = 0 >
     ValueType get_impl(detail::priority_tag<0> /*unused*/) const noexcept(noexcept(
-<<<<<<< HEAD
             JSONSerializer<ValueType>::from_json(std::declval<const basic_json_t&>(), std::declval<ValueType&>())))
-=======
-                JSONSerializer<ValueType>::from_json(std::declval<const basic_json_t&>(), std::declval<ValueType&>())))
->>>>>>> origin/backend-mansi
     {
         auto ret = ValueType();
         JSONSerializer<ValueType>::from_json(*this, ret);
@@ -26511,11 +21687,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                    detail::has_non_default_from_json<basic_json_t, ValueType>::value,
                    int > = 0 >
     ValueType get_impl(detail::priority_tag<1> /*unused*/) const noexcept(noexcept(
-<<<<<<< HEAD
             JSONSerializer<ValueType>::from_json(std::declval<const basic_json_t&>())))
-=======
-                JSONSerializer<ValueType>::from_json(std::declval<const basic_json_t&>())))
->>>>>>> origin/backend-mansi
     {
         return JSONSerializer<ValueType>::from_json(*this);
     }
@@ -26665,11 +21837,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                    detail::has_from_json<basic_json_t, ValueType>::value,
                    int > = 0 >
     ValueType & get_to(ValueType& v) const noexcept(noexcept(
-<<<<<<< HEAD
             JSONSerializer<ValueType>::from_json(std::declval<const basic_json_t&>(), v)))
-=======
-                JSONSerializer<ValueType>::from_json(std::declval<const basic_json_t&>(), v)))
->>>>>>> origin/backend-mansi
     {
         JSONSerializer<ValueType>::from_json(*this, v);
         return v;
@@ -26753,27 +21921,17 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     template < typename ValueType, typename std::enable_if <
                    detail::conjunction <
                        detail::negation<std::is_pointer<ValueType>>,
-<<<<<<< HEAD
                        detail::negation<std::is_same<ValueType, std::nullptr_t>>,
-=======
->>>>>>> origin/backend-mansi
                        detail::negation<std::is_same<ValueType, detail::json_ref<basic_json>>>,
                                         detail::negation<std::is_same<ValueType, typename string_t::value_type>>,
                                         detail::negation<detail::is_basic_json<ValueType>>,
                                         detail::negation<std::is_same<ValueType, std::initializer_list<typename string_t::value_type>>>,
-<<<<<<< HEAD
 #if defined(JSON_HAS_CPP_17) && (defined(__GNUC__) || (defined(_MSC_VER) && _MSC_VER >= 1910 && _MSC_VER <= 1914))
                                                 detail::negation<std::is_same<ValueType, std::string_view>>,
 #endif
 #if defined(JSON_HAS_CPP_17) && JSON_HAS_STATIC_RTTI
                                                 detail::negation<std::is_same<ValueType, std::any>>,
 #endif
-=======
-
-#if defined(JSON_HAS_CPP_17) && (defined(__GNUC__) || (defined(_MSC_VER) && _MSC_VER >= 1910 && _MSC_VER <= 1914))
-                                                detail::negation<std::is_same<ValueType, std::string_view>>,
-#endif
->>>>>>> origin/backend-mansi
                                                 detail::is_detected_lazy<detail::get_template_function, const basic_json_t&, ValueType>
                                                 >::value, int >::type = 0 >
                                         JSON_EXPLICIT operator ValueType() const
@@ -26788,11 +21946,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     {
         if (!is_binary())
         {
-<<<<<<< HEAD
             JSON_THROW(type_error::create(302, detail::concat("type must be binary, but is ", type_name()), this));
-=======
-            JSON_THROW(type_error::create(302, "type must be binary, but is " + std::string(type_name()), *this));
->>>>>>> origin/backend-mansi
         }
 
         return *get_ptr<binary_t*>();
@@ -26804,11 +21958,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     {
         if (!is_binary())
         {
-<<<<<<< HEAD
             JSON_THROW(type_error::create(302, detail::concat("type must be binary, but is ", type_name()), this));
-=======
-            JSON_THROW(type_error::create(302, "type must be binary, but is " + std::string(type_name()), *this));
->>>>>>> origin/backend-mansi
         }
 
         return *get_ptr<const binary_t*>();
@@ -26816,10 +21966,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
 
     /// @}
 
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/backend-mansi
     ////////////////////
     // element access //
     ////////////////////
@@ -26837,30 +21983,17 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         {
             JSON_TRY
             {
-<<<<<<< HEAD
                 return set_parent(m_data.m_value.array->at(idx));
-=======
-                return set_parent(m_value.array->at(idx));
->>>>>>> origin/backend-mansi
             }
             JSON_CATCH (std::out_of_range&)
             {
                 // create better exception explanation
-<<<<<<< HEAD
                 JSON_THROW(out_of_range::create(401, detail::concat("array index ", std::to_string(idx), " is out of range"), this));
             } // cppcheck-suppress[missingReturn]
         }
         else
         {
             JSON_THROW(type_error::create(304, detail::concat("cannot use at() with ", type_name()), this));
-=======
-                JSON_THROW(out_of_range::create(401, "array index " + std::to_string(idx) + " is out of range", *this));
-            }
-        }
-        else
-        {
-            JSON_THROW(type_error::create(304, "cannot use at() with " + std::string(type_name()), *this));
->>>>>>> origin/backend-mansi
         }
     }
 
@@ -26873,30 +22006,17 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         {
             JSON_TRY
             {
-<<<<<<< HEAD
                 return m_data.m_value.array->at(idx);
-=======
-                return m_value.array->at(idx);
->>>>>>> origin/backend-mansi
             }
             JSON_CATCH (std::out_of_range&)
             {
                 // create better exception explanation
-<<<<<<< HEAD
                 JSON_THROW(out_of_range::create(401, detail::concat("array index ", std::to_string(idx), " is out of range"), this));
             } // cppcheck-suppress[missingReturn]
         }
         else
         {
             JSON_THROW(type_error::create(304, detail::concat("cannot use at() with ", type_name()), this));
-=======
-                JSON_THROW(out_of_range::create(401, "array index " + std::to_string(idx) + " is out of range", *this));
-            }
-        }
-        else
-        {
-            JSON_THROW(type_error::create(304, "cannot use at() with " + std::string(type_name()), *this));
->>>>>>> origin/backend-mansi
         }
     }
 
@@ -26905,7 +22025,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     reference at(const typename object_t::key_type& key)
     {
         // at only works for objects
-<<<<<<< HEAD
         if (JSON_HEDLEY_UNLIKELY(!is_object()))
         {
             JSON_THROW(type_error::create(304, detail::concat("cannot use at() with ", type_name()), this));
@@ -26937,24 +22056,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
             JSON_THROW(out_of_range::create(403, detail::concat("key '", string_t(std::forward<KeyType>(key)), "' not found"), this));
         }
         return set_parent(it->second);
-=======
-        if (JSON_HEDLEY_LIKELY(is_object()))
-        {
-            JSON_TRY
-            {
-                return set_parent(m_value.object->at(key));
-            }
-            JSON_CATCH (std::out_of_range&)
-            {
-                // create better exception explanation
-                JSON_THROW(out_of_range::create(403, "key '" + key + "' not found", *this));
-            }
-        }
-        else
-        {
-            JSON_THROW(type_error::create(304, "cannot use at() with " + std::string(type_name()), *this));
-        }
->>>>>>> origin/backend-mansi
     }
 
     /// @brief access specified object element with bounds checking
@@ -26962,7 +22063,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     const_reference at(const typename object_t::key_type& key) const
     {
         // at only works for objects
-<<<<<<< HEAD
         if (JSON_HEDLEY_UNLIKELY(!is_object()))
         {
             JSON_THROW(type_error::create(304, detail::concat("cannot use at() with ", type_name()), this));
@@ -26994,24 +22094,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
             JSON_THROW(out_of_range::create(403, detail::concat("key '", string_t(std::forward<KeyType>(key)), "' not found"), this));
         }
         return it->second;
-=======
-        if (JSON_HEDLEY_LIKELY(is_object()))
-        {
-            JSON_TRY
-            {
-                return m_value.object->at(key);
-            }
-            JSON_CATCH (std::out_of_range&)
-            {
-                // create better exception explanation
-                JSON_THROW(out_of_range::create(403, "key '" + key + "' not found", *this));
-            }
-        }
-        else
-        {
-            JSON_THROW(type_error::create(304, "cannot use at() with " + std::string(type_name()), *this));
-        }
->>>>>>> origin/backend-mansi
     }
 
     /// @brief access specified array element
@@ -27021,13 +22103,8 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         // implicitly convert null value to an empty array
         if (is_null())
         {
-<<<<<<< HEAD
             m_data.m_type = value_t::array;
             m_data.m_value.array = create<array_t>();
-=======
-            m_type = value_t::array;
-            m_value.array = create<array_t>();
->>>>>>> origin/backend-mansi
             assert_invariant();
         }
 
@@ -27035,7 +22112,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         if (JSON_HEDLEY_LIKELY(is_array()))
         {
             // fill up array with null values if given idx is outside range
-<<<<<<< HEAD
             if (idx >= m_data.m_value.array->size())
             {
 #if JSON_DIAGNOSTICS
@@ -27047,19 +22123,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
 
 #if JSON_DIAGNOSTICS
                 if (JSON_HEDLEY_UNLIKELY(m_data.m_value.array->capacity() != old_capacity))
-=======
-            if (idx >= m_value.array->size())
-            {
-#if JSON_DIAGNOSTICS
-                // remember array size & capacity before resizing
-                const auto old_size = m_value.array->size();
-                const auto old_capacity = m_value.array->capacity();
-#endif
-                m_value.array->resize(idx + 1);
-
-#if JSON_DIAGNOSTICS
-                if (JSON_HEDLEY_UNLIKELY(m_value.array->capacity() != old_capacity))
->>>>>>> origin/backend-mansi
                 {
                     // capacity has changed: update all parents
                     set_parents();
@@ -27073,17 +22136,10 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                 assert_invariant();
             }
 
-<<<<<<< HEAD
             return m_data.m_value.array->operator[](idx);
         }
 
         JSON_THROW(type_error::create(305, detail::concat("cannot use operator[] with a numeric argument with ", type_name()), this));
-=======
-            return m_value.array->operator[](idx);
-        }
-
-        JSON_THROW(type_error::create(305, "cannot use operator[] with a numeric argument with " + std::string(type_name()), *this));
->>>>>>> origin/backend-mansi
     }
 
     /// @brief access specified array element
@@ -27093,55 +22149,32 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         // const operator[] only works for arrays
         if (JSON_HEDLEY_LIKELY(is_array()))
         {
-<<<<<<< HEAD
             return m_data.m_value.array->operator[](idx);
         }
 
         JSON_THROW(type_error::create(305, detail::concat("cannot use operator[] with a numeric argument with ", type_name()), this));
-=======
-            return m_value.array->operator[](idx);
-        }
-
-        JSON_THROW(type_error::create(305, "cannot use operator[] with a numeric argument with " + std::string(type_name()), *this));
->>>>>>> origin/backend-mansi
     }
 
     /// @brief access specified object element
     /// @sa https://json.nlohmann.me/api/basic_json/operator%5B%5D/
-<<<<<<< HEAD
     reference operator[](typename object_t::key_type key) // NOLINT(performance-unnecessary-value-param)
-=======
-    reference operator[](const typename object_t::key_type& key)
->>>>>>> origin/backend-mansi
     {
         // implicitly convert null value to an empty object
         if (is_null())
         {
-<<<<<<< HEAD
             m_data.m_type = value_t::object;
             m_data.m_value.object = create<object_t>();
-=======
-            m_type = value_t::object;
-            m_value.object = create<object_t>();
->>>>>>> origin/backend-mansi
             assert_invariant();
         }
 
         // operator[] only works for objects
         if (JSON_HEDLEY_LIKELY(is_object()))
         {
-<<<<<<< HEAD
             auto result = m_data.m_value.object->emplace(std::move(key), nullptr);
             return set_parent(result.first->second);
         }
 
         JSON_THROW(type_error::create(305, detail::concat("cannot use operator[] with a string argument with ", type_name()), this));
-=======
-            return set_parent(m_value.object->operator[](key));
-        }
-
-        JSON_THROW(type_error::create(305, "cannot use operator[] with a string argument with " + std::string(type_name()), *this));
->>>>>>> origin/backend-mansi
     }
 
     /// @brief access specified object element
@@ -27151,7 +22184,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         // const operator[] only works for objects
         if (JSON_HEDLEY_LIKELY(is_object()))
         {
-<<<<<<< HEAD
             auto it = m_data.m_value.object->find(key);
             JSON_ASSERT(it != m_data.m_value.object->end());
             return it->second;
@@ -27172,18 +22204,10 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     const_reference operator[](T* key) const
     {
         return operator[](typename object_t::key_type(key));
-=======
-            JSON_ASSERT(m_value.object->find(key) != m_value.object->end());
-            return m_value.object->find(key)->second;
-        }
-
-        JSON_THROW(type_error::create(305, "cannot use operator[] with a string argument with " + std::string(type_name()), *this));
->>>>>>> origin/backend-mansi
     }
 
     /// @brief access specified object element
     /// @sa https://json.nlohmann.me/api/basic_json/operator%5B%5D/
-<<<<<<< HEAD
     template<class KeyType, detail::enable_if_t<
                  detail::is_usable_as_basic_json_key_type<basic_json_t, KeyType>::value, int > = 0 >
     reference operator[](KeyType && key)
@@ -27204,32 +22228,10 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         }
 
         JSON_THROW(type_error::create(305, detail::concat("cannot use operator[] with a string argument with ", type_name()), this));
-=======
-    template<typename T>
-    JSON_HEDLEY_NON_NULL(2)
-    reference operator[](T* key)
-    {
-        // implicitly convert null to object
-        if (is_null())
-        {
-            m_type = value_t::object;
-            m_value = value_t::object;
-            assert_invariant();
-        }
-
-        // at only works for objects
-        if (JSON_HEDLEY_LIKELY(is_object()))
-        {
-            return set_parent(m_value.object->operator[](key));
-        }
-
-        JSON_THROW(type_error::create(305, "cannot use operator[] with a string argument with " + std::string(type_name()), *this));
->>>>>>> origin/backend-mansi
     }
 
     /// @brief access specified object element
     /// @sa https://json.nlohmann.me/api/basic_json/operator%5B%5D/
-<<<<<<< HEAD
     template<class KeyType, detail::enable_if_t<
                  detail::is_usable_as_basic_json_key_type<basic_json_t, KeyType>::value, int > = 0 >
     const_reference operator[](KeyType && key) const
@@ -27265,31 +22267,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     ValueType value(const typename object_t::key_type& key, const ValueType& default_value) const
     {
         // value only works for objects
-=======
-    template<typename T>
-    JSON_HEDLEY_NON_NULL(2)
-    const_reference operator[](T* key) const
-    {
-        // at only works for objects
-        if (JSON_HEDLEY_LIKELY(is_object()))
-        {
-            JSON_ASSERT(m_value.object->find(key) != m_value.object->end());
-            return m_value.object->find(key)->second;
-        }
-
-        JSON_THROW(type_error::create(305, "cannot use operator[] with a string argument with " + std::string(type_name()), *this));
-    }
-
-    /// @brief access specified object element with default value
-    /// @sa https://json.nlohmann.me/api/basic_json/value/
-    /// using std::is_convertible in a std::enable_if will fail when using explicit conversions
-    template < class ValueType, typename std::enable_if <
-                   detail::is_getable<basic_json_t, ValueType>::value
-                   && !std::is_same<value_t, ValueType>::value, int >::type = 0 >
-    ValueType value(const typename object_t::key_type& key, const ValueType& default_value) const
-    {
-        // at only works for objects
->>>>>>> origin/backend-mansi
         if (JSON_HEDLEY_LIKELY(is_object()))
         {
             // if key is found, return value and given default value otherwise
@@ -27302,16 +22279,11 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
             return default_value;
         }
 
-<<<<<<< HEAD
         JSON_THROW(type_error::create(306, detail::concat("cannot use value() with ", type_name()), this));
-=======
-        JSON_THROW(type_error::create(306, "cannot use value() with " + std::string(type_name()), *this));
->>>>>>> origin/backend-mansi
     }
 
     /// @brief access specified object element with default value
     /// @sa https://json.nlohmann.me/api/basic_json/value/
-<<<<<<< HEAD
     template < class ValueType, class ReturnType = typename value_return_type<ValueType>::type,
                detail::enable_if_t <
                    !detail::is_transparent<object_comparator_t>::value
@@ -27359,17 +22331,10 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         }
 
         JSON_THROW(type_error::create(306, detail::concat("cannot use value() with ", type_name()), this));
-=======
-    /// overload for a default value of type const char*
-    string_t value(const typename object_t::key_type& key, const char* default_value) const
-    {
-        return value(key, string_t(default_value));
->>>>>>> origin/backend-mansi
     }
 
     /// @brief access specified object element via JSON Pointer with default value
     /// @sa https://json.nlohmann.me/api/basic_json/value/
-<<<<<<< HEAD
     template < class ValueType, class KeyType, class ReturnType = typename value_return_type<ValueType>::type,
                detail::enable_if_t <
                    detail::is_transparent<object_comparator_t>::value
@@ -27403,13 +22368,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     ValueType value(const json_pointer& ptr, const ValueType& default_value) const
     {
         // value only works for objects
-=======
-    template<class ValueType, typename std::enable_if<
-                 detail::is_getable<basic_json_t, ValueType>::value, int>::type = 0>
-    ValueType value(const json_pointer& ptr, const ValueType& default_value) const
-    {
-        // at only works for objects
->>>>>>> origin/backend-mansi
         if (JSON_HEDLEY_LIKELY(is_object()))
         {
             // if pointer resolves a value, return it or use default value
@@ -27423,16 +22381,11 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
             }
         }
 
-<<<<<<< HEAD
         JSON_THROW(type_error::create(306, detail::concat("cannot use value() with ", type_name()), this));
-=======
-        JSON_THROW(type_error::create(306, "cannot use value() with " + std::string(type_name()), *this));
->>>>>>> origin/backend-mansi
     }
 
     /// @brief access specified object element via JSON Pointer with default value
     /// @sa https://json.nlohmann.me/api/basic_json/value/
-<<<<<<< HEAD
     template < class ValueType, class ReturnType = typename value_return_type<ValueType>::type,
                detail::enable_if_t <
                    detail::is_getable<basic_json_t, ReturnType>::value
@@ -27475,13 +22428,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     ReturnType value(const ::nlohmann::json_pointer<BasicJsonType>& ptr, ValueType && default_value) const
     {
         return value(ptr.convert(), std::forward<ValueType>(default_value));
-=======
-    /// overload for a default value of type const char*
-    JSON_HEDLEY_NON_NULL(3)
-    string_t value(const json_pointer& ptr, const char* default_value) const
-    {
-        return value(ptr, string_t(default_value));
->>>>>>> origin/backend-mansi
     }
 
     /// @brief access the first element
@@ -27518,36 +22464,20 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
 
     /// @brief remove element given an iterator
     /// @sa https://json.nlohmann.me/api/basic_json/erase/
-<<<<<<< HEAD
     template < class IteratorType, detail::enable_if_t <
                    std::is_same<IteratorType, typename basic_json_t::iterator>::value ||
                    std::is_same<IteratorType, typename basic_json_t::const_iterator>::value, int > = 0 >
     IteratorType erase(IteratorType pos) // NOLINT(performance-unnecessary-value-param)
-=======
-    template < class IteratorType, typename std::enable_if <
-                   std::is_same<IteratorType, typename basic_json_t::iterator>::value ||
-                   std::is_same<IteratorType, typename basic_json_t::const_iterator>::value, int >::type
-               = 0 >
-    IteratorType erase(IteratorType pos)
->>>>>>> origin/backend-mansi
     {
         // make sure iterator fits the current value
         if (JSON_HEDLEY_UNLIKELY(this != pos.m_object))
         {
-<<<<<<< HEAD
             JSON_THROW(invalid_iterator::create(202, "iterator does not fit current value", this));
-=======
-            JSON_THROW(invalid_iterator::create(202, "iterator does not fit current value", *this));
->>>>>>> origin/backend-mansi
         }
 
         IteratorType result = end();
 
-<<<<<<< HEAD
         switch (m_data.m_type)
-=======
-        switch (m_type)
->>>>>>> origin/backend-mansi
         {
             case value_t::boolean:
             case value_t::number_float:
@@ -27558,76 +22488,45 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
             {
                 if (JSON_HEDLEY_UNLIKELY(!pos.m_it.primitive_iterator.is_begin()))
                 {
-<<<<<<< HEAD
                     JSON_THROW(invalid_iterator::create(205, "iterator out of range", this));
-=======
-                    JSON_THROW(invalid_iterator::create(205, "iterator out of range", *this));
->>>>>>> origin/backend-mansi
                 }
 
                 if (is_string())
                 {
                     AllocatorType<string_t> alloc;
-<<<<<<< HEAD
                     std::allocator_traits<decltype(alloc)>::destroy(alloc, m_data.m_value.string);
                     std::allocator_traits<decltype(alloc)>::deallocate(alloc, m_data.m_value.string, 1);
                     m_data.m_value.string = nullptr;
-=======
-                    std::allocator_traits<decltype(alloc)>::destroy(alloc, m_value.string);
-                    std::allocator_traits<decltype(alloc)>::deallocate(alloc, m_value.string, 1);
-                    m_value.string = nullptr;
->>>>>>> origin/backend-mansi
                 }
                 else if (is_binary())
                 {
                     AllocatorType<binary_t> alloc;
-<<<<<<< HEAD
                     std::allocator_traits<decltype(alloc)>::destroy(alloc, m_data.m_value.binary);
                     std::allocator_traits<decltype(alloc)>::deallocate(alloc, m_data.m_value.binary, 1);
                     m_data.m_value.binary = nullptr;
                 }
 
                 m_data.m_type = value_t::null;
-=======
-                    std::allocator_traits<decltype(alloc)>::destroy(alloc, m_value.binary);
-                    std::allocator_traits<decltype(alloc)>::deallocate(alloc, m_value.binary, 1);
-                    m_value.binary = nullptr;
-                }
-
-                m_type = value_t::null;
->>>>>>> origin/backend-mansi
                 assert_invariant();
                 break;
             }
 
             case value_t::object:
             {
-<<<<<<< HEAD
                 result.m_it.object_iterator = m_data.m_value.object->erase(pos.m_it.object_iterator);
-=======
-                result.m_it.object_iterator = m_value.object->erase(pos.m_it.object_iterator);
->>>>>>> origin/backend-mansi
                 break;
             }
 
             case value_t::array:
             {
-<<<<<<< HEAD
                 result.m_it.array_iterator = m_data.m_value.array->erase(pos.m_it.array_iterator);
-=======
-                result.m_it.array_iterator = m_value.array->erase(pos.m_it.array_iterator);
->>>>>>> origin/backend-mansi
                 break;
             }
 
             case value_t::null:
             case value_t::discarded:
             default:
-<<<<<<< HEAD
                 JSON_THROW(type_error::create(307, detail::concat("cannot use erase() with ", type_name()), this));
-=======
-                JSON_THROW(type_error::create(307, "cannot use erase() with " + std::string(type_name()), *this));
->>>>>>> origin/backend-mansi
         }
 
         return result;
@@ -27635,36 +22534,20 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
 
     /// @brief remove elements given an iterator range
     /// @sa https://json.nlohmann.me/api/basic_json/erase/
-<<<<<<< HEAD
     template < class IteratorType, detail::enable_if_t <
                    std::is_same<IteratorType, typename basic_json_t::iterator>::value ||
                    std::is_same<IteratorType, typename basic_json_t::const_iterator>::value, int > = 0 >
     IteratorType erase(IteratorType first, IteratorType last) // NOLINT(performance-unnecessary-value-param)
-=======
-    template < class IteratorType, typename std::enable_if <
-                   std::is_same<IteratorType, typename basic_json_t::iterator>::value ||
-                   std::is_same<IteratorType, typename basic_json_t::const_iterator>::value, int >::type
-               = 0 >
-    IteratorType erase(IteratorType first, IteratorType last)
->>>>>>> origin/backend-mansi
     {
         // make sure iterator fits the current value
         if (JSON_HEDLEY_UNLIKELY(this != first.m_object || this != last.m_object))
         {
-<<<<<<< HEAD
             JSON_THROW(invalid_iterator::create(203, "iterators do not fit current value", this));
-=======
-            JSON_THROW(invalid_iterator::create(203, "iterators do not fit current value", *this));
->>>>>>> origin/backend-mansi
         }
 
         IteratorType result = end();
 
-<<<<<<< HEAD
         switch (m_data.m_type)
-=======
-        switch (m_type)
->>>>>>> origin/backend-mansi
         {
             case value_t::boolean:
             case value_t::number_float:
@@ -27676,66 +22559,39 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                 if (JSON_HEDLEY_LIKELY(!first.m_it.primitive_iterator.is_begin()
                                        || !last.m_it.primitive_iterator.is_end()))
                 {
-<<<<<<< HEAD
                     JSON_THROW(invalid_iterator::create(204, "iterators out of range", this));
-=======
-                    JSON_THROW(invalid_iterator::create(204, "iterators out of range", *this));
->>>>>>> origin/backend-mansi
                 }
 
                 if (is_string())
                 {
                     AllocatorType<string_t> alloc;
-<<<<<<< HEAD
                     std::allocator_traits<decltype(alloc)>::destroy(alloc, m_data.m_value.string);
                     std::allocator_traits<decltype(alloc)>::deallocate(alloc, m_data.m_value.string, 1);
                     m_data.m_value.string = nullptr;
-=======
-                    std::allocator_traits<decltype(alloc)>::destroy(alloc, m_value.string);
-                    std::allocator_traits<decltype(alloc)>::deallocate(alloc, m_value.string, 1);
-                    m_value.string = nullptr;
->>>>>>> origin/backend-mansi
                 }
                 else if (is_binary())
                 {
                     AllocatorType<binary_t> alloc;
-<<<<<<< HEAD
                     std::allocator_traits<decltype(alloc)>::destroy(alloc, m_data.m_value.binary);
                     std::allocator_traits<decltype(alloc)>::deallocate(alloc, m_data.m_value.binary, 1);
                     m_data.m_value.binary = nullptr;
                 }
 
                 m_data.m_type = value_t::null;
-=======
-                    std::allocator_traits<decltype(alloc)>::destroy(alloc, m_value.binary);
-                    std::allocator_traits<decltype(alloc)>::deallocate(alloc, m_value.binary, 1);
-                    m_value.binary = nullptr;
-                }
-
-                m_type = value_t::null;
->>>>>>> origin/backend-mansi
                 assert_invariant();
                 break;
             }
 
             case value_t::object:
             {
-<<<<<<< HEAD
                 result.m_it.object_iterator = m_data.m_value.object->erase(first.m_it.object_iterator,
-=======
-                result.m_it.object_iterator = m_value.object->erase(first.m_it.object_iterator,
->>>>>>> origin/backend-mansi
                                               last.m_it.object_iterator);
                 break;
             }
 
             case value_t::array:
             {
-<<<<<<< HEAD
                 result.m_it.array_iterator = m_data.m_value.array->erase(first.m_it.array_iterator,
-=======
-                result.m_it.array_iterator = m_value.array->erase(first.m_it.array_iterator,
->>>>>>> origin/backend-mansi
                                              last.m_it.array_iterator);
                 break;
             }
@@ -27743,17 +22599,12 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
             case value_t::null:
             case value_t::discarded:
             default:
-<<<<<<< HEAD
                 JSON_THROW(type_error::create(307, detail::concat("cannot use erase() with ", type_name()), this));
-=======
-                JSON_THROW(type_error::create(307, "cannot use erase() with " + std::string(type_name()), *this));
->>>>>>> origin/backend-mansi
         }
 
         return result;
     }
 
-<<<<<<< HEAD
   private:
     template < typename KeyType, detail::enable_if_t <
                    detail::has_erase_with_key_type<basic_json_t, KeyType>::value, int > = 0 >
@@ -27789,13 +22640,10 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
 
   public:
 
-=======
->>>>>>> origin/backend-mansi
     /// @brief remove element from a JSON object given a key
     /// @sa https://json.nlohmann.me/api/basic_json/erase/
     size_type erase(const typename object_t::key_type& key)
     {
-<<<<<<< HEAD
         // the indirection via erase_internal() is added to avoid making this
         // function a template and thus de-rank it during overload resolution
         return erase_internal(key);
@@ -27808,15 +22656,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     size_type erase(KeyType && key)
     {
         return erase_internal(std::forward<KeyType>(key));
-=======
-        // this erase only works for objects
-        if (JSON_HEDLEY_LIKELY(is_object()))
-        {
-            return m_value.object->erase(key);
-        }
-
-        JSON_THROW(type_error::create(307, "cannot use erase() with " + std::string(type_name()), *this));
->>>>>>> origin/backend-mansi
     }
 
     /// @brief remove element from a JSON array given an index
@@ -27828,7 +22667,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         {
             if (JSON_HEDLEY_UNLIKELY(idx >= size()))
             {
-<<<<<<< HEAD
                 JSON_THROW(out_of_range::create(401, detail::concat("array index ", std::to_string(idx), " is out of range"), this));
             }
 
@@ -27837,25 +22675,11 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         else
         {
             JSON_THROW(type_error::create(307, detail::concat("cannot use erase() with ", type_name()), this));
-=======
-                JSON_THROW(out_of_range::create(401, "array index " + std::to_string(idx) + " is out of range", *this));
-            }
-
-            m_value.array->erase(m_value.array->begin() + static_cast<difference_type>(idx));
-        }
-        else
-        {
-            JSON_THROW(type_error::create(307, "cannot use erase() with " + std::string(type_name()), *this));
->>>>>>> origin/backend-mansi
         }
     }
 
     /// @}
 
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/backend-mansi
     ////////////
     // lookup //
     ////////////
@@ -27865,22 +22689,13 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
 
     /// @brief find an element in a JSON object
     /// @sa https://json.nlohmann.me/api/basic_json/find/
-<<<<<<< HEAD
     iterator find(const typename object_t::key_type& key)
-=======
-    template<typename KeyT>
-    iterator find(KeyT&& key)
->>>>>>> origin/backend-mansi
     {
         auto result = end();
 
         if (is_object())
         {
-<<<<<<< HEAD
             result.m_it.object_iterator = m_data.m_value.object->find(key);
-=======
-            result.m_it.object_iterator = m_value.object->find(std::forward<KeyT>(key));
->>>>>>> origin/backend-mansi
         }
 
         return result;
@@ -27888,18 +22703,12 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
 
     /// @brief find an element in a JSON object
     /// @sa https://json.nlohmann.me/api/basic_json/find/
-<<<<<<< HEAD
     const_iterator find(const typename object_t::key_type& key) const
-=======
-    template<typename KeyT>
-    const_iterator find(KeyT&& key) const
->>>>>>> origin/backend-mansi
     {
         auto result = cend();
 
         if (is_object())
         {
-<<<<<<< HEAD
             result.m_it.object_iterator = m_data.m_value.object->find(key);
         }
 
@@ -27933,9 +22742,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         if (is_object())
         {
             result.m_it.object_iterator = m_data.m_value.object->find(std::forward<KeyType>(key));
-=======
-            result.m_it.object_iterator = m_value.object->find(std::forward<KeyT>(key));
->>>>>>> origin/backend-mansi
         }
 
         return result;
@@ -27943,7 +22749,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
 
     /// @brief returns the number of occurrences of a key in a JSON object
     /// @sa https://json.nlohmann.me/api/basic_json/count/
-<<<<<<< HEAD
     size_type count(const typename object_t::key_type& key) const
     {
         // return 0 for all nonobject types
@@ -27958,18 +22763,10 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     {
         // return 0 for all nonobject types
         return is_object() ? m_data.m_value.object->count(std::forward<KeyType>(key)) : 0;
-=======
-    template<typename KeyT>
-    size_type count(KeyT&& key) const
-    {
-        // return 0 for all nonobject types
-        return is_object() ? m_value.object->count(std::forward<KeyT>(key)) : 0;
->>>>>>> origin/backend-mansi
     }
 
     /// @brief check the existence of an element in a JSON object
     /// @sa https://json.nlohmann.me/api/basic_json/contains/
-<<<<<<< HEAD
     bool contains(const typename object_t::key_type& key) const
     {
         return is_object() && m_data.m_value.object->find(key) != m_data.m_value.object->end();
@@ -27982,13 +22779,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     bool contains(KeyType && key) const
     {
         return is_object() && m_data.m_value.object->find(std::forward<KeyType>(key)) != m_data.m_value.object->end();
-=======
-    template < typename KeyT, typename std::enable_if <
-                   !std::is_same<typename std::decay<KeyT>::type, json_pointer>::value, int >::type = 0 >
-    bool contains(KeyT && key) const
-    {
-        return is_object() && m_value.object->find(std::forward<KeyT>(key)) != m_value.object->end();
->>>>>>> origin/backend-mansi
     }
 
     /// @brief check the existence of an element in a JSON object given a JSON pointer
@@ -27998,7 +22788,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         return ptr.contains(this);
     }
 
-<<<<<<< HEAD
     template<typename BasicJsonType, detail::enable_if_t<detail::is_basic_json<BasicJsonType>::value, int> = 0>
     JSON_HEDLEY_DEPRECATED_FOR(3.11.0, basic_json::json_pointer or nlohmann::json_pointer<basic_json::string_t>) // NOLINT(readability/alt_tokens)
     bool contains(const typename ::nlohmann::json_pointer<BasicJsonType>& ptr) const
@@ -28008,11 +22797,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
 
     /// @}
 
-=======
-    /// @}
-
-
->>>>>>> origin/backend-mansi
     ///////////////
     // iterators //
     ///////////////
@@ -28151,10 +22935,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
 
     /// @}
 
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/backend-mansi
     //////////////
     // capacity //
     //////////////
@@ -28166,11 +22946,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     /// @sa https://json.nlohmann.me/api/basic_json/empty/
     bool empty() const noexcept
     {
-<<<<<<< HEAD
         switch (m_data.m_type)
-=======
-        switch (m_type)
->>>>>>> origin/backend-mansi
         {
             case value_t::null:
             {
@@ -28181,21 +22957,13 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
             case value_t::array:
             {
                 // delegate call to array_t::empty()
-<<<<<<< HEAD
                 return m_data.m_value.array->empty();
-=======
-                return m_value.array->empty();
->>>>>>> origin/backend-mansi
             }
 
             case value_t::object:
             {
                 // delegate call to object_t::empty()
-<<<<<<< HEAD
                 return m_data.m_value.object->empty();
-=======
-                return m_value.object->empty();
->>>>>>> origin/backend-mansi
             }
 
             case value_t::string:
@@ -28217,11 +22985,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     /// @sa https://json.nlohmann.me/api/basic_json/size/
     size_type size() const noexcept
     {
-<<<<<<< HEAD
         switch (m_data.m_type)
-=======
-        switch (m_type)
->>>>>>> origin/backend-mansi
         {
             case value_t::null:
             {
@@ -28232,21 +22996,13 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
             case value_t::array:
             {
                 // delegate call to array_t::size()
-<<<<<<< HEAD
                 return m_data.m_value.array->size();
-=======
-                return m_value.array->size();
->>>>>>> origin/backend-mansi
             }
 
             case value_t::object:
             {
                 // delegate call to object_t::size()
-<<<<<<< HEAD
                 return m_data.m_value.object->size();
-=======
-                return m_value.object->size();
->>>>>>> origin/backend-mansi
             }
 
             case value_t::string:
@@ -28268,30 +23024,18 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     /// @sa https://json.nlohmann.me/api/basic_json/max_size/
     size_type max_size() const noexcept
     {
-<<<<<<< HEAD
         switch (m_data.m_type)
-=======
-        switch (m_type)
->>>>>>> origin/backend-mansi
         {
             case value_t::array:
             {
                 // delegate call to array_t::max_size()
-<<<<<<< HEAD
                 return m_data.m_value.array->max_size();
-=======
-                return m_value.array->max_size();
->>>>>>> origin/backend-mansi
             }
 
             case value_t::object:
             {
                 // delegate call to object_t::max_size()
-<<<<<<< HEAD
                 return m_data.m_value.object->max_size();
-=======
-                return m_value.object->max_size();
->>>>>>> origin/backend-mansi
             }
 
             case value_t::null:
@@ -28312,10 +23056,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
 
     /// @}
 
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/backend-mansi
     ///////////////
     // modifiers //
     ///////////////
@@ -28327,89 +23067,53 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     /// @sa https://json.nlohmann.me/api/basic_json/clear/
     void clear() noexcept
     {
-<<<<<<< HEAD
         switch (m_data.m_type)
         {
             case value_t::number_integer:
             {
                 m_data.m_value.number_integer = 0;
-=======
-        switch (m_type)
-        {
-            case value_t::number_integer:
-            {
-                m_value.number_integer = 0;
->>>>>>> origin/backend-mansi
                 break;
             }
 
             case value_t::number_unsigned:
             {
-<<<<<<< HEAD
                 m_data.m_value.number_unsigned = 0;
-=======
-                m_value.number_unsigned = 0;
->>>>>>> origin/backend-mansi
                 break;
             }
 
             case value_t::number_float:
             {
-<<<<<<< HEAD
                 m_data.m_value.number_float = 0.0;
-=======
-                m_value.number_float = 0.0;
->>>>>>> origin/backend-mansi
                 break;
             }
 
             case value_t::boolean:
             {
-<<<<<<< HEAD
                 m_data.m_value.boolean = false;
-=======
-                m_value.boolean = false;
->>>>>>> origin/backend-mansi
                 break;
             }
 
             case value_t::string:
             {
-<<<<<<< HEAD
                 m_data.m_value.string->clear();
-=======
-                m_value.string->clear();
->>>>>>> origin/backend-mansi
                 break;
             }
 
             case value_t::binary:
             {
-<<<<<<< HEAD
                 m_data.m_value.binary->clear();
-=======
-                m_value.binary->clear();
->>>>>>> origin/backend-mansi
                 break;
             }
 
             case value_t::array:
             {
-<<<<<<< HEAD
                 m_data.m_value.array->clear();
-=======
-                m_value.array->clear();
->>>>>>> origin/backend-mansi
                 break;
             }
 
             case value_t::object:
             {
-<<<<<<< HEAD
                 m_data.m_value.object->clear();
-=======
-                m_value.object->clear();
->>>>>>> origin/backend-mansi
                 break;
             }
 
@@ -28427,36 +23131,21 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         // push_back only works for null objects or arrays
         if (JSON_HEDLEY_UNLIKELY(!(is_null() || is_array())))
         {
-<<<<<<< HEAD
             JSON_THROW(type_error::create(308, detail::concat("cannot use push_back() with ", type_name()), this));
-=======
-            JSON_THROW(type_error::create(308, "cannot use push_back() with " + std::string(type_name()), *this));
->>>>>>> origin/backend-mansi
         }
 
         // transform null object into an array
         if (is_null())
         {
-<<<<<<< HEAD
             m_data.m_type = value_t::array;
             m_data.m_value = value_t::array;
-=======
-            m_type = value_t::array;
-            m_value = value_t::array;
->>>>>>> origin/backend-mansi
             assert_invariant();
         }
 
         // add element to array (move semantics)
-<<<<<<< HEAD
         const auto old_capacity = m_data.m_value.array->capacity();
         m_data.m_value.array->push_back(std::move(val));
         set_parent(m_data.m_value.array->back(), old_capacity);
-=======
-        const auto old_capacity = m_value.array->capacity();
-        m_value.array->push_back(std::move(val));
-        set_parent(m_value.array->back(), old_capacity);
->>>>>>> origin/backend-mansi
         // if val is moved from, basic_json move constructor marks it null, so we do not call the destructor
     }
 
@@ -28475,36 +23164,21 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         // push_back only works for null objects or arrays
         if (JSON_HEDLEY_UNLIKELY(!(is_null() || is_array())))
         {
-<<<<<<< HEAD
             JSON_THROW(type_error::create(308, detail::concat("cannot use push_back() with ", type_name()), this));
-=======
-            JSON_THROW(type_error::create(308, "cannot use push_back() with " + std::string(type_name()), *this));
->>>>>>> origin/backend-mansi
         }
 
         // transform null object into an array
         if (is_null())
         {
-<<<<<<< HEAD
             m_data.m_type = value_t::array;
             m_data.m_value = value_t::array;
-=======
-            m_type = value_t::array;
-            m_value = value_t::array;
->>>>>>> origin/backend-mansi
             assert_invariant();
         }
 
         // add element to array
-<<<<<<< HEAD
         const auto old_capacity = m_data.m_value.array->capacity();
         m_data.m_value.array->push_back(val);
         set_parent(m_data.m_value.array->back(), old_capacity);
-=======
-        const auto old_capacity = m_value.array->capacity();
-        m_value.array->push_back(val);
-        set_parent(m_value.array->back(), old_capacity);
->>>>>>> origin/backend-mansi
     }
 
     /// @brief add an object to an array
@@ -28522,32 +23196,19 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         // push_back only works for null objects or objects
         if (JSON_HEDLEY_UNLIKELY(!(is_null() || is_object())))
         {
-<<<<<<< HEAD
             JSON_THROW(type_error::create(308, detail::concat("cannot use push_back() with ", type_name()), this));
-=======
-            JSON_THROW(type_error::create(308, "cannot use push_back() with " + std::string(type_name()), *this));
->>>>>>> origin/backend-mansi
         }
 
         // transform null object into an object
         if (is_null())
         {
-<<<<<<< HEAD
             m_data.m_type = value_t::object;
             m_data.m_value = value_t::object;
-=======
-            m_type = value_t::object;
-            m_value = value_t::object;
->>>>>>> origin/backend-mansi
             assert_invariant();
         }
 
         // add element to object
-<<<<<<< HEAD
         auto res = m_data.m_value.object->insert(val);
-=======
-        auto res = m_value.object->insert(val);
->>>>>>> origin/backend-mansi
         set_parent(res.first->second);
     }
 
@@ -28591,36 +23252,21 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         // emplace_back only works for null objects or arrays
         if (JSON_HEDLEY_UNLIKELY(!(is_null() || is_array())))
         {
-<<<<<<< HEAD
             JSON_THROW(type_error::create(311, detail::concat("cannot use emplace_back() with ", type_name()), this));
-=======
-            JSON_THROW(type_error::create(311, "cannot use emplace_back() with " + std::string(type_name()), *this));
->>>>>>> origin/backend-mansi
         }
 
         // transform null object into an array
         if (is_null())
         {
-<<<<<<< HEAD
             m_data.m_type = value_t::array;
             m_data.m_value = value_t::array;
-=======
-            m_type = value_t::array;
-            m_value = value_t::array;
->>>>>>> origin/backend-mansi
             assert_invariant();
         }
 
         // add element to array (perfect forwarding)
-<<<<<<< HEAD
         const auto old_capacity = m_data.m_value.array->capacity();
         m_data.m_value.array->emplace_back(std::forward<Args>(args)...);
         return set_parent(m_data.m_value.array->back(), old_capacity);
-=======
-        const auto old_capacity = m_value.array->capacity();
-        m_value.array->emplace_back(std::forward<Args>(args)...);
-        return set_parent(m_value.array->back(), old_capacity);
->>>>>>> origin/backend-mansi
     }
 
     /// @brief add an object to an object if key does not exist
@@ -28631,32 +23277,19 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         // emplace only works for null objects or arrays
         if (JSON_HEDLEY_UNLIKELY(!(is_null() || is_object())))
         {
-<<<<<<< HEAD
             JSON_THROW(type_error::create(311, detail::concat("cannot use emplace() with ", type_name()), this));
-=======
-            JSON_THROW(type_error::create(311, "cannot use emplace() with " + std::string(type_name()), *this));
->>>>>>> origin/backend-mansi
         }
 
         // transform null object into an object
         if (is_null())
         {
-<<<<<<< HEAD
             m_data.m_type = value_t::object;
             m_data.m_value = value_t::object;
-=======
-            m_type = value_t::object;
-            m_value = value_t::object;
->>>>>>> origin/backend-mansi
             assert_invariant();
         }
 
         // add element to array (perfect forwarding)
-<<<<<<< HEAD
         auto res = m_data.m_value.object->emplace(std::forward<Args>(args)...);
-=======
-        auto res = m_value.object->emplace(std::forward<Args>(args)...);
->>>>>>> origin/backend-mansi
         set_parent(res.first->second);
 
         // create result iterator and set iterator to the result of emplace
@@ -28671,7 +23304,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     /// @note: This uses std::distance to support GCC 4.8,
     ///        see https://github.com/nlohmann/json/pull/1257
     template<typename... Args>
-<<<<<<< HEAD
     iterator insert_iterator(const_iterator pos, Args&& ... args) // NOLINT(performance-unnecessary-value-param)
     {
         iterator result(this);
@@ -28683,19 +23315,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
 
         // This could have been written as:
         // result.m_it.array_iterator = m_data.m_value.array->insert(pos.m_it.array_iterator, cnt, val);
-=======
-    iterator insert_iterator(const_iterator pos, Args&& ... args)
-    {
-        iterator result(this);
-        JSON_ASSERT(m_value.array != nullptr);
-
-        auto insert_pos = std::distance(m_value.array->begin(), pos.m_it.array_iterator);
-        m_value.array->insert(pos.m_it.array_iterator, std::forward<Args>(args)...);
-        result.m_it.array_iterator = m_value.array->begin() + insert_pos;
-
-        // This could have been written as:
-        // result.m_it.array_iterator = m_value.array->insert(pos.m_it.array_iterator, cnt, val);
->>>>>>> origin/backend-mansi
         // but the return value of insert is missing in GCC 4.8, so it is written this way instead.
 
         set_parents();
@@ -28704,11 +23323,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
 
     /// @brief inserts element into array
     /// @sa https://json.nlohmann.me/api/basic_json/insert/
-<<<<<<< HEAD
     iterator insert(const_iterator pos, const basic_json& val) // NOLINT(performance-unnecessary-value-param)
-=======
-    iterator insert(const_iterator pos, const basic_json& val)
->>>>>>> origin/backend-mansi
     {
         // insert only works for arrays
         if (JSON_HEDLEY_LIKELY(is_array()))
@@ -28716,42 +23331,26 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
             // check if iterator pos fits to this JSON value
             if (JSON_HEDLEY_UNLIKELY(pos.m_object != this))
             {
-<<<<<<< HEAD
                 JSON_THROW(invalid_iterator::create(202, "iterator does not fit current value", this));
-=======
-                JSON_THROW(invalid_iterator::create(202, "iterator does not fit current value", *this));
->>>>>>> origin/backend-mansi
             }
 
             // insert to array and return iterator
             return insert_iterator(pos, val);
         }
 
-<<<<<<< HEAD
         JSON_THROW(type_error::create(309, detail::concat("cannot use insert() with ", type_name()), this));
-=======
-        JSON_THROW(type_error::create(309, "cannot use insert() with " + std::string(type_name()), *this));
->>>>>>> origin/backend-mansi
     }
 
     /// @brief inserts element into array
     /// @sa https://json.nlohmann.me/api/basic_json/insert/
-<<<<<<< HEAD
     iterator insert(const_iterator pos, basic_json&& val) // NOLINT(performance-unnecessary-value-param)
-=======
-    iterator insert(const_iterator pos, basic_json&& val)
->>>>>>> origin/backend-mansi
     {
         return insert(pos, val);
     }
 
     /// @brief inserts copies of element into array
     /// @sa https://json.nlohmann.me/api/basic_json/insert/
-<<<<<<< HEAD
     iterator insert(const_iterator pos, size_type cnt, const basic_json& val) // NOLINT(performance-unnecessary-value-param)
-=======
-    iterator insert(const_iterator pos, size_type cnt, const basic_json& val)
->>>>>>> origin/backend-mansi
     {
         // insert only works for arrays
         if (JSON_HEDLEY_LIKELY(is_array()))
@@ -28759,69 +23358,41 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
             // check if iterator pos fits to this JSON value
             if (JSON_HEDLEY_UNLIKELY(pos.m_object != this))
             {
-<<<<<<< HEAD
                 JSON_THROW(invalid_iterator::create(202, "iterator does not fit current value", this));
-=======
-                JSON_THROW(invalid_iterator::create(202, "iterator does not fit current value", *this));
->>>>>>> origin/backend-mansi
             }
 
             // insert to array and return iterator
             return insert_iterator(pos, cnt, val);
         }
 
-<<<<<<< HEAD
         JSON_THROW(type_error::create(309, detail::concat("cannot use insert() with ", type_name()), this));
-=======
-        JSON_THROW(type_error::create(309, "cannot use insert() with " + std::string(type_name()), *this));
->>>>>>> origin/backend-mansi
     }
 
     /// @brief inserts range of elements into array
     /// @sa https://json.nlohmann.me/api/basic_json/insert/
-<<<<<<< HEAD
     iterator insert(const_iterator pos, const_iterator first, const_iterator last) // NOLINT(performance-unnecessary-value-param)
-=======
-    iterator insert(const_iterator pos, const_iterator first, const_iterator last)
->>>>>>> origin/backend-mansi
     {
         // insert only works for arrays
         if (JSON_HEDLEY_UNLIKELY(!is_array()))
         {
-<<<<<<< HEAD
             JSON_THROW(type_error::create(309, detail::concat("cannot use insert() with ", type_name()), this));
-=======
-            JSON_THROW(type_error::create(309, "cannot use insert() with " + std::string(type_name()), *this));
->>>>>>> origin/backend-mansi
         }
 
         // check if iterator pos fits to this JSON value
         if (JSON_HEDLEY_UNLIKELY(pos.m_object != this))
         {
-<<<<<<< HEAD
             JSON_THROW(invalid_iterator::create(202, "iterator does not fit current value", this));
-=======
-            JSON_THROW(invalid_iterator::create(202, "iterator does not fit current value", *this));
->>>>>>> origin/backend-mansi
         }
 
         // check if range iterators belong to the same JSON object
         if (JSON_HEDLEY_UNLIKELY(first.m_object != last.m_object))
         {
-<<<<<<< HEAD
             JSON_THROW(invalid_iterator::create(210, "iterators do not fit", this));
-=======
-            JSON_THROW(invalid_iterator::create(210, "iterators do not fit", *this));
->>>>>>> origin/backend-mansi
         }
 
         if (JSON_HEDLEY_UNLIKELY(first.m_object == this))
         {
-<<<<<<< HEAD
             JSON_THROW(invalid_iterator::create(211, "passed iterators may not belong to container", this));
-=======
-            JSON_THROW(invalid_iterator::create(211, "passed iterators may not belong to container", *this));
->>>>>>> origin/backend-mansi
         }
 
         // insert to array and return iterator
@@ -28830,30 +23401,18 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
 
     /// @brief inserts elements from initializer list into array
     /// @sa https://json.nlohmann.me/api/basic_json/insert/
-<<<<<<< HEAD
     iterator insert(const_iterator pos, initializer_list_t ilist) // NOLINT(performance-unnecessary-value-param)
-=======
-    iterator insert(const_iterator pos, initializer_list_t ilist)
->>>>>>> origin/backend-mansi
     {
         // insert only works for arrays
         if (JSON_HEDLEY_UNLIKELY(!is_array()))
         {
-<<<<<<< HEAD
             JSON_THROW(type_error::create(309, detail::concat("cannot use insert() with ", type_name()), this));
-=======
-            JSON_THROW(type_error::create(309, "cannot use insert() with " + std::string(type_name()), *this));
->>>>>>> origin/backend-mansi
         }
 
         // check if iterator pos fits to this JSON value
         if (JSON_HEDLEY_UNLIKELY(pos.m_object != this))
         {
-<<<<<<< HEAD
             JSON_THROW(invalid_iterator::create(202, "iterator does not fit current value", this));
-=======
-            JSON_THROW(invalid_iterator::create(202, "iterator does not fit current value", *this));
->>>>>>> origin/backend-mansi
         }
 
         // insert to array and return iterator
@@ -28862,47 +23421,28 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
 
     /// @brief inserts range of elements into object
     /// @sa https://json.nlohmann.me/api/basic_json/insert/
-<<<<<<< HEAD
     void insert(const_iterator first, const_iterator last) // NOLINT(performance-unnecessary-value-param)
-=======
-    void insert(const_iterator first, const_iterator last)
->>>>>>> origin/backend-mansi
     {
         // insert only works for objects
         if (JSON_HEDLEY_UNLIKELY(!is_object()))
         {
-<<<<<<< HEAD
             JSON_THROW(type_error::create(309, detail::concat("cannot use insert() with ", type_name()), this));
-=======
-            JSON_THROW(type_error::create(309, "cannot use insert() with " + std::string(type_name()), *this));
->>>>>>> origin/backend-mansi
         }
 
         // check if range iterators belong to the same JSON object
         if (JSON_HEDLEY_UNLIKELY(first.m_object != last.m_object))
         {
-<<<<<<< HEAD
             JSON_THROW(invalid_iterator::create(210, "iterators do not fit", this));
-=======
-            JSON_THROW(invalid_iterator::create(210, "iterators do not fit", *this));
->>>>>>> origin/backend-mansi
         }
 
         // passed iterators must belong to objects
         if (JSON_HEDLEY_UNLIKELY(!first.m_object->is_object()))
         {
-<<<<<<< HEAD
             JSON_THROW(invalid_iterator::create(202, "iterators first and last must point to objects", this));
         }
 
         m_data.m_value.object->insert(first.m_it.object_iterator, last.m_it.object_iterator);
         set_parents();
-=======
-            JSON_THROW(invalid_iterator::create(202, "iterators first and last must point to objects", *this));
-        }
-
-        m_value.object->insert(first.m_it.object_iterator, last.m_it.object_iterator);
->>>>>>> origin/backend-mansi
     }
 
     /// @brief updates a JSON object from another object, overwriting existing keys
@@ -28914,79 +23454,47 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
 
     /// @brief updates a JSON object from another object, overwriting existing keys
     /// @sa https://json.nlohmann.me/api/basic_json/update/
-<<<<<<< HEAD
     void update(const_iterator first, const_iterator last, bool merge_objects = false) // NOLINT(performance-unnecessary-value-param)
-=======
-    void update(const_iterator first, const_iterator last, bool merge_objects = false)
->>>>>>> origin/backend-mansi
     {
         // implicitly convert null value to an empty object
         if (is_null())
         {
-<<<<<<< HEAD
             m_data.m_type = value_t::object;
             m_data.m_value.object = create<object_t>();
-=======
-            m_type = value_t::object;
-            m_value.object = create<object_t>();
->>>>>>> origin/backend-mansi
             assert_invariant();
         }
 
         if (JSON_HEDLEY_UNLIKELY(!is_object()))
         {
-<<<<<<< HEAD
             JSON_THROW(type_error::create(312, detail::concat("cannot use update() with ", type_name()), this));
-=======
-            JSON_THROW(type_error::create(312, "cannot use update() with " + std::string(type_name()), *this));
->>>>>>> origin/backend-mansi
         }
 
         // check if range iterators belong to the same JSON object
         if (JSON_HEDLEY_UNLIKELY(first.m_object != last.m_object))
         {
-<<<<<<< HEAD
             JSON_THROW(invalid_iterator::create(210, "iterators do not fit", this));
-=======
-            JSON_THROW(invalid_iterator::create(210, "iterators do not fit", *this));
->>>>>>> origin/backend-mansi
         }
 
         // passed iterators must belong to objects
         if (JSON_HEDLEY_UNLIKELY(!first.m_object->is_object()))
         {
-<<<<<<< HEAD
             JSON_THROW(type_error::create(312, detail::concat("cannot use update() with ", first.m_object->type_name()), first.m_object));
-=======
-            JSON_THROW(type_error::create(312, "cannot use update() with " + std::string(first.m_object->type_name()), *first.m_object));
->>>>>>> origin/backend-mansi
         }
 
         for (auto it = first; it != last; ++it)
         {
             if (merge_objects && it.value().is_object())
             {
-<<<<<<< HEAD
                 auto it2 = m_data.m_value.object->find(it.key());
                 if (it2 != m_data.m_value.object->end())
-=======
-                auto it2 = m_value.object->find(it.key());
-                if (it2 != m_value.object->end())
->>>>>>> origin/backend-mansi
                 {
                     it2->second.update(it.value(), true);
                     continue;
                 }
             }
-<<<<<<< HEAD
             m_data.m_value.object->operator[](it.key()) = it.value();
 #if JSON_DIAGNOSTICS
             m_data.m_value.object->operator[](it.key()).m_parent = this;
-=======
-            m_value.object->operator[](it.key()) = it.value();
-#if JSON_DIAGNOSTICS
-            m_value.object->operator[](it.key()).m_parent = this;
->>>>>>> origin/backend-mansi
 #endif
         }
     }
@@ -28996,21 +23504,12 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     void swap(reference other) noexcept (
         std::is_nothrow_move_constructible<value_t>::value&&
         std::is_nothrow_move_assignable<value_t>::value&&
-<<<<<<< HEAD
         std::is_nothrow_move_constructible<json_value>::value&& // NOLINT(cppcoreguidelines-noexcept-swap,performance-noexcept-swap)
         std::is_nothrow_move_assignable<json_value>::value
     )
     {
         std::swap(m_data.m_type, other.m_data.m_type);
         std::swap(m_data.m_value, other.m_data.m_value);
-=======
-        std::is_nothrow_move_constructible<json_value>::value&&
-        std::is_nothrow_move_assignable<json_value>::value
-    )
-    {
-        std::swap(m_type, other.m_type);
-        std::swap(m_value, other.m_value);
->>>>>>> origin/backend-mansi
 
         set_parents();
         other.set_parents();
@@ -29022,11 +23521,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     friend void swap(reference left, reference right) noexcept (
         std::is_nothrow_move_constructible<value_t>::value&&
         std::is_nothrow_move_assignable<value_t>::value&&
-<<<<<<< HEAD
         std::is_nothrow_move_constructible<json_value>::value&& // NOLINT(cppcoreguidelines-noexcept-swap,performance-noexcept-swap)
-=======
-        std::is_nothrow_move_constructible<json_value>::value&&
->>>>>>> origin/backend-mansi
         std::is_nothrow_move_assignable<json_value>::value
     )
     {
@@ -29035,113 +23530,65 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
 
     /// @brief exchanges the values
     /// @sa https://json.nlohmann.me/api/basic_json/swap/
-<<<<<<< HEAD
     void swap(array_t& other) // NOLINT(bugprone-exception-escape,cppcoreguidelines-noexcept-swap,performance-noexcept-swap)
-=======
-    void swap(array_t& other) // NOLINT(bugprone-exception-escape)
->>>>>>> origin/backend-mansi
     {
         // swap only works for arrays
         if (JSON_HEDLEY_LIKELY(is_array()))
         {
-<<<<<<< HEAD
             using std::swap;
             swap(*(m_data.m_value.array), other);
         }
         else
         {
             JSON_THROW(type_error::create(310, detail::concat("cannot use swap(array_t&) with ", type_name()), this));
-=======
-            std::swap(*(m_value.array), other);
-        }
-        else
-        {
-            JSON_THROW(type_error::create(310, "cannot use swap() with " + std::string(type_name()), *this));
->>>>>>> origin/backend-mansi
         }
     }
 
     /// @brief exchanges the values
     /// @sa https://json.nlohmann.me/api/basic_json/swap/
-<<<<<<< HEAD
     void swap(object_t& other) // NOLINT(bugprone-exception-escape,cppcoreguidelines-noexcept-swap,performance-noexcept-swap)
-=======
-    void swap(object_t& other) // NOLINT(bugprone-exception-escape)
->>>>>>> origin/backend-mansi
     {
         // swap only works for objects
         if (JSON_HEDLEY_LIKELY(is_object()))
         {
-<<<<<<< HEAD
             using std::swap;
             swap(*(m_data.m_value.object), other);
         }
         else
         {
             JSON_THROW(type_error::create(310, detail::concat("cannot use swap(object_t&) with ", type_name()), this));
-=======
-            std::swap(*(m_value.object), other);
-        }
-        else
-        {
-            JSON_THROW(type_error::create(310, "cannot use swap() with " + std::string(type_name()), *this));
->>>>>>> origin/backend-mansi
         }
     }
 
     /// @brief exchanges the values
     /// @sa https://json.nlohmann.me/api/basic_json/swap/
-<<<<<<< HEAD
     void swap(string_t& other) // NOLINT(bugprone-exception-escape,cppcoreguidelines-noexcept-swap,performance-noexcept-swap)
-=======
-    void swap(string_t& other) // NOLINT(bugprone-exception-escape)
->>>>>>> origin/backend-mansi
     {
         // swap only works for strings
         if (JSON_HEDLEY_LIKELY(is_string()))
         {
-<<<<<<< HEAD
             using std::swap;
             swap(*(m_data.m_value.string), other);
         }
         else
         {
             JSON_THROW(type_error::create(310, detail::concat("cannot use swap(string_t&) with ", type_name()), this));
-=======
-            std::swap(*(m_value.string), other);
-        }
-        else
-        {
-            JSON_THROW(type_error::create(310, "cannot use swap() with " + std::string(type_name()), *this));
->>>>>>> origin/backend-mansi
         }
     }
 
     /// @brief exchanges the values
     /// @sa https://json.nlohmann.me/api/basic_json/swap/
-<<<<<<< HEAD
     void swap(binary_t& other) // NOLINT(bugprone-exception-escape,cppcoreguidelines-noexcept-swap,performance-noexcept-swap)
-=======
-    void swap(binary_t& other) // NOLINT(bugprone-exception-escape)
->>>>>>> origin/backend-mansi
     {
         // swap only works for strings
         if (JSON_HEDLEY_LIKELY(is_binary()))
         {
-<<<<<<< HEAD
             using std::swap;
             swap(*(m_data.m_value.binary), other);
         }
         else
         {
             JSON_THROW(type_error::create(310, detail::concat("cannot use swap(binary_t&) with ", type_name()), this));
-=======
-            std::swap(*(m_value.binary), other);
-        }
-        else
-        {
-            JSON_THROW(type_error::create(310, "cannot use swap() with " + std::string(type_name()), *this));
->>>>>>> origin/backend-mansi
         }
     }
 
@@ -29152,29 +23599,17 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         // swap only works for strings
         if (JSON_HEDLEY_LIKELY(is_binary()))
         {
-<<<<<<< HEAD
             using std::swap;
             swap(*(m_data.m_value.binary), other);
         }
         else
         {
             JSON_THROW(type_error::create(310, detail::concat("cannot use swap(binary_t::container_type&) with ", type_name()), this));
-=======
-            std::swap(*(m_value.binary), other);
-        }
-        else
-        {
-            JSON_THROW(type_error::create(310, "cannot use swap() with " + std::string(type_name()), *this));
->>>>>>> origin/backend-mansi
         }
     }
 
     /// @}
 
-<<<<<<< HEAD
-=======
-  public:
->>>>>>> origin/backend-mansi
     //////////////////////////////////////////
     // lexicographical comparison operators //
     //////////////////////////////////////////
@@ -29182,7 +23617,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     /// @name lexicographical comparison operators
     /// @{
 
-<<<<<<< HEAD
     // note parentheses around operands are necessary; see
     // https://github.com/nlohmann/json/issues/1530
 #define JSON_IMPLEMENT_OPERATOR(op, null_result, unordered_result, default_result)                       \
@@ -29389,8 +23823,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     }
 #endif
 #else
-=======
->>>>>>> origin/backend-mansi
     /// @brief comparison: equal
     /// @sa https://json.nlohmann.me/api/basic_json/operator_eq/
     friend bool operator==(const_reference lhs, const_reference rhs) noexcept
@@ -29399,75 +23831,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wfloat-equal"
 #endif
-<<<<<<< HEAD
         JSON_IMPLEMENT_OPERATOR( ==, true, false, false)
-=======
-        const auto lhs_type = lhs.type();
-        const auto rhs_type = rhs.type();
-
-        if (lhs_type == rhs_type)
-        {
-            switch (lhs_type)
-            {
-                case value_t::array:
-                    return *lhs.m_value.array == *rhs.m_value.array;
-
-                case value_t::object:
-                    return *lhs.m_value.object == *rhs.m_value.object;
-
-                case value_t::null:
-                    return true;
-
-                case value_t::string:
-                    return *lhs.m_value.string == *rhs.m_value.string;
-
-                case value_t::boolean:
-                    return lhs.m_value.boolean == rhs.m_value.boolean;
-
-                case value_t::number_integer:
-                    return lhs.m_value.number_integer == rhs.m_value.number_integer;
-
-                case value_t::number_unsigned:
-                    return lhs.m_value.number_unsigned == rhs.m_value.number_unsigned;
-
-                case value_t::number_float:
-                    return lhs.m_value.number_float == rhs.m_value.number_float;
-
-                case value_t::binary:
-                    return *lhs.m_value.binary == *rhs.m_value.binary;
-
-                case value_t::discarded:
-                default:
-                    return false;
-            }
-        }
-        else if (lhs_type == value_t::number_integer && rhs_type == value_t::number_float)
-        {
-            return static_cast<number_float_t>(lhs.m_value.number_integer) == rhs.m_value.number_float;
-        }
-        else if (lhs_type == value_t::number_float && rhs_type == value_t::number_integer)
-        {
-            return lhs.m_value.number_float == static_cast<number_float_t>(rhs.m_value.number_integer);
-        }
-        else if (lhs_type == value_t::number_unsigned && rhs_type == value_t::number_float)
-        {
-            return static_cast<number_float_t>(lhs.m_value.number_unsigned) == rhs.m_value.number_float;
-        }
-        else if (lhs_type == value_t::number_float && rhs_type == value_t::number_unsigned)
-        {
-            return lhs.m_value.number_float == static_cast<number_float_t>(rhs.m_value.number_unsigned);
-        }
-        else if (lhs_type == value_t::number_unsigned && rhs_type == value_t::number_integer)
-        {
-            return static_cast<number_integer_t>(lhs.m_value.number_unsigned) == rhs.m_value.number_integer;
-        }
-        else if (lhs_type == value_t::number_integer && rhs_type == value_t::number_unsigned)
-        {
-            return lhs.m_value.number_integer == static_cast<number_integer_t>(rhs.m_value.number_unsigned);
-        }
-
-        return false;
->>>>>>> origin/backend-mansi
 #ifdef __GNUC__
 #pragma GCC diagnostic pop
 #endif
@@ -29495,13 +23859,10 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     /// @sa https://json.nlohmann.me/api/basic_json/operator_ne/
     friend bool operator!=(const_reference lhs, const_reference rhs) noexcept
     {
-<<<<<<< HEAD
         if (compares_unordered(lhs, rhs, true))
         {
             return false;
         }
-=======
->>>>>>> origin/backend-mansi
         return !(lhs == rhs);
     }
 
@@ -29527,83 +23888,10 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     /// @sa https://json.nlohmann.me/api/basic_json/operator_lt/
     friend bool operator<(const_reference lhs, const_reference rhs) noexcept
     {
-<<<<<<< HEAD
         // default_result is used if we cannot compare values. In that case,
         // we compare types. Note we have to call the operator explicitly,
         // because MSVC has problems otherwise.
         JSON_IMPLEMENT_OPERATOR( <, false, false, operator<(lhs_type, rhs_type))
-=======
-        const auto lhs_type = lhs.type();
-        const auto rhs_type = rhs.type();
-
-        if (lhs_type == rhs_type)
-        {
-            switch (lhs_type)
-            {
-                case value_t::array:
-                    // note parentheses are necessary, see
-                    // https://github.com/nlohmann/json/issues/1530
-                    return (*lhs.m_value.array) < (*rhs.m_value.array);
-
-                case value_t::object:
-                    return (*lhs.m_value.object) < (*rhs.m_value.object);
-
-                case value_t::null:
-                    return false;
-
-                case value_t::string:
-                    return (*lhs.m_value.string) < (*rhs.m_value.string);
-
-                case value_t::boolean:
-                    return (lhs.m_value.boolean) < (rhs.m_value.boolean);
-
-                case value_t::number_integer:
-                    return (lhs.m_value.number_integer) < (rhs.m_value.number_integer);
-
-                case value_t::number_unsigned:
-                    return (lhs.m_value.number_unsigned) < (rhs.m_value.number_unsigned);
-
-                case value_t::number_float:
-                    return (lhs.m_value.number_float) < (rhs.m_value.number_float);
-
-                case value_t::binary:
-                    return (*lhs.m_value.binary) < (*rhs.m_value.binary);
-
-                case value_t::discarded:
-                default:
-                    return false;
-            }
-        }
-        else if (lhs_type == value_t::number_integer && rhs_type == value_t::number_float)
-        {
-            return static_cast<number_float_t>(lhs.m_value.number_integer) < rhs.m_value.number_float;
-        }
-        else if (lhs_type == value_t::number_float && rhs_type == value_t::number_integer)
-        {
-            return lhs.m_value.number_float < static_cast<number_float_t>(rhs.m_value.number_integer);
-        }
-        else if (lhs_type == value_t::number_unsigned && rhs_type == value_t::number_float)
-        {
-            return static_cast<number_float_t>(lhs.m_value.number_unsigned) < rhs.m_value.number_float;
-        }
-        else if (lhs_type == value_t::number_float && rhs_type == value_t::number_unsigned)
-        {
-            return lhs.m_value.number_float < static_cast<number_float_t>(rhs.m_value.number_unsigned);
-        }
-        else if (lhs_type == value_t::number_integer && rhs_type == value_t::number_unsigned)
-        {
-            return lhs.m_value.number_integer < static_cast<number_integer_t>(rhs.m_value.number_unsigned);
-        }
-        else if (lhs_type == value_t::number_unsigned && rhs_type == value_t::number_integer)
-        {
-            return static_cast<number_integer_t>(lhs.m_value.number_unsigned) < rhs.m_value.number_integer;
-        }
-
-        // We only reach this line if we cannot compare values. In that case,
-        // we compare types. Note we have to call the operator explicitly,
-        // because MSVC has problems otherwise.
-        return operator<(lhs_type, rhs_type);
->>>>>>> origin/backend-mansi
     }
 
     /// @brief comparison: less than
@@ -29628,13 +23916,10 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     /// @sa https://json.nlohmann.me/api/basic_json/operator_le/
     friend bool operator<=(const_reference lhs, const_reference rhs) noexcept
     {
-<<<<<<< HEAD
         if (compares_unordered(lhs, rhs, true))
         {
             return false;
         }
-=======
->>>>>>> origin/backend-mansi
         return !(rhs < lhs);
     }
 
@@ -29660,14 +23945,11 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     /// @sa https://json.nlohmann.me/api/basic_json/operator_gt/
     friend bool operator>(const_reference lhs, const_reference rhs) noexcept
     {
-<<<<<<< HEAD
         // double inverse
         if (compares_unordered(lhs, rhs))
         {
             return false;
         }
-=======
->>>>>>> origin/backend-mansi
         return !(lhs <= rhs);
     }
 
@@ -29693,13 +23975,10 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     /// @sa https://json.nlohmann.me/api/basic_json/operator_ge/
     friend bool operator>=(const_reference lhs, const_reference rhs) noexcept
     {
-<<<<<<< HEAD
         if (compares_unordered(lhs, rhs, true))
         {
             return false;
         }
-=======
->>>>>>> origin/backend-mansi
         return !(lhs < rhs);
     }
 
@@ -29720,12 +23999,9 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     {
         return basic_json(lhs) >= rhs;
     }
-<<<<<<< HEAD
 #endif
 
 #undef JSON_IMPLEMENT_OPERATOR
-=======
->>>>>>> origin/backend-mansi
 
     /// @}
 
@@ -29767,10 +24043,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
 #endif  // JSON_NO_IO
     /// @}
 
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/backend-mansi
     /////////////////////
     // deserialization //
     /////////////////////
@@ -29783,20 +24055,12 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     template<typename InputType>
     JSON_HEDLEY_WARN_UNUSED_RESULT
     static basic_json parse(InputType&& i,
-<<<<<<< HEAD
                             parser_callback_t cb = nullptr,
-=======
-                            const parser_callback_t cb = nullptr,
->>>>>>> origin/backend-mansi
                             const bool allow_exceptions = true,
                             const bool ignore_comments = false)
     {
         basic_json result;
-<<<<<<< HEAD
         parser(detail::input_adapter(std::forward<InputType>(i)), std::move(cb), allow_exceptions, ignore_comments).parse(true, result); // cppcheck-suppress[accessMoved,accessForwarded]
-=======
-        parser(detail::input_adapter(std::forward<InputType>(i)), cb, allow_exceptions, ignore_comments).parse(true, result);
->>>>>>> origin/backend-mansi
         return result;
     }
 
@@ -29806,40 +24070,24 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     JSON_HEDLEY_WARN_UNUSED_RESULT
     static basic_json parse(IteratorType first,
                             IteratorType last,
-<<<<<<< HEAD
                             parser_callback_t cb = nullptr,
-=======
-                            const parser_callback_t cb = nullptr,
->>>>>>> origin/backend-mansi
                             const bool allow_exceptions = true,
                             const bool ignore_comments = false)
     {
         basic_json result;
-<<<<<<< HEAD
         parser(detail::input_adapter(std::move(first), std::move(last)), std::move(cb), allow_exceptions, ignore_comments).parse(true, result); // cppcheck-suppress[accessMoved]
-=======
-        parser(detail::input_adapter(std::move(first), std::move(last)), cb, allow_exceptions, ignore_comments).parse(true, result);
->>>>>>> origin/backend-mansi
         return result;
     }
 
     JSON_HEDLEY_WARN_UNUSED_RESULT
     JSON_HEDLEY_DEPRECATED_FOR(3.8.0, parse(ptr, ptr + len))
     static basic_json parse(detail::span_input_adapter&& i,
-<<<<<<< HEAD
                             parser_callback_t cb = nullptr,
-=======
-                            const parser_callback_t cb = nullptr,
->>>>>>> origin/backend-mansi
                             const bool allow_exceptions = true,
                             const bool ignore_comments = false)
     {
         basic_json result;
-<<<<<<< HEAD
         parser(i.get(), std::move(cb), allow_exceptions, ignore_comments).parse(true, result); // cppcheck-suppress[accessMoved]
-=======
-        parser(i.get(), cb, allow_exceptions, ignore_comments).parse(true, result);
->>>>>>> origin/backend-mansi
         return result;
     }
 
@@ -29881,11 +24129,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         auto ia = detail::input_adapter(std::forward<InputType>(i));
         return format == input_format_t::json
                ? parser(std::move(ia), nullptr, true, ignore_comments).sax_parse(sax, strict)
-<<<<<<< HEAD
                : detail::binary_reader<basic_json, decltype(ia), SAX>(std::move(ia), format).sax_parse(format, sax, strict);
-=======
-               : detail::binary_reader<basic_json, decltype(ia), SAX>(std::move(ia)).sax_parse(format, sax, strict);
->>>>>>> origin/backend-mansi
     }
 
     /// @brief generate SAX events
@@ -29900,11 +24144,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         auto ia = detail::input_adapter(std::move(first), std::move(last));
         return format == input_format_t::json
                ? parser(std::move(ia), nullptr, true, ignore_comments).sax_parse(sax, strict)
-<<<<<<< HEAD
                : detail::binary_reader<basic_json, decltype(ia), SAX>(std::move(ia), format).sax_parse(format, sax, strict);
-=======
-               : detail::binary_reader<basic_json, decltype(ia), SAX>(std::move(ia)).sax_parse(format, sax, strict);
->>>>>>> origin/backend-mansi
     }
 
     /// @brief generate SAX events
@@ -29925,11 +24165,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                // NOLINTNEXTLINE(hicpp-move-const-arg,performance-move-const-arg)
                ? parser(std::move(ia), nullptr, true, ignore_comments).sax_parse(sax, strict)
                // NOLINTNEXTLINE(hicpp-move-const-arg,performance-move-const-arg)
-<<<<<<< HEAD
                : detail::binary_reader<basic_json, decltype(ia), SAX>(std::move(ia), format).sax_parse(format, sax, strict);
-=======
-               : detail::binary_reader<basic_json, decltype(ia), SAX>(std::move(ia)).sax_parse(format, sax, strict);
->>>>>>> origin/backend-mansi
     }
 #ifndef JSON_NO_IO
     /// @brief deserialize from stream
@@ -29963,11 +24199,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     JSON_HEDLEY_RETURNS_NON_NULL
     const char* type_name() const noexcept
     {
-<<<<<<< HEAD
         switch (m_data.m_type)
-=======
-        switch (m_type)
->>>>>>> origin/backend-mansi
         {
             case value_t::null:
                 return "null";
@@ -29991,16 +24223,11 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         }
     }
 
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/backend-mansi
   JSON_PRIVATE_UNLESS_TESTED:
     //////////////////////
     // member variables //
     //////////////////////
 
-<<<<<<< HEAD
     struct data
     {
         /// the type of the current element
@@ -30033,20 +24260,12 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     };
 
     data m_data = {};
-=======
-    /// the type of the current element
-    value_t m_type = value_t::null;
-
-    /// the value of the current element
-    json_value m_value = {};
->>>>>>> origin/backend-mansi
 
 #if JSON_DIAGNOSTICS
     /// a pointer to a parent value (for debugging purposes)
     basic_json* m_parent = nullptr;
 #endif
 
-<<<<<<< HEAD
 #if JSON_DIAGNOSTIC_POSITIONS
     /// the start position of the value
     std::size_t start_position = std::string::npos;
@@ -30064,8 +24283,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     }
 #endif
 
-=======
->>>>>>> origin/backend-mansi
     //////////////////////////////////////////
     // binary serialization/deserialization //
     //////////////////////////////////////////
@@ -30147,7 +24364,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         binary_writer<char>(o).write_ubjson(j, use_size, use_type);
     }
 
-<<<<<<< HEAD
     /// @brief create a BJData serialization of a given JSON value
     /// @sa https://json.nlohmann.me/api/basic_json/to_bjdata/
     static std::vector<std::uint8_t> to_bjdata(const basic_json& j,
@@ -30178,8 +24394,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         binary_writer<char>(o).write_ubjson(j, use_size, use_type, true, true, version);
     }
 
-=======
->>>>>>> origin/backend-mansi
     /// @brief create a BSON serialization of a given JSON value
     /// @sa https://json.nlohmann.me/api/basic_json/to_bson/
     static std::vector<std::uint8_t> to_bson(const basic_json& j)
@@ -30213,15 +24427,9 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                                 const cbor_tag_handler_t tag_handler = cbor_tag_handler_t::error)
     {
         basic_json result;
-<<<<<<< HEAD
         auto ia = detail::input_adapter(std::forward<InputType>(i));
         detail::json_sax_dom_parser<basic_json, decltype(ia)> sdp(result, allow_exceptions);
         const bool res = binary_reader<decltype(ia)>(std::move(ia), input_format_t::cbor).sax_parse(input_format_t::cbor, &sdp, strict, tag_handler); // cppcheck-suppress[accessMoved]
-=======
-        detail::json_sax_dom_parser<basic_json> sdp(result, allow_exceptions);
-        auto ia = detail::input_adapter(std::forward<InputType>(i));
-        const bool res = binary_reader<decltype(ia)>(std::move(ia)).sax_parse(input_format_t::cbor, &sdp, strict, tag_handler);
->>>>>>> origin/backend-mansi
         return res ? result : basic_json(value_t::discarded);
     }
 
@@ -30235,15 +24443,9 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                                 const cbor_tag_handler_t tag_handler = cbor_tag_handler_t::error)
     {
         basic_json result;
-<<<<<<< HEAD
         auto ia = detail::input_adapter(std::move(first), std::move(last));
         detail::json_sax_dom_parser<basic_json, decltype(ia)> sdp(result, allow_exceptions);
         const bool res = binary_reader<decltype(ia)>(std::move(ia), input_format_t::cbor).sax_parse(input_format_t::cbor, &sdp, strict, tag_handler); // cppcheck-suppress[accessMoved]
-=======
-        detail::json_sax_dom_parser<basic_json> sdp(result, allow_exceptions);
-        auto ia = detail::input_adapter(std::move(first), std::move(last));
-        const bool res = binary_reader<decltype(ia)>(std::move(ia)).sax_parse(input_format_t::cbor, &sdp, strict, tag_handler);
->>>>>>> origin/backend-mansi
         return res ? result : basic_json(value_t::discarded);
     }
 
@@ -30258,10 +24460,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         return from_cbor(ptr, ptr + len, strict, allow_exceptions, tag_handler);
     }
 
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/backend-mansi
     JSON_HEDLEY_WARN_UNUSED_RESULT
     JSON_HEDLEY_DEPRECATED_FOR(3.8.0, from_cbor(ptr, ptr + len))
     static basic_json from_cbor(detail::span_input_adapter&& i,
@@ -30270,17 +24468,10 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                                 const cbor_tag_handler_t tag_handler = cbor_tag_handler_t::error)
     {
         basic_json result;
-<<<<<<< HEAD
         auto ia = i.get();
         detail::json_sax_dom_parser<basic_json, decltype(ia)> sdp(result, allow_exceptions);
         // NOLINTNEXTLINE(hicpp-move-const-arg,performance-move-const-arg)
         const bool res = binary_reader<decltype(ia)>(std::move(ia), input_format_t::cbor).sax_parse(input_format_t::cbor, &sdp, strict, tag_handler); // cppcheck-suppress[accessMoved]
-=======
-        detail::json_sax_dom_parser<basic_json> sdp(result, allow_exceptions);
-        auto ia = i.get();
-        // NOLINTNEXTLINE(hicpp-move-const-arg,performance-move-const-arg)
-        const bool res = binary_reader<decltype(ia)>(std::move(ia)).sax_parse(input_format_t::cbor, &sdp, strict, tag_handler);
->>>>>>> origin/backend-mansi
         return res ? result : basic_json(value_t::discarded);
     }
 
@@ -30293,15 +24484,9 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                                    const bool allow_exceptions = true)
     {
         basic_json result;
-<<<<<<< HEAD
         auto ia = detail::input_adapter(std::forward<InputType>(i));
         detail::json_sax_dom_parser<basic_json, decltype(ia)> sdp(result, allow_exceptions);
         const bool res = binary_reader<decltype(ia)>(std::move(ia), input_format_t::msgpack).sax_parse(input_format_t::msgpack, &sdp, strict); // cppcheck-suppress[accessMoved]
-=======
-        detail::json_sax_dom_parser<basic_json> sdp(result, allow_exceptions);
-        auto ia = detail::input_adapter(std::forward<InputType>(i));
-        const bool res = binary_reader<decltype(ia)>(std::move(ia)).sax_parse(input_format_t::msgpack, &sdp, strict);
->>>>>>> origin/backend-mansi
         return res ? result : basic_json(value_t::discarded);
     }
 
@@ -30314,15 +24499,9 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                                    const bool allow_exceptions = true)
     {
         basic_json result;
-<<<<<<< HEAD
         auto ia = detail::input_adapter(std::move(first), std::move(last));
         detail::json_sax_dom_parser<basic_json, decltype(ia)> sdp(result, allow_exceptions);
         const bool res = binary_reader<decltype(ia)>(std::move(ia), input_format_t::msgpack).sax_parse(input_format_t::msgpack, &sdp, strict); // cppcheck-suppress[accessMoved]
-=======
-        detail::json_sax_dom_parser<basic_json> sdp(result, allow_exceptions);
-        auto ia = detail::input_adapter(std::move(first), std::move(last));
-        const bool res = binary_reader<decltype(ia)>(std::move(ia)).sax_parse(input_format_t::msgpack, &sdp, strict);
->>>>>>> origin/backend-mansi
         return res ? result : basic_json(value_t::discarded);
     }
 
@@ -30343,17 +24522,10 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                                    const bool allow_exceptions = true)
     {
         basic_json result;
-<<<<<<< HEAD
         auto ia = i.get();
         detail::json_sax_dom_parser<basic_json, decltype(ia)> sdp(result, allow_exceptions);
         // NOLINTNEXTLINE(hicpp-move-const-arg,performance-move-const-arg)
         const bool res = binary_reader<decltype(ia)>(std::move(ia), input_format_t::msgpack).sax_parse(input_format_t::msgpack, &sdp, strict); // cppcheck-suppress[accessMoved]
-=======
-        detail::json_sax_dom_parser<basic_json> sdp(result, allow_exceptions);
-        auto ia = i.get();
-        // NOLINTNEXTLINE(hicpp-move-const-arg,performance-move-const-arg)
-        const bool res = binary_reader<decltype(ia)>(std::move(ia)).sax_parse(input_format_t::msgpack, &sdp, strict);
->>>>>>> origin/backend-mansi
         return res ? result : basic_json(value_t::discarded);
     }
 
@@ -30366,15 +24538,9 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                                   const bool allow_exceptions = true)
     {
         basic_json result;
-<<<<<<< HEAD
         auto ia = detail::input_adapter(std::forward<InputType>(i));
         detail::json_sax_dom_parser<basic_json, decltype(ia)> sdp(result, allow_exceptions);
         const bool res = binary_reader<decltype(ia)>(std::move(ia), input_format_t::ubjson).sax_parse(input_format_t::ubjson, &sdp, strict); // cppcheck-suppress[accessMoved]
-=======
-        detail::json_sax_dom_parser<basic_json> sdp(result, allow_exceptions);
-        auto ia = detail::input_adapter(std::forward<InputType>(i));
-        const bool res = binary_reader<decltype(ia)>(std::move(ia)).sax_parse(input_format_t::ubjson, &sdp, strict);
->>>>>>> origin/backend-mansi
         return res ? result : basic_json(value_t::discarded);
     }
 
@@ -30387,15 +24553,9 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                                   const bool allow_exceptions = true)
     {
         basic_json result;
-<<<<<<< HEAD
         auto ia = detail::input_adapter(std::move(first), std::move(last));
         detail::json_sax_dom_parser<basic_json, decltype(ia)> sdp(result, allow_exceptions);
         const bool res = binary_reader<decltype(ia)>(std::move(ia), input_format_t::ubjson).sax_parse(input_format_t::ubjson, &sdp, strict); // cppcheck-suppress[accessMoved]
-=======
-        detail::json_sax_dom_parser<basic_json> sdp(result, allow_exceptions);
-        auto ia = detail::input_adapter(std::move(first), std::move(last));
-        const bool res = binary_reader<decltype(ia)>(std::move(ia)).sax_parse(input_format_t::ubjson, &sdp, strict);
->>>>>>> origin/backend-mansi
         return res ? result : basic_json(value_t::discarded);
     }
 
@@ -30416,7 +24576,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                                   const bool allow_exceptions = true)
     {
         basic_json result;
-<<<<<<< HEAD
         auto ia = i.get();
         detail::json_sax_dom_parser<basic_json, decltype(ia)> sdp(result, allow_exceptions);
         // NOLINTNEXTLINE(hicpp-move-const-arg,performance-move-const-arg)
@@ -30451,12 +24610,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         auto ia = detail::input_adapter(std::move(first), std::move(last));
         detail::json_sax_dom_parser<basic_json, decltype(ia)> sdp(result, allow_exceptions);
         const bool res = binary_reader<decltype(ia)>(std::move(ia), input_format_t::bjdata).sax_parse(input_format_t::bjdata, &sdp, strict); // cppcheck-suppress[accessMoved]
-=======
-        detail::json_sax_dom_parser<basic_json> sdp(result, allow_exceptions);
-        auto ia = i.get();
-        // NOLINTNEXTLINE(hicpp-move-const-arg,performance-move-const-arg)
-        const bool res = binary_reader<decltype(ia)>(std::move(ia)).sax_parse(input_format_t::ubjson, &sdp, strict);
->>>>>>> origin/backend-mansi
         return res ? result : basic_json(value_t::discarded);
     }
 
@@ -30469,15 +24622,9 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                                 const bool allow_exceptions = true)
     {
         basic_json result;
-<<<<<<< HEAD
         auto ia = detail::input_adapter(std::forward<InputType>(i));
         detail::json_sax_dom_parser<basic_json, decltype(ia)> sdp(result, allow_exceptions);
         const bool res = binary_reader<decltype(ia)>(std::move(ia), input_format_t::bson).sax_parse(input_format_t::bson, &sdp, strict); // cppcheck-suppress[accessMoved]
-=======
-        detail::json_sax_dom_parser<basic_json> sdp(result, allow_exceptions);
-        auto ia = detail::input_adapter(std::forward<InputType>(i));
-        const bool res = binary_reader<decltype(ia)>(std::move(ia)).sax_parse(input_format_t::bson, &sdp, strict);
->>>>>>> origin/backend-mansi
         return res ? result : basic_json(value_t::discarded);
     }
 
@@ -30490,15 +24637,9 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                                 const bool allow_exceptions = true)
     {
         basic_json result;
-<<<<<<< HEAD
         auto ia = detail::input_adapter(std::move(first), std::move(last));
         detail::json_sax_dom_parser<basic_json, decltype(ia)> sdp(result, allow_exceptions);
         const bool res = binary_reader<decltype(ia)>(std::move(ia), input_format_t::bson).sax_parse(input_format_t::bson, &sdp, strict); // cppcheck-suppress[accessMoved]
-=======
-        detail::json_sax_dom_parser<basic_json> sdp(result, allow_exceptions);
-        auto ia = detail::input_adapter(std::move(first), std::move(last));
-        const bool res = binary_reader<decltype(ia)>(std::move(ia)).sax_parse(input_format_t::bson, &sdp, strict);
->>>>>>> origin/backend-mansi
         return res ? result : basic_json(value_t::discarded);
     }
 
@@ -30519,17 +24660,10 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                                 const bool allow_exceptions = true)
     {
         basic_json result;
-<<<<<<< HEAD
         auto ia = i.get();
         detail::json_sax_dom_parser<basic_json, decltype(ia)> sdp(result, allow_exceptions);
         // NOLINTNEXTLINE(hicpp-move-const-arg,performance-move-const-arg)
         const bool res = binary_reader<decltype(ia)>(std::move(ia), input_format_t::bson).sax_parse(input_format_t::bson, &sdp, strict); // cppcheck-suppress[accessMoved]
-=======
-        detail::json_sax_dom_parser<basic_json> sdp(result, allow_exceptions);
-        auto ia = i.get();
-        // NOLINTNEXTLINE(hicpp-move-const-arg,performance-move-const-arg)
-        const bool res = binary_reader<decltype(ia)>(std::move(ia)).sax_parse(input_format_t::bson, &sdp, strict);
->>>>>>> origin/backend-mansi
         return res ? result : basic_json(value_t::discarded);
     }
     /// @}
@@ -30548,7 +24682,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         return ptr.get_unchecked(this);
     }
 
-<<<<<<< HEAD
     template<typename BasicJsonType, detail::enable_if_t<detail::is_basic_json<BasicJsonType>::value, int> = 0>
     JSON_HEDLEY_DEPRECATED_FOR(3.11.0, basic_json::json_pointer or nlohmann::json_pointer<basic_json::string_t>) // NOLINT(readability/alt_tokens)
     reference operator[](const ::nlohmann::json_pointer<BasicJsonType>& ptr)
@@ -30556,8 +24689,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         return ptr.get_unchecked(this);
     }
 
-=======
->>>>>>> origin/backend-mansi
     /// @brief access specified element via JSON Pointer
     /// @sa https://json.nlohmann.me/api/basic_json/operator%5B%5D/
     const_reference operator[](const json_pointer& ptr) const
@@ -30565,7 +24696,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         return ptr.get_unchecked(this);
     }
 
-<<<<<<< HEAD
     template<typename BasicJsonType, detail::enable_if_t<detail::is_basic_json<BasicJsonType>::value, int> = 0>
     JSON_HEDLEY_DEPRECATED_FOR(3.11.0, basic_json::json_pointer or nlohmann::json_pointer<basic_json::string_t>) // NOLINT(readability/alt_tokens)
     const_reference operator[](const ::nlohmann::json_pointer<BasicJsonType>& ptr) const
@@ -30573,8 +24703,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         return ptr.get_unchecked(this);
     }
 
-=======
->>>>>>> origin/backend-mansi
     /// @brief access specified element via JSON Pointer
     /// @sa https://json.nlohmann.me/api/basic_json/at/
     reference at(const json_pointer& ptr)
@@ -30582,7 +24710,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         return ptr.get_checked(this);
     }
 
-<<<<<<< HEAD
     template<typename BasicJsonType, detail::enable_if_t<detail::is_basic_json<BasicJsonType>::value, int> = 0>
     JSON_HEDLEY_DEPRECATED_FOR(3.11.0, basic_json::json_pointer or nlohmann::json_pointer<basic_json::string_t>) // NOLINT(readability/alt_tokens)
     reference at(const ::nlohmann::json_pointer<BasicJsonType>& ptr)
@@ -30590,8 +24717,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         return ptr.get_checked(this);
     }
 
-=======
->>>>>>> origin/backend-mansi
     /// @brief access specified element via JSON Pointer
     /// @sa https://json.nlohmann.me/api/basic_json/at/
     const_reference at(const json_pointer& ptr) const
@@ -30599,7 +24724,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         return ptr.get_checked(this);
     }
 
-<<<<<<< HEAD
     template<typename BasicJsonType, detail::enable_if_t<detail::is_basic_json<BasicJsonType>::value, int> = 0>
     JSON_HEDLEY_DEPRECATED_FOR(3.11.0, basic_json::json_pointer or nlohmann::json_pointer<basic_json::string_t>) // NOLINT(readability/alt_tokens)
     const_reference at(const ::nlohmann::json_pointer<BasicJsonType>& ptr) const
@@ -30607,8 +24731,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         return ptr.get_checked(this);
     }
 
-=======
->>>>>>> origin/backend-mansi
     /// @brief return flattened JSON value
     /// @sa https://json.nlohmann.me/api/basic_json/flatten/
     basic_json flatten() const
@@ -30634,7 +24756,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     /// @name JSON Patch functions
     /// @{
 
-<<<<<<< HEAD
     /// @brief applies a JSON patch in-place without copying the object
     /// @sa https://json.nlohmann.me/api/basic_json/patch/
     void patch_inplace(const basic_json& json_patch)
@@ -30644,19 +24765,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         enum class patch_operations {add, remove, replace, move, copy, test, invalid};
 
         const auto get_op = [](const string_t& op)
-=======
-    /// @brief applies a JSON patch
-    /// @sa https://json.nlohmann.me/api/basic_json/patch/
-    basic_json patch(const basic_json& json_patch) const
-    {
-        // make a working copy to apply the patch to
-        basic_json result = *this;
-
-        // the valid JSON Patch operations
-        enum class patch_operations {add, remove, replace, move, copy, test, invalid};
-
-        const auto get_op = [](const std::string & op)
->>>>>>> origin/backend-mansi
         {
             if (op == "add")
             {
@@ -30687,11 +24795,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         };
 
         // wrapper for "add" operation; add value at ptr
-<<<<<<< HEAD
         const auto operation_add = [&result](json_pointer & ptr, const basic_json & val)
-=======
-        const auto operation_add = [&result](json_pointer & ptr, basic_json val)
->>>>>>> origin/backend-mansi
         {
             // adding to the root of the target document means replacing it
             if (ptr.empty())
@@ -30701,11 +24805,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
             }
 
             // make sure the top element of the pointer exists
-<<<<<<< HEAD
             json_pointer const top_pointer = ptr.top();
-=======
-            json_pointer top_pointer = ptr.top();
->>>>>>> origin/backend-mansi
             if (top_pointer != ptr)
             {
                 result.at(top_pointer);
@@ -30714,16 +24814,10 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
             // get reference to parent of JSON pointer ptr
             const auto last_path = ptr.back();
             ptr.pop_back();
-<<<<<<< HEAD
             // parent must exist when performing patch add per RFC6902 specs
             basic_json& parent = result.at(ptr);
 
             switch (parent.m_data.m_type)
-=======
-            basic_json& parent = result[ptr];
-
-            switch (parent.m_type)
->>>>>>> origin/backend-mansi
             {
                 case value_t::null:
                 case value_t::object:
@@ -30742,19 +24836,11 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                     }
                     else
                     {
-<<<<<<< HEAD
                         const auto idx = json_pointer::template array_index<basic_json_t>(last_path);
                         if (JSON_HEDLEY_UNLIKELY(idx > parent.size()))
                         {
                             // avoid undefined behavior
                             JSON_THROW(out_of_range::create(401, detail::concat("array index ", std::to_string(idx), " is out of range"), &parent));
-=======
-                        const auto idx = json_pointer::array_index(last_path);
-                        if (JSON_HEDLEY_UNLIKELY(idx > parent.size()))
-                        {
-                            // avoid undefined behavior
-                            JSON_THROW(out_of_range::create(401, "array index " + std::to_string(idx) + " is out of range", parent));
->>>>>>> origin/backend-mansi
                         }
 
                         // default case: insert add offset
@@ -30777,11 +24863,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         };
 
         // wrapper for "remove" operation; remove value at ptr
-<<<<<<< HEAD
         const auto operation_remove = [this, & result](json_pointer & ptr)
-=======
-        const auto operation_remove = [this, &result](json_pointer & ptr)
->>>>>>> origin/backend-mansi
         {
             // get reference to parent of JSON pointer ptr
             const auto last_path = ptr.back();
@@ -30799,39 +24881,26 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                 }
                 else
                 {
-<<<<<<< HEAD
                     JSON_THROW(out_of_range::create(403, detail::concat("key '", last_path, "' not found"), this));
-=======
-                    JSON_THROW(out_of_range::create(403, "key '" + last_path + "' not found", *this));
->>>>>>> origin/backend-mansi
                 }
             }
             else if (parent.is_array())
             {
                 // note erase performs range check
-<<<<<<< HEAD
                 parent.erase(json_pointer::template array_index<basic_json_t>(last_path));
-=======
-                parent.erase(json_pointer::array_index(last_path));
->>>>>>> origin/backend-mansi
             }
         };
 
         // type check: top level value must be an array
         if (JSON_HEDLEY_UNLIKELY(!json_patch.is_array()))
         {
-<<<<<<< HEAD
             JSON_THROW(parse_error::create(104, 0, "JSON patch must be an array of objects", &json_patch));
-=======
-            JSON_THROW(parse_error::create(104, 0, "JSON patch must be an array of objects", json_patch));
->>>>>>> origin/backend-mansi
         }
 
         // iterate and apply the operations
         for (const auto& val : json_patch)
         {
             // wrapper to get a value for an operation
-<<<<<<< HEAD
             const auto get_value = [&val](const string_t& op,
                                           const string_t& member,
                                           bool string_type) -> basic_json &
@@ -30847,34 +24916,13 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                 {
                     // NOLINTNEXTLINE(performance-inefficient-string-concatenation)
                     JSON_THROW(parse_error::create(105, 0, detail::concat(error_msg, " must have member '", member, "'"), &val));
-=======
-            const auto get_value = [&val](const std::string & op,
-                                          const std::string & member,
-                                          bool string_type) -> basic_json &
-            {
-                // find value
-                auto it = val.m_value.object->find(member);
-
-                // context-sensitive error message
-                const auto error_msg = (op == "op") ? "operation" : "operation '" + op + "'";
-
-                // check if desired value is present
-                if (JSON_HEDLEY_UNLIKELY(it == val.m_value.object->end()))
-                {
-                    // NOLINTNEXTLINE(performance-inefficient-string-concatenation)
-                    JSON_THROW(parse_error::create(105, 0, error_msg + " must have member '" + member + "'", val));
->>>>>>> origin/backend-mansi
                 }
 
                 // check if result is of type string
                 if (JSON_HEDLEY_UNLIKELY(string_type && !it->second.is_string()))
                 {
                     // NOLINTNEXTLINE(performance-inefficient-string-concatenation)
-<<<<<<< HEAD
                     JSON_THROW(parse_error::create(105, 0, detail::concat(error_msg, " must have string member '", member, "'"), &val));
-=======
-                    JSON_THROW(parse_error::create(105, 0, error_msg + " must have string member '" + member + "'", val));
->>>>>>> origin/backend-mansi
                 }
 
                 // no error: return value
@@ -30884,21 +24932,12 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
             // type check: every element of the array must be an object
             if (JSON_HEDLEY_UNLIKELY(!val.is_object()))
             {
-<<<<<<< HEAD
                 JSON_THROW(parse_error::create(104, 0, "JSON patch must be an array of objects", &val));
             }
 
             // collect mandatory members
             const auto op = get_value("op", "op", true).template get<string_t>();
             const auto path = get_value(op, "path", true).template get<string_t>();
-=======
-                JSON_THROW(parse_error::create(104, 0, "JSON patch must be an array of objects", val));
-            }
-
-            // collect mandatory members
-            const auto op = get_value("op", "op", true).template get<std::string>();
-            const auto path = get_value(op, "path", true).template get<std::string>();
->>>>>>> origin/backend-mansi
             json_pointer ptr(path);
 
             switch (get_op(op))
@@ -30924,19 +24963,11 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
 
                 case patch_operations::move:
                 {
-<<<<<<< HEAD
                     const auto from_path = get_value("move", "from", true).template get<string_t>();
                     json_pointer from_ptr(from_path);
 
                     // the "from" location must exist - use at()
                     basic_json const v = result.at(from_ptr);
-=======
-                    const auto from_path = get_value("move", "from", true).template get<std::string>();
-                    json_pointer from_ptr(from_path);
-
-                    // the "from" location must exist - use at()
-                    basic_json v = result.at(from_ptr);
->>>>>>> origin/backend-mansi
 
                     // The move operation is functionally identical to a
                     // "remove" operation on the "from" location, followed
@@ -30949,19 +24980,11 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
 
                 case patch_operations::copy:
                 {
-<<<<<<< HEAD
                     const auto from_path = get_value("copy", "from", true).template get<string_t>();
                     const json_pointer from_ptr(from_path);
 
                     // the "from" location must exist - use at()
                     basic_json const v = result.at(from_ptr);
-=======
-                    const auto from_path = get_value("copy", "from", true).template get<std::string>();
-                    const json_pointer from_ptr(from_path);
-
-                    // the "from" location must exist - use at()
-                    basic_json v = result.at(from_ptr);
->>>>>>> origin/backend-mansi
 
                     // The copy is functionally identical to an "add"
                     // operation at the target location using the value
@@ -30987,11 +25010,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                     // throw an exception if test fails
                     if (JSON_HEDLEY_UNLIKELY(!success))
                     {
-<<<<<<< HEAD
                         JSON_THROW(other_error::create(501, detail::concat("unsuccessful: ", val.dump()), &val));
-=======
-                        JSON_THROW(other_error::create(501, "unsuccessful: " + val.dump(), val));
->>>>>>> origin/backend-mansi
                     }
 
                     break;
@@ -31002,7 +25021,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                 {
                     // op must be "add", "remove", "replace", "move", "copy", or
                     // "test"
-<<<<<<< HEAD
                     JSON_THROW(parse_error::create(105, 0, detail::concat("operation value '", op, "' is invalid"), &val));
                 }
             }
@@ -31015,13 +25033,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     {
         basic_json result = *this;
         result.patch_inplace(json_patch);
-=======
-                    JSON_THROW(parse_error::create(105, 0, "operation value '" + op + "' is invalid", val));
-                }
-            }
-        }
-
->>>>>>> origin/backend-mansi
         return result;
     }
 
@@ -31029,11 +25040,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     /// @sa https://json.nlohmann.me/api/basic_json/diff/
     JSON_HEDLEY_WARN_UNUSED_RESULT
     static basic_json diff(const basic_json& source, const basic_json& target,
-<<<<<<< HEAD
                            const string_t& path = "")
-=======
-                           const std::string& path = "")
->>>>>>> origin/backend-mansi
     {
         // the patch
         basic_json result(value_t::array);
@@ -31063,11 +25070,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                 while (i < source.size() && i < target.size())
                 {
                     // recursive call to compare array values at index i
-<<<<<<< HEAD
                     auto temp_diff = diff(source[i], target[i], detail::concat<string_t>(path, '/', detail::to_string<string_t>(i)));
-=======
-                    auto temp_diff = diff(source[i], target[i], path + "/" + std::to_string(i));
->>>>>>> origin/backend-mansi
                     result.insert(result.end(), temp_diff.begin(), temp_diff.end());
                     ++i;
                 }
@@ -31084,11 +25087,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                     result.insert(result.begin() + end_index, object(
                     {
                         {"op", "remove"},
-<<<<<<< HEAD
                         {"path", detail::concat<string_t>(path, '/', detail::to_string<string_t>(i))}
-=======
-                        {"path", path + "/" + std::to_string(i)}
->>>>>>> origin/backend-mansi
                     }));
                     ++i;
                 }
@@ -31099,11 +25098,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                     result.push_back(
                     {
                         {"op", "add"},
-<<<<<<< HEAD
                         {"path", detail::concat<string_t>(path, "/-")},
-=======
-                        {"path", path + "/-"},
->>>>>>> origin/backend-mansi
                         {"value", target[i]}
                     });
                     ++i;
@@ -31118,11 +25113,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                 for (auto it = source.cbegin(); it != source.cend(); ++it)
                 {
                     // escape the key name to be used in a JSON patch
-<<<<<<< HEAD
                     const auto path_key = detail::concat<string_t>(path, '/', detail::escape(it.key()));
-=======
-                    const auto path_key = path + "/" + detail::escape(it.key());
->>>>>>> origin/backend-mansi
 
                     if (target.find(it.key()) != target.end())
                     {
@@ -31146,11 +25137,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                     if (source.find(it.key()) == source.end())
                     {
                         // found a key that is not in this -> add it
-<<<<<<< HEAD
                         const auto path_key = detail::concat<string_t>(path, '/', detail::escape(it.key()));
-=======
-                        const auto path_key = path + "/" + detail::escape(it.key());
->>>>>>> origin/backend-mansi
                         result.push_back(
                         {
                             {"op", "add"}, {"path", path_key},
@@ -31183,10 +25170,6 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
 
         return result;
     }
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/backend-mansi
     /// @}
 
     ////////////////////////////////
@@ -31235,7 +25218,6 @@ std::string to_string(const NLOHMANN_BASIC_JSON_TPL& j)
     return j.dump();
 }
 
-<<<<<<< HEAD
 inline namespace literals
 {
 inline namespace json_literals
@@ -31268,9 +25250,6 @@ JSON_HEDLEY_NON_NULL(1)
 }  // namespace json_literals
 }  // namespace literals
 NLOHMANN_JSON_NAMESPACE_END
-=======
-} // namespace nlohmann
->>>>>>> origin/backend-mansi
 
 ///////////////////////
 // nonmember support //
@@ -31282,11 +25261,7 @@ namespace std // NOLINT(cert-dcl58-cpp)
 /// @brief hash value for JSON objects
 /// @sa https://json.nlohmann.me/api/basic_json/std_hash/
 NLOHMANN_BASIC_JSON_TPL_DECLARATION
-<<<<<<< HEAD
 struct hash<nlohmann::NLOHMANN_BASIC_JSON_TPL> // NOLINT(cert-dcl58-cpp)
-=======
-struct hash<nlohmann::NLOHMANN_BASIC_JSON_TPL>
->>>>>>> origin/backend-mansi
 {
     std::size_t operator()(const nlohmann::NLOHMANN_BASIC_JSON_TPL& j) const
     {
@@ -31302,7 +25277,6 @@ struct less< ::nlohmann::detail::value_t> // do not remove the space after '<', 
     @brief compare two value_t enum values
     @since version 3.0.0
     */
-<<<<<<< HEAD
     bool operator()(::nlohmann::detail::value_t lhs,
                     ::nlohmann::detail::value_t rhs) const noexcept
     {
@@ -31311,12 +25285,6 @@ struct less< ::nlohmann::detail::value_t> // do not remove the space after '<', 
 #else
         return ::nlohmann::detail::operator<(lhs, rhs);
 #endif
-=======
-    bool operator()(nlohmann::detail::value_t lhs,
-                    nlohmann::detail::value_t rhs) const noexcept
-    {
-        return nlohmann::detail::operator<(lhs, rhs);
->>>>>>> origin/backend-mansi
     }
 };
 
@@ -31326,13 +25294,8 @@ struct less< ::nlohmann::detail::value_t> // do not remove the space after '<', 
 /// @brief exchanges the values of two JSON objects
 /// @sa https://json.nlohmann.me/api/basic_json/std_swap/
 NLOHMANN_BASIC_JSON_TPL_DECLARATION
-<<<<<<< HEAD
 inline void swap(nlohmann::NLOHMANN_BASIC_JSON_TPL& j1, nlohmann::NLOHMANN_BASIC_JSON_TPL& j2) noexcept(  // NOLINT(readability-inconsistent-declaration-parameter-name, cert-dcl58-cpp)
     is_nothrow_move_constructible<nlohmann::NLOHMANN_BASIC_JSON_TPL>::value&&                          // NOLINT(misc-redundant-expression,cppcoreguidelines-noexcept-swap,performance-noexcept-swap)
-=======
-inline void swap(nlohmann::NLOHMANN_BASIC_JSON_TPL& j1, nlohmann::NLOHMANN_BASIC_JSON_TPL& j2) noexcept(  // NOLINT(readability-inconsistent-declaration-parameter-name)
-    is_nothrow_move_constructible<nlohmann::NLOHMANN_BASIC_JSON_TPL>::value&&                          // NOLINT(misc-redundant-expression)
->>>>>>> origin/backend-mansi
     is_nothrow_move_assignable<nlohmann::NLOHMANN_BASIC_JSON_TPL>::value)
 {
     j1.swap(j2);
@@ -31340,7 +25303,6 @@ inline void swap(nlohmann::NLOHMANN_BASIC_JSON_TPL& j1, nlohmann::NLOHMANN_BASIC
 
 #endif
 
-<<<<<<< HEAD
 }  // namespace std
 
 #if JSON_USE_GLOBAL_UDLS
@@ -31362,27 +25324,6 @@ inline void swap(nlohmann::NLOHMANN_BASIC_JSON_TPL& j1, nlohmann::NLOHMANN_BASIC
 // SPDX-FileCopyrightText: 2013 - 2025 Niels Lohmann <https://nlohmann.me>
 // SPDX-License-Identifier: MIT
 
-=======
-} // namespace std
-
-/// @brief user-defined string literal for JSON values
-/// @sa https://json.nlohmann.me/api/basic_json/operator_literal_json/
-JSON_HEDLEY_NON_NULL(1)
-inline nlohmann::json operator "" _json(const char* s, std::size_t n)
-{
-    return nlohmann::json::parse(s, s + n);
-}
-
-/// @brief user-defined string literal for JSON pointer
-/// @sa https://json.nlohmann.me/api/basic_json/operator_literal_json_pointer/
-JSON_HEDLEY_NON_NULL(1)
-inline nlohmann::json::json_pointer operator "" _json_pointer(const char* s, std::size_t n)
-{
-    return nlohmann::json::json_pointer(std::string(s, n));
-}
-
-// #include <nlohmann/detail/macro_unscope.hpp>
->>>>>>> origin/backend-mansi
 
 
 // restore clang diagnostic settings
@@ -31393,26 +25334,12 @@ inline nlohmann::json::json_pointer operator "" _json_pointer(const char* s, std
 // clean up
 #undef JSON_ASSERT
 #undef JSON_INTERNAL_CATCH
-<<<<<<< HEAD
 #undef JSON_THROW
 #undef JSON_PRIVATE_UNLESS_TESTED
-=======
-#undef JSON_CATCH
-#undef JSON_THROW
-#undef JSON_TRY
-#undef JSON_PRIVATE_UNLESS_TESTED
-#undef JSON_HAS_CPP_11
-#undef JSON_HAS_CPP_14
-#undef JSON_HAS_CPP_17
-#undef JSON_HAS_CPP_20
-#undef JSON_HAS_FILESYSTEM
-#undef JSON_HAS_EXPERIMENTAL_FILESYSTEM
->>>>>>> origin/backend-mansi
 #undef NLOHMANN_BASIC_JSON_TPL_DECLARATION
 #undef NLOHMANN_BASIC_JSON_TPL
 #undef JSON_EXPLICIT
 #undef NLOHMANN_CAN_CALL_STD_FUNC_IMPL
-<<<<<<< HEAD
 #undef JSON_INLINE_VARIABLE
 #undef JSON_NO_UNIQUE_ADDRESS
 #undef JSON_DISABLE_ENUM_SERIALIZATION
@@ -31443,10 +25370,6 @@ inline nlohmann::json::json_pointer operator "" _json_pointer(const char* s, std
 // SPDX-FileCopyrightText: 2013 - 2025 Niels Lohmann <https://nlohmann.me>
 // SPDX-License-Identifier: MIT
 
-=======
-
-// #include <nlohmann/thirdparty/hedley/hedley_undef.hpp>
->>>>>>> origin/backend-mansi
 
 
 #undef JSON_HEDLEY_ALWAYS_INLINE

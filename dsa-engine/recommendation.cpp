@@ -1,105 +1,359 @@
 
-#include <limits>
 #include <iostream>
 #include <string>
+#include <limits>
 #include <queue>
 #include <vector>
 #include <algorithm>
 #include <cmath>
-#include <nlohmann/json.hpp>
+#include <stdexcept>
+#include "nlohmann/json.hpp"
 
 using namespace std;
 using json = nlohmann::json;
 
 
-// Food recommendation structure
+// ==========================================
+// 1. FOOD STRUCTURE
+// ==========================================
+
 struct Food {
 
-    int food_id;
+    int food_id = 0;
 
     string name;
     string cuisine;
     string diet;
     string restaurant;
 
-    double price;
-    double rating;
-    double delivery_charge;
-    double delivery_time;
+    double price = 0;
+    double rating = 0;
+    double delivery_charge = 0;
+    double delivery_time = 0;
 
-    double total_cost;
+    double total_cost = 0;
+
+    // Customization options using normal arrays
+
+    string chutneyOptions[10];
+    string spiceOptions[10];
+    string cheeseOptions[10];
+    string onionOptions[10];
+
+    // Number of available options
+
+    int chutneyCount = 0;
+    int spiceCount = 0;
+    int cheeseCount = 0;
+    int onionCount = 0;
 
     // Individual recommendation scores
-    double rating_score;
-    double price_score;
-    double delivery_score;
+
+    double rating_score = 0;
+    double price_score = 0;
+    double delivery_score = 0;
+    double customization_score = 0;
 
     // Final recommendation score
-    double score;
+
+    double score = 0;
 };
 
 
-// Priority Queue comparator
-// Higher score gets higher priority
+// ==========================================
+// 2. CUSTOMIZATION STRUCTURE
+// ==========================================
+
+struct Customization {
+
+    string chutney;
+    string spice;
+    string cheese;
+    string onion;
+
+};
+
+
+// ==========================================
+// 3. USER PREFERENCE STRUCTURE
+// ==========================================
+
+struct UserPreference {
+
+    int userId = 0;
+    Customization preference;
+
+};
+
+const int MAX_USERS = 100;
+
+UserPreference users[MAX_USERS];
+
+int userCount = 0;
+
+
+// Save user customization using normal array
+
+void saveCustomization(int userId, Customization c) {
+
+    for (int i = 0; i < userCount; i++) {
+
+        if (users[i].userId == userId) {
+
+            users[i].preference = c;
+            return;
+
+        }
+    }
+
+    if (userCount < MAX_USERS) {
+
+        users[userCount].userId = userId;
+        users[userCount].preference = c;
+
+        userCount++;
+    }
+}
+
+
+// ==========================================
+// 4. PRIORITY QUEUE COMPARATOR
+// ==========================================
+
 struct CompareFood {
 
     bool operator()(const Food& a, const Food& b) const {
 
         if (a.score == b.score) {
+
             return a.food_id > b.food_id;
+
         }
 
         return a.score < b.score;
     }
-
 };
 
 
-// Convert JSON numeric values safely
+// ==========================================
+// 5. SAFE JSON NUMBER CONVERSION
+// ==========================================
+
 double getNumber(const json& item, const string& key) {
 
-    if (!item.contains(key) || item[key].is_null()) {
+    if (!item.is_object() ||
+        !item.contains(key) ||
+        item[key].is_null()) {
+
         return 0.0;
     }
 
     if (item[key].is_number()) {
+
         return item[key].get<double>();
+
     }
 
     if (item[key].is_string()) {
 
         try {
+
             return stod(item[key].get<string>());
-        }
 
+        }
         catch (...) {
-            return 0.0;
-        }
 
+            return 0.0;
+
+        }
     }
 
     return 0.0;
 }
 
 
-// Convert JSON text safely
+// ==========================================
+// 6. SAFE JSON STRING CONVERSION
+// ==========================================
+
 string getString(const json& item, const string& key) {
 
-    if (!item.contains(key) || item[key].is_null()) {
+    if (!item.is_object() ||
+        !item.contains(key) ||
+        item[key].is_null()) {
+
         return "";
     }
 
     if (item[key].is_string()) {
+
         return item[key].get<string>();
+
     }
 
     return item[key].dump();
 }
 
 
-// Calculate individual recommendation scores
-// and calculate the final score
+// ==========================================
+// 7. LOAD JSON ARRAY INTO NORMAL C++ ARRAY
+// ==========================================
+
+void loadStringArray(
+    const json& item,
+    const string& key,
+    string options[],
+    int& count
+) {
+
+    count = 0;
+
+    if (!item.is_object() ||
+        !item.contains(key) ||
+        !item[key].is_array()) {
+
+        return;
+    }
+
+    for (const auto& value : item[key]) {
+
+        if (value.is_string() && count < 10) {
+
+            options[count] = value.get<string>();
+
+            count++;
+        }
+    }
+}
+
+
+// ==========================================
+// 8. LINEAR SEARCH FOR CUSTOMIZATION
+// ==========================================
+
+bool checkOption(
+    const string options[],
+    int count,
+    const string& required
+) {
+
+    for (int i = 0; i < count; i++) {
+
+        if (options[i] == required) {
+
+            return true;
+
+        }
+    }
+
+    return false;
+}
+
+
+// ==========================================
+// 9. CALCULATE CUSTOMIZATION SCORE
+// ==========================================
+
+double calculateCustomizationScore(
+    const Food& food,
+    const Customization& preference
+) {
+
+    int totalPreferences = 0;
+    int matchedPreferences = 0;
+
+
+    // Chutney
+
+    if (!preference.chutney.empty()) {
+
+        totalPreferences++;
+
+        if (checkOption(
+            food.chutneyOptions,
+            food.chutneyCount,
+            preference.chutney
+        )) {
+
+            matchedPreferences++;
+
+        }
+    }
+
+
+    // Spice
+
+    if (!preference.spice.empty()) {
+
+        totalPreferences++;
+
+        if (checkOption(
+            food.spiceOptions,
+            food.spiceCount,
+            preference.spice
+        )) {
+
+            matchedPreferences++;
+
+        }
+    }
+
+
+    // Cheese
+
+    if (!preference.cheese.empty()) {
+
+        totalPreferences++;
+
+        if (checkOption(
+            food.cheeseOptions,
+            food.cheeseCount,
+            preference.cheese
+        )) {
+
+            matchedPreferences++;
+
+        }
+    }
+
+
+    // Onion
+
+    if (!preference.onion.empty()) {
+
+        totalPreferences++;
+
+        if (checkOption(
+            food.onionOptions,
+            food.onionCount,
+            preference.onion
+        )) {
+
+            matchedPreferences++;
+
+        }
+    }
+
+
+    if (totalPreferences == 0) {
+
+        return 0.0;
+
+    }
+
+
+    return (matchedPreferences * 100.0) /
+           totalPreferences;
+
+}
+
+
+// ==========================================
+// 10. CALCULATE RECOMMENDATION SCORE
+// ==========================================
+
 double calculateScore(
+
     Food& food,
     const string& mode,
     double maxPrice,
@@ -107,86 +361,87 @@ double calculateScore(
     double minCost,
     double maxCost,
     double minDelivery,
-    double maxDelivery
+    double maxDelivery,
+    const Customization& preference
+
 ) {
 
-    // 1. Rating score out of 100
-    
- food.rating_score = max(
-    0.0,
-    min(100.0, (food.rating / 5.0) * 100.0)
-);
+    // 1. RATING SCORE
+
+    food.rating_score = max(
+        0.0,
+        min(100.0, (food.rating / 5.0) * 100.0)
+    );
 
 
-    // 2. Affordability score
-
+    // 2. PRICE SCORE
 
     if (maxPrice > 0) {
 
-    // Budget-based affordability
-    food.price_score = max(
-        0.0,
-        (1.0 - food.total_cost / maxPrice) * 100.0
-    );
-
-}
-
-else {
-
-    // Relative affordability when no budget is specified
-
-    if (maxCost > minCost) {
-
-        food.price_score =
-            ((maxCost - food.total_cost) /
-            (maxCost - minCost)) * 100.0;
+        food.price_score = max(
+            0.0,
+            min(100.0,
+                (1.0 - food.total_cost / maxPrice) * 100.0)
+        );
 
     }
 
     else {
 
-        // All eligible foods have the same cost
-        food.price_score = 100.0;
+        if (maxCost > minCost) {
 
+            food.price_score =
+                ((maxCost - food.total_cost) /
+                (maxCost - minCost)) * 100.0;
+
+        }
+
+        else {
+
+            food.price_score = 100.0;
+
+        }
     }
 
-}
 
-   // 3. Delivery score
+    // 3. DELIVERY SCORE
 
-if (maxDeliveryTime > 0) {
+    if (maxDeliveryTime > 0) {
 
-    // Delivery score based on user's time limit
-
-    food.delivery_score = max(
-        0.0,
-        (1.0 - food.delivery_time / maxDeliveryTime) * 100.0
-    );
-
-}
-
-else {
-
-    // Relative delivery score when no time limit is specified
-
-    if (maxDelivery > minDelivery) {
-
-        food.delivery_score =
-            ((maxDelivery - food.delivery_time) /
-            (maxDelivery - minDelivery)) * 100.0;
+        food.delivery_score = max(
+            0.0,
+            min(100.0,
+                (1.0 - food.delivery_time /
+                maxDeliveryTime) * 100.0)
+        );
 
     }
 
     else {
 
-        // All eligible foods have the same delivery time
-        food.delivery_score = 100.0;
+        if (maxDelivery > minDelivery) {
 
+            food.delivery_score =
+                ((maxDelivery - food.delivery_time) /
+                (maxDelivery - minDelivery)) * 100.0;
+
+        }
+
+        else {
+
+            food.delivery_score = 100.0;
+
+        }
     }
 
-}
 
-    // 4. Calculate final recommendation score
+    // 4. CUSTOMIZATION SCORE
+
+    food.customization_score =
+        calculateCustomizationScore(food, preference);
+
+
+    // 5. RATING MODE
 
     if (mode == "rating") {
 
@@ -194,6 +449,8 @@ else {
 
     }
 
+
+    // 6. BUDGET MODE
 
     if (mode == "budget") {
 
@@ -204,51 +461,99 @@ else {
     }
 
 
-    // Default: Best Overall Value
+    // 7. CHECK USER CUSTOMIZATION
+
+    bool hasCustomization =
+
+        !preference.chutney.empty() ||
+        !preference.spice.empty() ||
+        !preference.cheese.empty() ||
+        !preference.onion.empty();
+
+
+    // 8. NORMAL VALUE MODE
+
+    if (!hasCustomization) {
+
+        return
+            0.50 * food.rating_score +
+            0.30 * food.price_score +
+            0.20 * food.delivery_score;
+
+    }
+
+
+    // 9. PERSONALIZED VALUE MODE
 
     return
-        0.50 * food.rating_score +
-        0.30 * food.price_score +
-        0.20 * food.delivery_score;
+        0.45 * food.rating_score +
+        0.25 * food.price_score +
+        0.20 * food.delivery_score +
+        0.10 * food.customization_score;
 
 }
 
 
-// Main function
+// ==========================================
+// 11. MAIN FUNCTION
+// ==========================================
+
 int main() {
 
     string input;
     string line;
 
-
     // Receive JSON from Node.js
 
     while (getline(cin, line)) {
+
         input += line;
+
     }
 
 
     try {
 
+        // Parse JSON
+
         json request = json::parse(input);
 
 
-        // Extract food records and preferences
+        // Validate food data
+
+        if (!request.is_object() ||
+            !request.contains("foods") ||
+            !request["foods"].is_array()) {
+
+            throw runtime_error("Invalid foods data");
+
+        }
+
 
         json foods = request["foods"];
 
-        json preferences = request["preferences"];
+        json preferences = request.value(
+            "preferences", json::object()
+        );
 
 
-        string mode =
-            getString(preferences, "mode");
+        if (!preferences.is_object()) {
+
+            throw runtime_error("Invalid preferences data");
+
+        }
 
 
-        if (
-            mode != "rating" &&
+        // ==================================
+        // READ USER PREFERENCES
+        // ==================================
+
+        string mode = getString(preferences, "mode");
+
+
+        if (mode != "rating" &&
             mode != "budget" &&
-            mode != "value"
-        ) {
+            mode != "value") {
 
             mode = "value";
 
@@ -275,31 +580,88 @@ int main() {
             getString(preferences, "diet");
 
 
-        // Priority Queue
+        // ==================================
+        // READ CUSTOMIZATION PREFERENCES
+        // ==================================
+
+        int userId = static_cast<int>(
+            getNumber(request, "userId")
+        );
+
+
+        Customization desiredCustomization;
+
+
+        json custom = preferences.value(
+            "customization", json::object()
+        );
+
+
+        if (custom.is_object()) {
+
+            desiredCustomization.chutney =
+                getString(custom, "chutney");
+
+            desiredCustomization.spice =
+                getString(custom, "spice");
+
+            desiredCustomization.cheese =
+                getString(custom, "cheese");
+
+            desiredCustomization.onion =
+                getString(custom, "onion");
+
+        }
+
+
+        // Save user customization
+
+        if (userId > 0) {
+
+            saveCustomization(
+                userId,
+                desiredCustomization
+            );
+
+        }
+
+
+        // ==================================
+        // PRIORITY QUEUE
+        // ==================================
 
         priority_queue<
             Food,
             vector<Food>,
             CompareFood
         > pq;
-        
-        // Store foods that pass all filters
-vector<Food> eligibleFoods;
 
-// Track minimum and maximum total cost
-double minCost = numeric_limits<double>::max();
-double maxCost = numeric_limits<double>::lowest();
 
-// Track minimum and maximum delivery time
-double minDelivery = numeric_limits<double>::max();
-double maxDelivery = numeric_limits<double>::lowest();
+        // Store eligible foods
 
-        // Process every food record dynamically
+        vector<Food> eligibleFoods;
+
+
+        double minCost = numeric_limits<double>::max();
+
+        double maxCost = numeric_limits<double>::lowest();
+
+
+        double minDelivery = numeric_limits<double>::max();
+
+        double maxDelivery = numeric_limits<double>::lowest();
+
+
+        // ==================================
+        // PROCESS FOOD RECORDS
+        // ==================================
 
         for (const auto& item : foods) {
 
             Food food;
 
+
+            // Read food details
 
             food.food_id =
                 static_cast<int>(
@@ -339,21 +701,64 @@ double maxDelivery = numeric_limits<double>::lowest();
                 getNumber(item, "delivery_time");
 
 
+            // Read restaurant customization options
+
+            json options = item.value(
+                "customization", json::object()
+            );
+
+
+            if (options.is_object()) {
+
+                loadStringArray(
+                    options,
+                    "chutney",
+                    food.chutneyOptions,
+                    food.chutneyCount
+                );
+
+
+                loadStringArray(
+                    options,
+                    "spice",
+                    food.spiceOptions,
+                    food.spiceCount
+                );
+
+
+                loadStringArray(
+                    options,
+                    "cheese",
+                    food.cheeseOptions,
+                    food.cheeseCount
+                );
+
+
+                loadStringArray(
+                    options,
+                    "onion",
+                    food.onionOptions,
+                    food.onionCount
+                );
+
+            }
+
+
             // Calculate total cost
 
             food.total_cost =
                 food.price + food.delivery_charge;
 
 
-            // Apply hard filters
+            // ==================================
+            // APPLY FILTERS
+            // ==================================
 
 
             // Budget filter
 
-            if (
-                maxBudget > 0 &&
-                food.total_cost > maxBudget
-            ) {
+            if (maxBudget > 0 &&
+                food.total_cost > maxBudget) {
 
                 continue;
 
@@ -362,10 +767,8 @@ double maxDelivery = numeric_limits<double>::lowest();
 
             // Minimum rating filter
 
-            if (
-                minRating > 0 &&
-                food.rating < minRating
-            ) {
+            if (minRating > 0 &&
+                food.rating < minRating) {
 
                 continue;
 
@@ -374,11 +777,9 @@ double maxDelivery = numeric_limits<double>::lowest();
 
             // Cuisine filter
 
-            if (
-                !selectedCuisine.empty() &&
+            if (!selectedCuisine.empty() &&
                 selectedCuisine != "All" &&
-                food.cuisine != selectedCuisine
-            ) {
+                food.cuisine != selectedCuisine) {
 
                 continue;
 
@@ -387,11 +788,9 @@ double maxDelivery = numeric_limits<double>::lowest();
 
             // Diet filter
 
-            if (
-                !selectedDiet.empty() &&
+            if (!selectedDiet.empty() &&
                 selectedDiet != "All" &&
-                food.diet != selectedDiet
-            ) {
+                food.diet != selectedDiet) {
 
                 continue;
 
@@ -400,59 +799,71 @@ double maxDelivery = numeric_limits<double>::lowest();
 
             // Delivery time filter
 
-            if (
-                maxDeliveryTime > 0 &&
-                food.delivery_time > maxDeliveryTime
-            ) {
+            if (maxDeliveryTime > 0 &&
+                food.delivery_time > maxDeliveryTime) {
 
                 continue;
 
             }
 
 
-            // Calculate individual scores
-            // and final recommendation score
+            // Store eligible foods
 
-            // Store food after it passes all filters
+            eligibleFoods.push_back(food);
 
-eligibleFoods.push_back(food);
 
-// Update minimum and maximum total cost
+            // Update minimum and maximum cost
 
-minCost = min(minCost, food.total_cost);
+            minCost = min(minCost, food.total_cost);
 
-maxCost = max(maxCost, food.total_cost);
+            maxCost = max(maxCost, food.total_cost);
 
-// Update minimum and maximum delivery time
 
-minDelivery = min(minDelivery, food.delivery_time);
+            // Update minimum and maximum delivery
 
-maxDelivery = max(maxDelivery, food.delivery_time);
+            minDelivery = min(
+                minDelivery, food.delivery_time
+            );
+
+            maxDelivery = max(
+                maxDelivery, food.delivery_time
+            );
 
         }
 
-        // Calculate scores after finding the cost range
 
-for (Food& food : eligibleFoods) {
+        // ==================================
+        // CALCULATE SCORES
+        // ==================================
 
-   food.score = calculateScore(
-    food,
-    mode,
-    maxBudget,
-    maxDeliveryTime,
-    minCost,
-    maxCost,
-    minDelivery,
-    maxDelivery
-);
+        for (Food& food : eligibleFoods) {
 
-    // Insert scored food into priority queue
+            food.score = calculateScore(
 
-    pq.push(food);
+                food,
+                mode,
+                maxBudget,
+                maxDeliveryTime,
+                minCost,
+                maxCost,
+                minDelivery,
+                maxDelivery,
+                desiredCustomization
 
-}
-        // Prepare JSON response
-        
+            );
+
+
+            // Insert into priority queue
+
+            pq.push(food);
+
+        }
+
+
+        // ==================================
+        // PREPARE JSON RESPONSE
+        // ==================================
+
         json result = json::array();
 
 
@@ -486,7 +897,7 @@ for (Food& food : eligibleFoods) {
                 {"total_cost", food.total_cost},
 
 
-                // Individual score components
+                // Individual recommendation scores
 
                 {"rating_score",
                     round(food.rating_score * 100.0) / 100.0
@@ -498,6 +909,10 @@ for (Food& food : eligibleFoods) {
 
                 {"delivery_score",
                     round(food.delivery_score * 100.0) / 100.0
+                },
+
+                {"customization_score",
+                    round(food.customization_score * 100.0) / 100.0
                 },
 
 
@@ -512,10 +927,11 @@ for (Food& food : eligibleFoods) {
         }
 
 
-        // Return JSON to Node.js
+        // ==================================
+        // RETURN JSON TO NODE.JS
+        // ==================================
 
         cout << result.dump() << endl;
-
 
     }
 

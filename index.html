@@ -27,6 +27,7 @@
         </a>
 
         <div class="nav-links">
+            <a href="my-orders.html">My Orders</a>
             <a href="index.html">Home</a>
             <a href="#categories">Categories</a>
             <a href="#results">Explore</a>
@@ -269,49 +270,93 @@
 
 <!-- FOOD CUSTOMIZATION POPUP -->
 <div id="customModal" class="food-modal">
+
     <div class="food-modal-content">
-        <button class="close-modal" onclick="closeCustomization()">&times;</button>
+
+        <button class="close-modal"
+                onclick="closeCustomization()">
+            &times;
+        </button>
 
         <span class="eyebrow">MAKE IT YOURS</span>
+
         <h2 id="customFoodName">Customize Your Food</h2>
 
-        <label for="foodSize">Choose Size</label>
-        <select id="foodSize">
-            <option value="0">Regular</option>
-            <option value="50">Medium (+₹50)</option>
-            <option value="100">Large (+₹100)</option>
-        </select>
+        <!-- FOOD SIZE -->
+        <div class="custom-field">
 
-        <h3>Extra Toppings</h3>
+            <label for="foodSize">Choose Your Size</label>
 
-        <label>
-            <input type="checkbox" class="custom-extra" value="40">
-            Extra Cheese (+₹40)
-        </label>
+            <select id="foodSize">
+                <option value="0">Regular (Free)</option>
+                <option value="50">Medium (+₹50)</option>
+                <option value="100">Large (+₹100)</option>
+            </select>
 
-        <label>
-            <input type="checkbox" class="custom-extra" value="50">
-            Extra Paneer (+₹50)
-        </label>
+        </div>
 
-        <label>
-            <input type="checkbox" class="custom-extra" value="30">
-            Extra Toppings (+₹30)
-        </label>
+        <!-- EXTRA TOPPINGS -->
+        <div class="custom-field">
 
-        <label for="spiceLevel">Spice Level</label>
-        <select id="spiceLevel">
-            <option>Mild</option>
-            <option>Medium</option>
-            <option>Spicy</option>
-        </select>
+            <label>Extra Toppings</label>
 
-        <p>Total Extra: ₹<span id="extraPrice">0</span></p>
+            <div class="toppings-grid">
 
-        <button id="addCustomizedFood" class="details-btn">
-            Add to Cart
+                <label class="topping-option">
+                    <input type="checkbox"
+                           class="custom-extra"
+                           value="40">
+                    <span>Extra Cheese</span>
+                    <strong>+₹40</strong>
+                </label>
+
+                <label class="topping-option">
+                    <input type="checkbox"
+                           class="custom-extra"
+                           value="50">
+                    <span>Extra Paneer</span>
+                    <strong>+₹50</strong>
+                </label>
+
+                <label class="topping-option">
+                    <input type="checkbox"
+                           class="custom-extra"
+                           value="30">
+                    <span>Extra Toppings</span>
+                    <strong>+₹30</strong>
+                </label>
+
+            </div>
+
+        </div>
+
+        <!-- SPICE LEVEL -->
+        <div class="custom-field">
+
+            <label for="spiceLevel">Spice Level</label>
+
+            <select id="spiceLevel">
+                <option>Mild</option>
+                <option>Medium</option>
+                <option>Spicy</option>
+            </select>
+
+        </div>
+
+        <!-- EXTRA PRICE -->
+        <div class="custom-total">
+            <span>Total Extra Charges</span>
+            <strong>₹<span id="extraPrice">0</span></strong>
+        </div>
+
+        <!-- ADD TO CART -->
+        <button id="addCustomizedFood"
+                class="custom-add-btn">
+            🛒 Add Customized Food to Cart
         </button>
+
     </div>
+
 </div>
 
 <!-- CART POPUP -->
@@ -370,109 +415,6 @@
 
         <button onclick="closeCart()">
             Continue Shopping
-        </button>
-
-    </div>
-
-</div>
-
-
-<!-- CUSTOMIZATION POPUP -->
-<div id="customModal" class="food-modal">
-
-    <div class="food-modal-content">
-
-        <button class="close-modal" onclick="closeCustomization()">
-            &times;
-        </button>
-
-        <h2>🍕 Customize Your Food</h2>
-
-        <h3 id="customFoodName"></h3>
-
-        <!-- FOOD SIZE -->
-        <label for="foodSize">Select Size:</label>
-
-        <select id="foodSize">
-
-            <option value="0">Regular (Free)</option>
-
-            <option value="50">Large (+₹50)</option>
-
-            <option value="100">Extra Large (+₹100)</option>
-
-        </select>
-
-
-        <!-- EXTRA TOPPINGS -->
-        <h3>Choose Extra Toppings:</h3>
-
-        <label>
-            <input
-                type="checkbox"
-                class="custom-extra"
-                value="30"
-            >
-            Extra Cheese (+₹30)
-        </label>
-
-        <br>
-
-        <label>
-            <input
-                type="checkbox"
-                class="custom-extra"
-                value="20"
-            >
-            Extra Olives (+₹20)
-        </label>
-
-        <br>
-
-        <label>
-            <input
-                type="checkbox"
-                class="custom-extra"
-                value="25"
-            >
-            Extra Mushroom (+₹25)
-        </label>
-
-        <br>
-
-        <label>
-            <input
-                type="checkbox"
-                class="custom-extra"
-                value="20"
-            >
-            Extra Corn (+₹20)
-        </label>
-
-
-        <!-- SPICE LEVEL -->
-        <h3>Select Spice Level:</h3>
-
-        <select id="spiceLevel">
-
-            <option value="Mild">Mild</option>
-
-            <option value="Medium">Medium</option>
-
-            <option value="Hot">Hot</option>
-
-        </select>
-
-
-        <!-- EXTRA PRICE -->
-        <h3>
-            Extra Price: ₹<span id="extraPrice">0</span>
-        </h3>
-
-
-        <!-- ADD TO CART -->
-        <button id="addCustomizedFood">
-            🛒 Add Customized Food to Cart
         </button>
 
     </div>
@@ -685,7 +627,43 @@
         </div>
 
     </div>
+<!-- ================================= -->
+<!-- NOM NOM ANALYTICS -->
+<!-- ================================= -->
 
+<section id="nomnom-analytics">
+
+    <div class="analytics-heading">
+        <h2>📊 NOM NOM ANALYTICS</h2>
+        <p>Understand your food spending and preferences</p>
+    </div>
+
+    <div class="analytics-container">
+
+        <!-- WEEKLY SPENDING -->
+
+        <div class="analytics-card">
+
+            <h3>Weekly Food Spending</h3>
+
+            <canvas id="spendingChart"></canvas>
+
+        </div>
+
+
+        <!-- CATEGORY DISTRIBUTION -->
+
+        <div class="analytics-card">
+
+            <h3>Food Category Distribution</h3>
+
+            <canvas id="categoryChart"></canvas>
+
+        </div>
+
+    </div>
+
+</section>
 
     <!-- FOOTER -->
 
@@ -785,6 +763,6 @@
 </div>
 
     <script src="script.js"></script>
-
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </body>
 </html>

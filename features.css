@@ -413,3 +413,297 @@
     transform: translateY(-3px);
     filter: brightness(0.96);
 }
+.food-actions .customize-btn {
+    background: #fff0e8;
+    color: #c45b0a;
+}
+.food-actions .customize-btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(0.96);
+}
+
+/* =================================
+   FOOD CUSTOMIZATION MODAL
+================================= */
+
+.food-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(5px);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.food-modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #ffffff;
+    padding: 38px;
+    border-radius: 22px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+
+/* CLOSE BUTTON */
+
+.food-modal-content .close-modal {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #fff0e8;
+    color: #c45b0a;
+    font-size: 25px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* HEADING */
+
+.food-modal-content .eyebrow {
+    display: block;
+    color: #e76f51;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.food-modal-content h2 {
+    font-size: 27px;
+    line-height: 1.3;
+    color: #252525;
+    margin: 0 35px 28px 0;
+}
+
+/* FORM FIELDS */
+
+.custom-field {
+    margin-bottom: 23px;
+}
+
+.custom-field > label {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    color: #252525;
+    margin-bottom: 11px;
+}
+
+.custom-field select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #e5ddd7;
+    border-radius: 9px;
+    background: #fffaf6;
+    font-size: 14px;
+    outline: none;
+}
+
+.custom-field select:focus {
+    border-color: #e76f51;
+}
+
+/* TOPPINGS GRID */
+
+.toppings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.topping-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px;
+    border: 1px solid #eee2d9;
+    border-radius: 10px;
+    background: #fffaf6;
+    cursor: pointer;
+    font-size: 13px;
+    flex-wrap: wrap;
+}
+
+.topping-option input {
+    accent-color: #e76f51;
+    width: 16px;
+    height: 16px;
+}
+
+.topping-option strong {
+    color: #c45b0a;
+    margin-left: auto;
+}
+
+/* TOTAL PRICE */
+
+.custom-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 17px 0;
+    margin-top: 8px;
+    border-top: 1px solid #eee2d9;
+    font-size: 15px;
+    color: #333;
+}
+
+.custom-total strong {
+    color: #e76f51;
+    font-size: 20px;
+}
+
+/* ADD TO CART BUTTON */
+
+.custom-add-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 11px;
+    background: #e76f51;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.custom-add-btn:hover {
+    background: #cf563b;
+    transform: translateY(-2px);
+}
+
+/* MOBILE */
+
+@media (max-width: 500px) {
+
+    .food-modal-content {
+        padding: 28px 20px;
+    }
+
+    .food-modal-content h2 {
+        font-size: 22px;
+    }
+
+    .toppings-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+.feature-card-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-top: 15px;
+}
+
+.feature-card-actions button {
+    min-height: 42px;
+    padding: 10px 6px;
+    border: none;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.feature-card-actions .customize-btn {
+    background: #fff0e8;
+    color: #c45b0a;
+}
+.feature-card-actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.feature-card-actions button {
+    width: 100%;
+    padding: 10px 6px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.feature-card-actions .order-btn {
+    grid-column: span 2;
+}
+
+.feature-card-actions button:hover {
+    transform: translateY(-2px);
+    transition: 0.2s ease;
+}
+/* ================================= */
+/* NOM NOM ANALYTICS */
+/* ================================= */
+
+#nomnom-analytics {
+    padding: 50px 6%;
+    margin-top: 30px;
+}
+
+.analytics-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.analytics-heading h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.analytics-heading p {
+    color: #888;
+}
+
+.analytics-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.analytics-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    min-width: 0;
+}
+
+.analytics-card h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 19px;
+}
+
+.analytics-card canvas {
+    width: 100% !important;
+    max-height: 300px;
+}
+
+@media (max-width: 768px) {
+
+    .analytics-container {
+        grid-template-columns: 1fr;
+    }
+
+    #nomnom-analytics {
+        padding: 35px 5%;
+    }
+
+}

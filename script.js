@@ -702,6 +702,12 @@ function displayResults(results) {
         data-id="${Number(food.food_id)}">
         VIEW DETAILS
     </button>
+    <button
+    class="customize-btn"
+    data-action="customize"
+    data-id="${Number(food.food_id)}">
+    ✨ CUSTOMIZE
+</button>
 
     <button
         class="cart-btn"
@@ -863,6 +869,159 @@ categoryButtons.forEach(function(button) {
 
 });
 
+// =========================================
+// FOOD CUSTOMIZATION
+// =========================================
+
+let selectedCustomizationFood = null;
+
+// Calculate extra price
+function updateExtraPrice() {
+
+    const sizePrice = Number(
+        document.getElementById("foodSize").value
+    );
+
+    let toppingsPrice = 0;
+
+    document.querySelectorAll(".custom-extra:checked")
+        .forEach(function(item) {
+            toppingsPrice += Number(item.value);
+        });
+
+    const totalExtra = sizePrice + toppingsPrice;
+
+    document.getElementById("extraPrice").textContent =
+        totalExtra;
+}
+
+
+// Open customization popup
+function openCustomization(foodId) {
+
+    const food = foods.find(item =>
+        Number(item.food_id) === Number(foodId)
+    );
+
+    if (!food) return;
+
+    selectedCustomizationFood = food;
+
+    document.getElementById("customFoodName").textContent =
+        "Customize " + food.name;
+
+    // Reset size
+    document.getElementById("foodSize").value = "0";
+
+    // Reset toppings
+    document.querySelectorAll(".custom-extra")
+        .forEach(function(item) {
+            item.checked = false;
+        });
+
+    // Reset spice
+    document.getElementById("spiceLevel").value = "Mild";
+
+    updateExtraPrice();
+
+    // Show popup
+    document.getElementById("customModal").style.display = "flex";
+}
+
+
+// Close customization popup
+function closeCustomization() {
+
+    document.getElementById("customModal").style.display = "none";
+
+}
+
+
+// Update price when options change
+document.getElementById("foodSize")
+    .addEventListener("change", updateExtraPrice);
+
+document.querySelectorAll(".custom-extra")
+    .forEach(function(item) {
+
+        item.addEventListener("change", updateExtraPrice);
+
+    });
+
+
+// Add customized food to cart
+document.getElementById("addCustomizedFood")
+    .addEventListener("click", function() {
+
+        if (!selectedCustomizationFood) return;
+
+        const sizeElement = document.getElementById("foodSize");
+
+        const toppings = [];
+
+        document.querySelectorAll(".custom-extra:checked")
+            .forEach(function(item) {
+
+                toppings.push({
+                    name: item.parentElement.textContent.trim(),
+                    price: Number(item.value)
+                });
+
+            });
+
+        const extraPrice = Number(
+            document.getElementById("extraPrice").textContent
+        );
+
+        const customization = {
+
+            size: sizeElement.options[sizeElement.selectedIndex].text,
+
+            toppings: toppings,
+
+            spiceLevel: document.getElementById("spiceLevel").value,
+
+            extraPrice: extraPrice
+
+        };
+
+        let cartItems = JSON.parse(
+            localStorage.getItem("nomNomCart")
+        ) || [];
+
+        cartItems.push({
+date: new Date().toISOString(),
+            cartId: Date.now(),
+
+            food_id: selectedCustomizationFood.food_id,
+
+            name: selectedCustomizationFood.name,
+
+            price: Number(selectedCustomizationFood.price) + extraPrice,
+
+            basePrice: Number(selectedCustomizationFood.price),
+
+            quantity: 1,
+
+            delivery_charge: Number(
+                selectedCustomizationFood.delivery_charge || 0
+            ),
+
+            customization: customization
+
+        });
+
+        localStorage.setItem(
+            "nomNomCart",
+            JSON.stringify(cartItems)
+        );
+
+        closeCustomization();
+
+        alert("Customized food added to cart! 🛒");
+
+    });
+
 
 // 14. FOOD CARD BUTTON EVENTS
 
@@ -885,7 +1044,12 @@ foodGrid.addEventListener("click", function(event) {
     if (action === "details") {
         showDetails(foodId);
     }
+// CUSTOMIZE FOOD
+else if (action === "customize") {
 
+    openCustomization(foodId);
+
+}
     // ORDER NOW
     else if (action === "order") {
         orderFood(foodId);
@@ -952,7 +1116,102 @@ foodGrid.addEventListener("click", function(event) {
     }
 
 });
+// =========================================
+// FEATURE FOOD CARD BUTTON EVENTS
+// =========================================
 
+document.addEventListener("click", function(event) {
+
+    const button = event.target.closest(
+        ".feature-card-actions button[data-action]"
+    );
+
+    if (!button) return;
+
+    const foodId = Number(button.dataset.id);
+    const action = button.dataset.action;
+
+    const food = foods.find(item =>
+        Number(item.food_id) === foodId
+    );
+
+    if (!food) return;
+
+    // CUSTOMIZE FOOD
+    if (action === "customize") {
+        openCustomization(foodId);
+    }
+
+    // VIEW DETAILS
+    else if (action === "details") {
+        showDetails(foodId);
+    }
+
+    // ORDER NOW
+    else if (action === "order") {
+        orderFood(foodId);
+    }
+
+    // ADD TO CART
+    else if (action === "cart") {
+
+        let cartItems = JSON.parse(
+            localStorage.getItem("nomNomCart")
+        ) || [];
+
+        const existingItem = cartItems.find(item =>
+            Number(item.food_id) === foodId &&
+            !item.customization
+        );
+
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            cartItems.push({
+                cartId: Date.now(),
+                food_id: food.food_id,
+                name: food.name,
+                price: Number(food.price),
+                quantity: 1,
+                delivery_charge: Number(food.delivery_charge || 0)
+            });
+        }
+
+        localStorage.setItem(
+            "nomNomCart",
+            JSON.stringify(cartItems)
+        );
+
+        alert("Food added to cart! 🛒");
+    }
+
+    // ADD TO WISHLIST
+    else if (action === "wishlist") {
+
+        let wishlistItems = JSON.parse(
+            localStorage.getItem("nomNomWishlist")
+        ) || [];
+
+        const alreadyExists = wishlistItems.some(item =>
+            Number(item.food_id) === foodId
+        );
+
+        if (alreadyExists) {
+            alert("Already added to your wishlist! ❤️");
+            return;
+        }
+
+        wishlistItems.push(food);
+
+        localStorage.setItem(
+            "nomNomWishlist",
+            JSON.stringify(wishlistItems)
+        );
+
+        alert("Added to wishlist! ❤️");
+    }
+
+});
 
 // 15. FOOD DETAILS
 
@@ -1384,8 +1643,24 @@ function displayHomepageCart() {
                 localStorage.setItem("nomNomCart", JSON.stringify(updatedCart));
                 displayHomepageCart();
             });
+if (item.customization) {
 
-            itemElement.append(name, price, qty, remove);
+    const customDetails = document.createElement("p");
+
+    customDetails.textContent =
+        "Chutney: " + item.customization.chutney +
+        " | Spice: " + item.customization.spice +
+        " | Cheese: " + item.customization.cheese +
+        " | Onion: " + item.customization.onion;
+
+    itemElement.append(name, price, qty, customDetails, remove);
+
+} else {
+
+    itemElement.append(name, price, qty, remove);
+
+}
+            
             cartItemsElement.appendChild(itemElement);
         });
     }
@@ -1432,8 +1707,7 @@ const moodKeywords = {
     ]
 };
 
-// CREATE FOOD CARDS
-
+//CREATE FOOD CARDS
 function featureFoodCard(food) {
 
     const id = Number(food.food_id);
@@ -1463,16 +1737,35 @@ function featureFoodCard(food) {
 
             <div class="feature-card-actions">
 
-                <button
-                    class="details-btn"
+                <button class="details-btn"
                     type="button"
                     data-action="details"
                     data-id="${id}">
                     VIEW DETAILS
                 </button>
 
-                <button
-                    class="order-btn"
+                <button class="customize-btn"
+                    type="button"
+                    data-action="customize"
+                    data-id="${id}">
+                    ✨ CUSTOMIZE
+                </button>
+
+                <button class="cart-btn"
+                    type="button"
+                    data-action="cart"
+                    data-id="${id}">
+                    🛒 ADD TO CART
+                </button>
+
+                <button class="wishlist-btn"
+                    type="button"
+                    data-action="wishlist"
+                    data-id="${id}">
+                    ❤️ WISHLIST
+                </button>
+
+                <button class="order-btn"
                     type="button"
                     data-action="order"
                     data-id="${id}">
@@ -1484,6 +1777,7 @@ function featureFoodCard(food) {
         </article>
     `;
 }
+
 
 // DISPLAY FEATURE RESULTS
 
@@ -1895,3 +2189,226 @@ if (rankDeliveryBtn && deliveryRankingResults) {
     });
 
 }
+// =========================================
+// NOM NOM ANALYTICS
+// =========================================
+
+
+// GET CART DATA
+
+function getAnalyticsCart() {
+
+    return JSON.parse(
+        localStorage.getItem("nomNomCart")
+    ) || [];
+
+}
+
+
+// WEEKLY SPENDING DATA
+
+function getWeeklySpending() {
+
+    const cartItems = getAnalyticsCart();
+
+    const days = [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+    ];
+
+    const spending = [0, 0, 0, 0, 0, 0, 0];
+
+    cartItems.forEach(function(item) {
+
+        if (!item.date) return;
+
+        const date = new Date(item.date);
+
+        const day = date.getDay();
+
+        spending[day] +=
+            Number(item.price) * Number(item.quantity || 1);
+
+    });
+
+    return {
+        labels: days,
+        values: spending
+    };
+
+}
+
+
+// FOOD CATEGORY DATA
+
+function getCategoryData() {
+
+    const cartItems = getAnalyticsCart();
+
+    const categories = {};
+
+    cartItems.forEach(function(item) {
+
+        const food = foods.find(function(foodItem) {
+
+            return Number(foodItem.food_id) ===
+                   Number(item.food_id);
+
+        });
+
+        if (!food) return;
+
+        const category = food.category || "Other";
+
+        categories[category] =
+            (categories[category] || 0) +
+            Number(item.quantity || 1);
+
+    });
+
+    return {
+        labels: Object.keys(categories),
+        values: Object.values(categories)
+    };
+
+}
+
+
+// CREATE WEEKLY SPENDING GRAPH
+
+function createSpendingChart() {
+
+    const canvas = document.getElementById("spendingChart");
+
+    if (!canvas || typeof Chart === "undefined") return;
+
+    const data = getWeeklySpending();
+
+    if (window.spendingChartInstance) {
+        window.spendingChartInstance.destroy();
+    }
+
+    window.spendingChartInstance = new Chart(canvas, {
+
+        type: "bar",
+
+        data: {
+
+            labels: data.labels,
+
+            datasets: [{
+
+                label: "Food Spending (₹)",
+
+                data: data.values,
+
+                backgroundColor: "#ff914d",
+
+                borderRadius: 8
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: true,
+
+            scales: {
+
+                y: {
+                    beginAtZero: true
+                }
+
+            }
+
+        }
+
+    });
+
+}
+
+
+// CREATE CATEGORY GRAPH
+
+function createCategoryChart() {
+
+    const canvas = document.getElementById("categoryChart");
+
+    if (!canvas || typeof Chart === "undefined") return;
+
+    const data = getCategoryData();
+
+    if (window.categoryChartInstance) {
+        window.categoryChartInstance.destroy();
+    }
+
+    window.categoryChartInstance = new Chart(canvas, {
+
+        type: "doughnut",
+
+        data: {
+
+            labels: data.labels,
+
+            datasets: [{
+
+                label: "Food Categories",
+
+                data: data.values,
+
+                backgroundColor: [
+                    "#ff914d",
+                    "#ffcc66",
+                    "#6fcf97",
+                    "#56ccf2",
+                    "#bb6bd9",
+                    "#eb5757"
+                ]
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: true,
+
+            plugins: {
+
+                legend: {
+                    position: "bottom"
+                }
+
+            }
+
+        }
+
+    });
+
+}
+
+
+// LOAD BOTH GRAPHS
+
+function loadNomNomAnalytics() {
+
+    createSpendingChart();
+
+    createCategoryChart();
+
+}
+document.addEventListener("DOMContentLoaded", function() {
+
+    loadNomNomAnalytics();
+
+});
