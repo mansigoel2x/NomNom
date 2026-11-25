@@ -60,7 +60,7 @@ async function loadFoods() {
     try {
 
         const response = await fetch(
-            "http://localhost:3000/foods"
+            "http://localhost:5000/foods"
         );
 
         if (!response.ok) {
@@ -230,6 +230,23 @@ function applyFilters() {
 
 // 7. DISPLAY FOOD CARDS
 
+const foodImages = {
+    "Paneer Tikka": "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=600&q=80",
+
+    "Butter Chicken": "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=600&q=80",
+
+    "Margherita Pizza": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80",
+
+    "White Sauce Pasta": "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=600&q=80",
+
+    "Veg Manchurian": "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=600&q=80",
+
+    "Chicken Noodles": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=600&q=80",
+
+    "Classic Burger": "https://images.unsplash.com/photo-1520072959219-c595dc870360?auto=format&fit=crop&w=600&q=80",
+
+"Chicken Burger": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80"
+};
 function displayResults(results) {
 
     foodGrid.innerHTML = "";
@@ -274,23 +291,24 @@ function displayResults(results) {
 
         // Food image
 
-        const imageContent = food.image
-            ? `
-                <img
-                    src="${escapeHTML(food.image)}"
-                    alt="${escapeHTML(food.name)}"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                >
-                <div class="food-fallback" style="display:none">
-                    🍽️
-                </div>
-              `
-            : `
-                <div class="food-fallback">
-                    🍽️
-                </div>
-              `;
+        const imageURL = food.image || foodImages[food.name];
 
+const imageContent = imageURL
+    ? `
+        <img
+            src="${escapeHTML(imageURL)}"
+            alt="${escapeHTML(food.name)}"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        >
+        <div class="food-fallback" style="display:none">
+            🍽️
+        </div>
+      `
+    : `
+        <div class="food-fallback">
+            🍽️
+        </div>
+      `;
 
         card.innerHTML = `
 
@@ -357,6 +375,15 @@ function displayResults(results) {
 
                     </button>
 
+
+<button
+    class="restaurant-btn"
+    data-action="restaurant"
+    data-id="${Number(food.food_id)}">
+
+    VIEW RESTAURANT
+
+</button>
                     <button
                         class="order-btn"
                         data-action="order"
@@ -509,6 +536,12 @@ foodGrid.addEventListener("click", function(event) {
 
     }
 
+    else if (action === "restaurant") {
+
+    showRestaurantDetails(foodId);
+
+}
+
 });
 
 
@@ -552,6 +585,54 @@ function showDetails(foodId) {
     document.getElementById("foodModal").style.display =
         "flex";
 
+}
+
+
+function showRestaurantDetails(foodId) {
+
+    const food = foods.find(function(item) {
+        return Number(item.food_id) === Number(foodId);
+    });
+
+    if (!food) {
+        return;
+    }
+
+    const restaurantFoods = foods.filter(function(item) {
+        return item.restaurant === food.restaurant;
+    });
+
+    const averageRating = restaurantFoods.reduce(function(total, item) {
+        return total + Number(item.rating || 0);
+    }, 0) / restaurantFoods.length;
+
+    document.getElementById("restaurantName").innerText =
+        food.restaurant;
+
+    document.getElementById("restaurantLocation").innerText =
+        food.location || "Location unavailable";
+
+    document.getElementById("restaurantRating").innerText =
+        averageRating.toFixed(1) + " (Average menu rating)";
+
+    document.getElementById("restaurantDelivery").innerText =
+        food.delivery_time + " minutes";
+
+    document.getElementById("restaurantCharge").innerText =
+        Number(food.delivery_charge).toFixed(0);
+
+    document.getElementById("restaurantMenu").innerHTML =
+        restaurantFoods.map(function(item) {
+            return `<p>${escapeHTML(item.name)} — ₹${Number(item.price).toFixed(0)}</p>`;
+        }).join("");
+
+    document.getElementById("restaurantModal").style.display =
+        "flex";
+}
+
+function closeRestaurantModal() {
+    document.getElementById("restaurantModal").style.display =
+        "none";
 }
 
 
@@ -623,3 +704,92 @@ function orderFood(foodId) {
 // 18. LOAD FOOD WHEN HOMEPAGE OPENS
 
 loadFoods();
+
+
+document.querySelectorAll(".mood-item").forEach(button => {
+    button.addEventListener("click", function() {
+
+        document.querySelectorAll(".mood-item").forEach(item => {
+            item.classList.remove("active");
+        });
+
+        this.classList.add("active");
+
+        const mood = this.dataset.mood;
+
+        const moodKeywords = {
+            happy: ["classic burger", "chicken burger"],
+            tired: ["white sauce pasta", "chicken noodles"],
+            stressed: ["paneer tikka"],
+            celebrating: ["classic burger", "chicken burger"],
+            spicy: ["paneer tikka", "veg manchurian", "chicken noodles"]
+        };
+
+        const keywords = moodKeywords[mood];
+
+        const matchingFoods = foods.filter(food =>
+            keywords.some(keyword =>
+                food.name.toLowerCase().includes(keyword)
+            )
+        );
+
+        displayResults(matchingFoods);
+
+        document.getElementById("results").scrollIntoView({
+            behavior: "smooth"
+        });
+    });
+});
+
+
+document.getElementById("surpriseBtn").addEventListener("click", function() {
+    if (foods.length === 0) {
+        alert("Food menu is still loading. Please try again.");
+        return;
+    }
+
+    const randomIndex = Math.floor(Math.random() * foods.length);
+    const randomFood = foods[randomIndex];
+
+    displayResults([randomFood]);
+
+    document.getElementById("results").scrollIntoView({
+        behavior: "smooth"
+    });
+});
+
+
+document.querySelectorAll(".budget-pick").forEach(button => {
+    button.addEventListener("click", function() {
+        const maxBudget = Number(this.dataset.budget);
+
+        const matchingFoods = foods.filter(food =>
+            Number(food.price) < maxBudget
+        );
+
+        displayResults(matchingFoods);
+
+        document.getElementById("results").scrollIntoView({
+            behavior: "smooth"
+        });
+    });
+});
+
+
+document.getElementById("hiddenGemsBtn").addEventListener("click", function() {
+    const hiddenGems = foods.filter(food => {
+        const rating = Number(food.rating);
+        return rating >= 4 && rating < 4.5;
+    });
+
+    if (hiddenGems.length === 0) {
+        alert("No hidden gems found right now. Try again later!");
+        return;
+    }
+
+    displayResults(hiddenGems);
+
+    document.getElementById("results").scrollIntoView({
+        behavior: "smooth"
+    });
+});

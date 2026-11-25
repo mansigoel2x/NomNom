@@ -24,10 +24,12 @@
         </a>
 
         <div class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="#categories">Categories</a>
-            <a href="#results">Explore</a>
-        </div>
+    <a href="index.html">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#results">Explore</a>
+    <a href="order-history.html">My Orders</a>
+    <a href="profile.html">My Profile</a>
+</div>
 
         <a href="#results" class="nav-cta">
             Discover Food ↗
@@ -127,6 +129,65 @@
         </div>
 
     </section>
+
+
+<section class="mood-section" id="mood">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">FOOD FOR EVERY FEELING</span>
+            <h2>What's your mood today?</h2>
+        </div>
+    </div>
+
+    <div class="mood-list">
+        <button class="mood-item" data-mood="happy">😊 Happy</button>
+        <button class="mood-item" data-mood="tired">😴 Tired</button>
+        <button class="mood-item" data-mood="stressed">😌 Need Comfort</button>
+        <button class="mood-item" data-mood="celebrating">🎉 Celebrating</button>
+        <button class="mood-item" data-mood="spicy">🌶️ Craving Spicy</button>
+    </div>
+</section>
+
+
+<section class="budget-picks-section">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">GOOD FOOD, SMART SPENDING</span>
+            <h2>Delicious food within your budget.</h2>
+            <p>Choose your spending limit and explore.</p>
+        </div>
+    </div>
+
+    <div class="budget-picks-list">
+        <button class="budget-pick" data-budget="200">Under ₹200</button>
+        <button class="budget-pick" data-budget="500">Under ₹500</button>
+        <button class="budget-pick" data-budget="1000">Under ₹1000</button>
+    </div>
+</section>
+
+
+<section class="hidden-gems-section">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">LITTLE DISCOVERIES</span>
+            <h2>Hidden Gems ✨</h2>
+            <p>Explore delicious finds from our menu.</p>
+        </div>
+    </div>
+
+    <button id="hiddenGemsBtn">Explore Hidden Gems</button>
+</section>
+
+
+<section class="surprise-section">
+    <div class="surprise-content">
+        <span class="eyebrow">CAN'T DECIDE?</span>
+        <h2>Let Nom Nom decide for you!</h2>
+        <p>Discover something delicious with just one click.</p>
+        <button id="surpriseBtn">🎲 Surprise Me</button>
+    </div>
+</section>
+
 
 
     <!-- FILTERS -->
@@ -234,6 +295,32 @@
 
     </div>
 
+
+<div id="restaurantModal" class="food-modal">
+    <div class="food-modal-content">
+
+        <button class="close-modal" onclick="closeRestaurantModal()">
+            &times;
+        </button>
+
+        <span class="eyebrow">RESTAURANT PROFILE</span>
+
+        <h2 id="restaurantName">Restaurant Name</h2>
+
+        <p>📍 Location: <span id="restaurantLocation"></span></p>
+        <p>⭐ Rating: <span id="restaurantRating"></span></p>
+        <p>🚚 Delivery Time: <span id="restaurantDelivery"></span></p>
+        <p>💰 Delivery Charge: ₹<span id="restaurantCharge"></span></p>
+
+        <h3>Available Menu</h3>
+        <div id="restaurantMenu"></div>
+
+        <button onclick="closeRestaurantModal()" class="details-btn">
+            CLOSE
+        </button>
+
+    </div>
+</div>
 
     <!-- FOOTER -->
 

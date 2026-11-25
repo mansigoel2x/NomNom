@@ -108,111 +108,56 @@
             We'll have it delivered to you soon.
         </p>
 
+        <a href="order-tracking.html" class="track-order-btn">
+    Track Your Order →
+</a>
+
 
         <!-- Delivery Tracking -->
 
         <div class="tracking-section">
 
+    <h3>Delivery Status</h3>
 
-            <h3>
-                Delivery Status
-            </h3>
-
-
-            <div class="tracking-step active">
-
-                <div class="tracking-dot">
-                    ✓
-                </div>
-
-                <div class="tracking-info">
-
-                    <strong>
-                        Order Placed
-                    </strong>
-
-                    <span>
-                        Your order has been received
-                    </span>
-
-                </div>
-
-            </div>
-
-
-            <div class="tracking-line"></div>
-
-
-            <div class="tracking-step active">
-
-                <div class="tracking-dot">
-                    ✓
-                </div>
-
-                <div class="tracking-info">
-
-                    <strong>
-                        Preparing Your Food
-                    </strong>
-
-                    <span>
-                        The restaurant is preparing your order
-                    </span>
-
-                </div>
-
-            </div>
-
-
-            <div class="tracking-line"></div>
-
-
-            <div class="tracking-step">
-
-                <div class="tracking-dot">
-                    3
-                </div>
-
-                <div class="tracking-info">
-
-                    <strong>
-                        Out for Delivery
-                    </strong>
-
-                    <span>
-                        Your food will be on its way soon
-                    </span>
-
-                </div>
-
-            </div>
-
-
-            <div class="tracking-line"></div>
-
-
-            <div class="tracking-step">
-
-                <div class="tracking-dot">
-                    4
-                </div>
-
-                <div class="tracking-info">
-
-                    <strong>
-                        Delivered
-                    </strong>
-
-                    <span>
-                        Enjoy your meal!
-                    </span>
-
-                </div>
-
-            </div>
-
+    <div class="tracking-step active">
+        <div class="tracking-dot">✓</div>
+        <div class="tracking-info">
+            <strong>Order Placed</strong>
+            <span>Your order has been received</span>
         </div>
+    </div>
 
+    <div class="tracking-line"></div>
+
+    <div class="tracking-step">
+        <div class="tracking-dot">2</div>
+        <div class="tracking-info">
+            <strong>Preparing Your Food</strong>
+            <span>The restaurant is preparing your order</span>
+        </div>
+    </div>
+
+    <div class="tracking-line"></div>
+
+    <div class="tracking-step">
+        <div class="tracking-dot">3</div>
+        <div class="tracking-info">
+            <strong>Out for Delivery</strong>
+            <span>Your food will be on its way soon</span>
+        </div>
+    </div>
+
+    <div class="tracking-line"></div>
+
+    <div class="tracking-step">
+        <div class="tracking-dot">4</div>
+        <div class="tracking-info">
+            <strong>Delivered</strong>
+            <span>Enjoy your meal!</span>
+        </div>
+    </div>
+
+</div>
 
         <!-- Estimated Delivery -->
 
@@ -288,9 +233,7 @@ if (confirmedOrder) {
 
     document.getElementById(
         "confirmedTotal"
-    ).innerText =
-        "₹" +
-        confirmedOrder.total;
+    ).innerText = confirmedOrder.total;
 
 
     document.getElementById(

@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Nom Nom</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">Nom Nom.</div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="portal-section">
+            <span class="eyebrow">ADMINISTRATION</span>
+            <h1>Welcome to the Admin Dashboard</h1>
+            <p>Monitor platform activity and manage the Nom Nom ecosystem.</p>
+        </section>
+
+
+<section class="restaurant-dashboard">
+    <div class="dashboard-heading">
+        <span class="eyebrow">PLATFORM OVERVIEW</span>
+        <h2>Admin Overview</h2>
+        <p>Monitor the overall activity of Nom Nom.</p>
+    </div>
+
+    <div class="dashboard-cards">
+        <div class="dashboard-card">
+            <span>👥</span>
+            <h3>Total Users</h3>
+            <p>Manage registered customers.</p>
+            <h2>250</h2>
+        </div>
+
+        <div class="dashboard-card">
+            <span>🍽️</span>
+            <h3>Restaurants</h3>
+            <p>Registered restaurant partners.</p>
+            <h2>18</h2>
+        </div>
+
+        <div class="dashboard-card">
+            <span>📦</span>
+            <h3>Total Orders</h3>
+            <p>Orders placed on the platform.</p>
+            <h2>486</h2>
+        </div>
+    </div>
+</section>
+
+
+<section class="orders-section">
+    <div class="orders-heading">
+        <div>
+            <span class="eyebrow">ORDER MANAGEMENT</span>
+            <h2>All Platform Orders</h2>
+            <p>Monitor customer orders across the platform.</p>
+        </div>
+        <span class="orders-live">● Sample Data</span>
+    </div>
+
+    <div class="orders-table-wrapper">
+        <table class="orders-table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Restaurant</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+    <tr>
+        <td>#3001</td>
+        <td>Rahul Sharma</td>
+        <td>Spice Garden</td>
+        <td>₹450</td>
+        <td><span class="order-status completed">Delivered</span></td>
+        <td><button class="view-order-btn" onclick="viewAdminOrder(this)">View Details</button></td>
+    </tr>
+
+    <tr>
+        <td>#3002</td>
+        <td>Ananya Verma</td>
+        <td>Food Junction</td>
+        <td>₹280</td>
+        <td><span class="order-status preparing">Preparing</span></td>
+        <td><button class="view-order-btn" onclick="viewAdminOrder(this)">View Details</button></td>
+    </tr>
+
+    <tr>
+        <td>#3003</td>
+        <td>Arjun Mehta</td>
+        <td>Spice Garden</td>
+        <td>₹350</td>
+        <td><span class="order-status pending">Pending</span></td>
+        <td><button class="view-order-btn" onclick="viewAdminOrder(this)">View Details</button></td>
+    </tr>
+</tbody>
+        </table>
+    </div>
+</section>
+
+
+<section class="menu-management">
+    <div class="menu-heading">
+        <div>
+            <span class="eyebrow">CUSTOMER MANAGEMENT</span>
+            <h2>Registered Users</h2>
+            <p>View customer details and account activity.</p>
+        </div>
+    </div>
+
+    <div class="menu-table-wrapper">
+        <table class="menu-table">
+            <thead>
+                <tr>
+                    <th>User ID</th>
+                    <th>Customer Name</th>
+                    <th>Email</th>
+                    <th>Orders Placed</th>
+                    <th>Account Status</th>
+                </tr>
+            </thead>
+            <tbody>
+    <tr>
+        <td>#U101</td>
+        <td>Rahul Sharma</td>
+        <td>rahul@example.com</td>
+        <td>12</td>
+        <td>
+            <span class="available-status">Active</span>
+            <button class="user-action-btn" onclick="toggleUserStatus(this)">Block</button>
+        </td>
+    </tr>
+
+    <tr>
+        <td>#U102</td>
+        <td>Ananya Verma</td>
+        <td>ananya@example.com</td>
+        <td>8</td>
+        <td>
+            <span class="available-status">Active</span>
+            <button class="user-action-btn" onclick="toggleUserStatus(this)">Block</button>
+        </td>
+    </tr>
+
+    <tr>
+        <td>#U103</td>
+        <td>Arjun Mehta</td>
+        <td>arjun@example.com</td>
+        <td>3</td>
+        <td>
+            <span class="unavailable-status">Inactive</span>
+            <button class="user-action-btn" onclick="toggleUserStatus(this)">Activate</button>
+        </td>
+    </tr>
+</tbody>
+        </table>
+    </div>
+</section>
+
+
+<section class="menu-management">
+    <div class="menu-heading">
+        <div>
+            <span class="eyebrow">DELIVERY MANAGEMENT</span>
+            <h2>Delivery Partners</h2>
+            <p>Monitor delivery partner activity.</p>
+        </div>
+    </div>
+
+    <div class="menu-table-wrapper">
+        <table class="menu-table">
+            <thead>
+                <tr>
+                    <th>Partner ID</th>
+                    <th>Name</th>
+                    <th>Deliveries</th>
+                    <th>Rating</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+           <tbody>
+    <tr>
+        <td>#D101</td>
+        <td>Rohit Kumar</td>
+        <td>45</td>
+        <td>4.8 ⭐</td>
+        <td>
+            <span class="available-status">Active</span>
+            <button class="user-action-btn" onclick="toggleUserStatus(this)">Block</button>
+        </td>
+    </tr>
+
+    <tr>
+        <td>#D102</td>
+        <td>Vikash Singh</td>
+        <td>32</td>
+        <td>4.6 ⭐</td>
+        <td>
+            <span class="available-status">Active</span>
+            <button class="user-action-btn" onclick="toggleUserStatus(this)">Block</button>
+        </td>
+    </tr>
+
+    <tr>
+        <td>#D103</td>
+        <td>Mohit Verma</td>
+        <td>18</td>
+        <td>4.2 ⭐</td>
+        <td>
+            <span class="unavailable-status">Inactive</span>
+            <button class="user-action-btn" onclick="toggleUserStatus(this)">Activate</button>
+        </td>
+    </tr>
+</tbody>
+        </table>
+    </div>
+</section>
+
+<section class="sales-overview">
+    <div class="sales-heading">
+        <span class="eyebrow">PLATFORM ANALYTICS</span>
+        <h2>Platform Performance</h2>
+        <p>Overview of Nom Nom's sample business performance.</p>
+    </div>
+
+    <div class="sales-cards">
+        <div class="sales-card">
+            <span>💰 Total Revenue</span>
+            <h3>₹1,25,000</h3>
+            <p>Sample platform revenue</p>
+        </div>
+
+        <div class="sales-card">
+            <span>📦 Completed Orders</span>
+            <h3>350</h3>
+            <p>Successfully delivered</p>
+        </div>
+
+        <div class="sales-card">
+            <span>⏳ Pending Orders</span>
+            <h3>18</h3>
+            <p>Awaiting completion</p>
+        </div>
+
+        <div class="sales-card">
+            <span>⭐ Average Rating</span>
+            <h3>4.6/5</h3>
+            <p>Sample customer rating</p>
+        </div>
+    </div>
+
+    <div class="admin-analytics">
+        <div class="analytics-heading">
+            <span class="eyebrow">WEEKLY REPORT</span>
+            <h3>Order Performance Overview</h3>
+            <p>Sample orders received throughout the week.</p>
+        </div>
+
+        <div class="admin-chart">
+            <div class="chart-bar-item">
+                <span>45</span>
+                <div class="chart-bar" style="height: 45%;"></div>
+                <small>Mon</small>
+            </div>
+
+            <div class="chart-bar-item">
+                <span>65</span>
+                <div class="chart-bar" style="height: 65%;"></div>
+                <small>Tue</small>
+            </div>
+
+            <div class="chart-bar-item">
+                <span>55</span>
+                <div class="chart-bar" style="height: 55%;"></div>
+                <small>Wed</small>
+            </div>
+
+            <div class="chart-bar-item">
+                <span>80</span>
+                <div class="chart-bar" style="height: 80%;"></div>
+                <small>Thu</small>
+            </div>
+
+            <div class="chart-bar-item">
+                <span>95</span>
+                <div class="chart-bar" style="height: 95%;"></div>
+                <small>Fri</small>
+            </div>
+
+            <div class="chart-bar-item">
+                <span>70</span>
+                <div class="chart-bar" style="height: 70%;"></div>
+                <small>Sat</small>
+            </div>
+
+            <div class="chart-bar-item">
+                <span>60</span>
+                <div class="chart-bar" style="height: 60%;"></div>
+                <small>Sun</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+    </main>
+    <script>
+function approveRestaurant(button) {
+    button.innerText = "Approved";
+    button.classList.add("approved-btn");
+    button.disabled = true;
+}
+function toggleUserStatus(button) {
+    const row = button.closest("tr");
+    const status = row.querySelector("span");
+
+    if (button.innerText === "Block") {
+        status.innerText = "Blocked";
+        status.className = "unavailable-status";
+        button.innerText = "Activate";
+    } else {
+        status.innerText = "Active";
+        status.className = "available-status";
+        button.innerText = "Block";
+    }
+}
+function viewAdminOrder(button) {
+    const row = button.closest("tr");
+    const cells = row.querySelectorAll("td");
+
+    document.getElementById("adminOrderId").innerText = cells[0].innerText;
+    document.getElementById("adminCustomer").innerText = cells[1].innerText;
+    document.getElementById("adminRestaurant").innerText = cells[2].innerText;
+    document.getElementById("adminAmount").innerText = cells[3].innerText;
+    document.getElementById("adminStatus").innerText = cells[4].innerText;
+
+    document.getElementById("adminOrderModal").style.display = "flex";
+}
+
+function closeAdminOrder() {
+    document.getElementById("adminOrderModal").style.display = "none";
+}
+</script>
+<div id="adminOrderModal" class="food-modal">
+    <div class="food-modal-content">
+        <button class="close-modal" onclick="closeAdminOrder()">&times;</button>
+
+        <span class="eyebrow">ORDER INFORMATION</span>
+        <h2>Order Details</h2>
+
+        <p>Order ID: <span id="adminOrderId"></span></p>
+        <p>Customer: <span id="adminCustomer"></span></p>
+        <p>Restaurant: <span id="adminRestaurant"></span></p>
+        <p>Amount: <span id="adminAmount"></span></p>
+        <p>Status: <span id="adminStatus"></span></p>
+
+        <button onclick="closeAdminOrder()" class="details-btn">CLOSE</button>
+    </div>
+</div>
+</body>
+</html>

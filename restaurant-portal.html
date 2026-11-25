@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Portal | Nom Nom</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">Nom Nom.</div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="portal-section">
+            <span class="eyebrow">RESTAURANT PARTNER</span>
+            <h1>Welcome to your Restaurant Portal</h1>
+            <p>Manage your restaurant and keep track of your food orders.</p>
+       
+
+        </section>
+
+
+<section class="restaurant-dashboard">
+    <div class="dashboard-heading">
+        <span class="eyebrow">YOUR BUSINESS</span>
+        <h2>Restaurant Dashboard</h2>
+    </div>
+
+   <div class="dashboard-cards">
+    <div class="dashboard-card">
+        <span>📦</span>
+        <h3>Manage Orders</h3>
+        <p>View and manage incoming customer orders.</p>
+        <button onclick="document.getElementById('orders').scrollIntoView({behavior:'smooth'})">
+            View Orders
+        </button>
+    </div>
+
+    <div class="dashboard-card">
+        <span>🍽️</span>
+        <h3>Manage Menu</h3>
+        <p>Keep track of your available food items.</p>
+        <button onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+            Manage Menu
+        </button>
+    </div>
+
+    <div class="dashboard-card">
+        <span>📊</span>
+        <h3>Sales Overview</h3>
+        <p>Get an overview of your restaurant's sales.</p>
+        <button onclick="document.getElementById('sales').scrollIntoView({behavior:'smooth'})">
+            View Sales
+        </button>
+    </div>
+</div>
+
+<div class="orders-section" id="orders"></div>
+    <div class="orders-heading">
+        <div>
+            <span class="eyebrow">ORDER MANAGEMENT</span>
+            <h2>Recent Orders</h2>
+            <p>Keep track of your incoming customer orders.</p>
+        </div>
+        <span class="orders-live">● Sample Orders</span>
+    </div>
+
+    <div class="orders-table-wrapper">
+        <table class="orders-table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Food Item</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="restaurantOrders">
+                <tr>
+                    <td>#1001</td>
+                    <td>Rahul Sharma</td>
+                    <td>Paneer Tikka</td>
+                    <td>₹250</td>
+                    <td><span class="order-status pending">Pending</span></td>
+                    <td><button class="accept-order">Accept</button></td>
+                </tr>
+                <tr>
+                    <td>#1002</td>
+                    <td>Ananya Verma</td>
+                    <td>Classic Burger</td>
+                    <td>₹180</td>
+                    <td><span class="order-status preparing">Preparing</span></td>
+                    <td><button class="accept-order">View</button></td>
+                </tr>
+                <tr>
+                    <td>#1003</td>
+                    <td>Arjun Mehta</td>
+                    <td>White Sauce Pasta</td>
+                    <td>₹220</td>
+                    <td><span class="order-status completed">Completed</span></td>
+                    <td><button class="accept-order">View</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<div class="menu-management" id="menu"></div>
+    <div class="menu-heading">
+        <div>
+            <span class="eyebrow">MENU MANAGEMENT</span>
+            <h2>Manage Your Menu</h2>
+            <p>Add, edit and manage your restaurant's food items.</p>
+        </div>
+
+        <button id="addFoodBtn">+ Add New Item</button>
+    </div>
+
+    <div class="menu-table-wrapper">
+        <table class="menu-table">
+            <thead>
+                <tr>
+                    <th>Food Item</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Availability</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="menuItems">
+                <tr>
+                    <td>Paneer Tikka</td>
+                    <td>North Indian</td>
+                    <td>₹180</td>
+                    <td><span class="available-status">Available</span></td>
+                    <td>
+    <button class="menu-action">Edit</button>
+    <button class="availability-toggle">Mark Unavailable</button>
+</td>
+                </tr>
+
+                <tr>
+                    <td>Butter Chicken</td>
+                    <td>North Indian</td>
+                    <td>₹250</td>
+                    <td><span class="available-status">Available</span></td>
+                    <td>
+    <button class="menu-action">Edit</button>
+    <button class="availability-toggle">Mark Unavailable</button>
+</td>
+                </tr>
+
+                <tr>
+                    <td>Classic Burger</td>
+                    <td>Fast Food</td>
+                    <td>₹150</td>
+                    <td><span class="unavailable-status">Unavailable</span></td>
+                    <td>
+    <button class="menu-action">Edit</button>
+    <button class="availability-toggle">Mark Unavailable</button>
+</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="sales-overview" id="sales">
+    <div class="sales-heading">
+        <span class="eyebrow">BUSINESS PERFORMANCE</span>
+        <h2>Sales Overview</h2>
+        <p>Track your restaurant's performance at a glance.</p>
+    </div>
+
+    <div class="sales-cards">
+        <div class="sales-card">
+            <span>💰 Total Sales</span>
+            <h3>₹12,450</h3>
+            <p>Sample earnings</p>
+        </div>
+
+        <div class="sales-card">
+            <span>📦 Total Orders</span>
+            <h3>48</h3>
+            <p>Orders received</p>
+        </div>
+
+        <div class="sales-card">
+            <span>✅ Completed Orders</span>
+            <h3>35</h3>
+            <p>Successfully delivered</p>
+        </div>
+
+        <div class="sales-card">
+            <span>🧾 Average Order Value</span>
+            <h3>₹259</h3>
+            <p>Per order</p>
+        </div>
+    </div>
+
+
+<div class="weekly-sales">
+    <h3>Weekly Sales Performance</h3>
+    <p>Your sample sales for the last 7 days.</p>
+
+    <div class="sales-chart">
+        <div class="chart-bar">
+            <div class="bar" style="height: 45%"></div>
+            <span>Mon</span>
+        </div>
+
+        <div class="chart-bar">
+            <div class="bar" style="height: 70%"></div>
+            <span>Tue</span>
+        </div>
+
+        <div class="chart-bar">
+            <div class="bar" style="height: 55%"></div>
+            <span>Wed</span>
+        </div>
+
+        <div class="chart-bar">
+            <div class="bar" style="height: 90%"></div>
+            <span>Thu</span>
+        </div>
+
+        <div class="chart-bar">
+            <div class="bar" style="height: 65%"></div>
+            <span>Fri</span>
+        </div>
+
+        <div class="chart-bar">
+            <div class="bar" style="height: 100%"></div>
+            <span>Sat</span>
+        </div>
+
+        <div class="chart-bar">
+            <div class="bar" style="height: 80%"></div>
+            <span>Sun</span>
+        </div>
+    </div>
+</div>
+
+</div>
+
+</section>
+
+    </main>
+
+
+
+<script>
+
+document.getElementById("restaurantOrders").addEventListener("click", function(event) {
+
+    const button = event.target.closest(".accept-order");
+
+    if (!button) return;
+
+    const row = button.closest("tr");
+    const cells = row.querySelectorAll("td");
+
+    if (button.innerText.trim() === "View") {
+
+        document.getElementById("viewOrderId").innerText = cells[0].innerText;
+        document.getElementById("viewCustomer").innerText = cells[1].innerText;
+        document.getElementById("viewFood").innerText = cells[2].innerText;
+        document.getElementById("viewAmount").innerText = cells[3].innerText.replace("₹", "");
+        document.getElementById("viewStatus").innerText = cells[4].innerText;
+
+        document.getElementById("orderDetailsModal").style.display = "flex";
+
+        return;
+    }
+
+    if (button.innerText.trim() === "Accept") {
+
+        const status = row.querySelector(".order-status");
+
+        status.innerText = "Preparing";
+        status.className = "order-status preparing";
+
+        button.textContent = "Accepted";
+        button.disabled = true;
+        button.style.backgroundColor = "#285b36";
+        button.style.cursor = "not-allowed";
+
+    }
+
+});
+
+function closeOrderDetails() {
+    document.getElementById("orderDetailsModal").style.display = "none";
+}
+
+
+document.getElementById("menuItems").addEventListener("click", function(event) {
+
+    if (!event.target.classList.contains("menu-action")) {
+        return;
+    }
+
+    const row = event.target.closest("tr");
+    const cells = row.querySelectorAll("td");
+
+    const newName = prompt("Enter food item name:", cells[0].innerText);
+    if (newName === null || !newName.trim()) return;
+
+    const newCategory = prompt("Enter food category:", cells[1].innerText);
+    if (newCategory === null || !newCategory.trim()) return;
+
+    const newPrice = prompt("Enter food price:", cells[2].innerText.replace("₹", ""));
+    if (newPrice === null || newPrice.trim() === "" || !Number.isFinite(Number(newPrice)) || Number(newPrice) < 0) return;
+
+    cells[0].innerText = newName.trim();
+    cells[1].innerText = newCategory.trim();
+    cells[2].innerText = "₹" + Number(newPrice).toFixed(0);
+
+});
+
+
+document.getElementById("addFoodBtn").addEventListener("click", function() {
+
+    const name = prompt("Enter food item name:");
+    if (!name || !name.trim()) return;
+
+    const category = prompt("Enter food category:");
+    if (!category || !category.trim()) return;
+
+    const price = prompt("Enter food price:");
+
+    if (price === null || price.trim() === "" || !Number.isFinite(Number(price)) || Number(price) < 0) {
+        alert("Please enter a valid price.");
+        return;
+    }
+
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><span class="available-status">Available</span></td>
+        <td><button class="menu-action">Edit</button></td>
+    `;
+
+    row.cells[0].textContent = name.trim();
+    row.cells[1].textContent = category.trim();
+    row.cells[2].textContent = "₹" + Number(price).toFixed(0);
+
+    document.getElementById("menuItems").appendChild(row);
+
+    alert("New food item added successfully!");
+});
+
+
+document.getElementById("menuItems").addEventListener("click", function(event) {
+
+    if (!event.target.classList.contains("availability-toggle")) {
+        return;
+    }
+
+    const button = event.target;
+    const row = button.closest("tr");
+    const status = row.querySelector("td:nth-child(4) span");
+
+    if (status.classList.contains("available-status")) {
+        status.className = "unavailable-status";
+        status.textContent = "Unavailable";
+        button.textContent = "Mark Available";
+    } else {
+        status.className = "available-status";
+        status.textContent = "Available";
+        button.textContent = "Mark Unavailable";
+    }
+
+});
+
+</script>
+
+<div id="orderDetailsModal" class="food-modal">
+    <div class="food-modal-content">
+        <button class="close-modal" onclick="closeOrderDetails()">&times;</button>
+        <span class="eyebrow">ORDER DETAILS</span>
+        <h2 id="viewOrderId">Order Details</h2>
+        <p>Customer: <span id="viewCustomer"></span></p>
+        <p>Food Item: <span id="viewFood"></span></p>
+        <p>Amount: ₹<span id="viewAmount"></span></p>
+        <p>Status: <span id="viewStatus"></span></p>
+        <button onclick="closeOrderDetails()" class="details-btn">CLOSE</button>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nom Nom - Order History</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .history-section {
+            max-width: 850px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .history-section h1 {
+            margin-bottom: 10px;
+        }
+
+        .history-subtitle {
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .history-card {
+            background: white;
+            border: 1px solid #eadfd4;
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 18px;
+        }
+
+        .history-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .history-status {
+            background: #e8f5e9;
+            color: #24733b;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .history-card p {
+            margin: 9px 0;
+            color: #555;
+        }
+
+        .history-card h2 {
+            margin-bottom: 12px;
+        }
+
+        .empty-history {
+            text-align: center;
+            background: white;
+            padding: 45px 20px;
+            border-radius: 14px;
+            border: 1px solid #eadfd4;
+        }
+
+        .empty-history a {
+            display: inline-block;
+            margin-top: 15px;
+            color: #f47b20;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">NOM NOM</div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+    </div>
+</nav>
+
+<section class="history-section">
+
+    <h1>My Orders</h1>
+    <p class="history-subtitle">Your previous orders in one place.</p>
+
+    <div id="orderHistory"></div>
+
+</section>
+
+<script>
+const historyContainer = document.getElementById("orderHistory");
+
+const orders = JSON.parse(
+    localStorage.getItem("nomNomOrderHistory") || "[]"
+);
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+}
+
+if (orders.length === 0) {
+    historyContainer.innerHTML = `
+        <div class="empty-history">
+            <h2>No orders yet!</h2>
+            <p>Your placed orders will appear here.</p>
+            <a href="index.html">Explore food</a>
+        </div>
+    `;
+} else {
+    orders.slice().reverse().forEach(order => {
+        const card = document.createElement("div");
+        card.className = "history-card";
+
+        card.innerHTML = `
+            <div class="history-top">
+                <strong>Order #${escapeHTML(String(order.order_id).padStart(6, "0"))}</strong>
+                <span class="history-status">${escapeHTML(order.orderStatus || "Placed")}</span>
+            </div>
+            <h2>${escapeHTML(order.name)}</h2>
+            <p>Restaurant: ${escapeHTML(order.restaurant)}</p>
+            <p>Quantity: ${escapeHTML(order.quantity)}</p>
+            <p>Total: ₹${escapeHTML(order.total)}</p>
+            <p>Estimated Delivery: ${escapeHTML(order.deliveryTime)}</p>
+            <p>Order Date: ${escapeHTML(order.orderDate || "Not available")}</p>
+        `;
+
+        historyContainer.appendChild(card);
+    });
+}
+</script>
+
+</body>
+</html>

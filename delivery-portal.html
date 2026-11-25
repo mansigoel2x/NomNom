@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Partner Portal | Nom Nom</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">Nom Nom.</div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="portal-section">
+            <span class="eyebrow">DELIVERY PARTNER</span>
+            <h1>Welcome to your Delivery Portal</h1>
+            <p>Manage deliveries and keep track of your assigned orders.</p>
+        </section>
+
+
+<section class="restaurant-dashboard">
+    <div class="dashboard-heading">
+        <span class="eyebrow">DELIVERY MANAGEMENT</span>
+        <h2>Your Delivery Dashboard</h2>
+    </div>
+
+    <div class="dashboard-cards">
+        <div class="dashboard-card">
+            <span>📦</span>
+            <h3>Assigned Orders</h3>
+            <p>View orders assigned to you.</p>
+           <button onclick="document.getElementById('assigned').scrollIntoView({behavior:'smooth'})">
+    View Orders
+</button>
+        </div>
+
+        <div class="dashboard-card">
+            <span>🚴</span>
+            <h3>Active Deliveries</h3>
+            <p>Keep track of ongoing deliveries.</p>
+        
+            <button onclick="document.getElementById('assigned').scrollIntoView({behavior:'smooth'})">
+    Track Deliveries
+</button>
+        </div>
+
+        <div class="dashboard-card">
+            <span>💰</span>
+            <h3>Delivery Earnings</h3>
+            <p>View your delivery earnings.</p>
+           
+            <button onclick="document.getElementById('earnings').scrollIntoView({behavior:'smooth'})">
+    View Earnings
+</button>
+        </div>
+    </div>
+
+<div class="orders-section" id="assigned"></div>
+    <div class="orders-heading">
+        <div>
+            <span class="eyebrow">MY DELIVERIES</span>
+            <h2>Assigned Orders</h2>
+            <p>Manage your current delivery assignments.</p>
+        </div>
+        <span class="orders-live">● Sample Orders</span>
+    </div>
+
+    <div class="orders-table-wrapper">
+        <table class="orders-table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Delivery Address</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="deliveryOrders">
+                <tr>
+                    <td>#2001</td>
+                    <td>Rahul Sharma</td>
+                    <td>Sector 62, Noida</td>
+                    <td>₹250</td>
+                    <td><span class="order-status pending">Assigned</span></td>
+                    <td><button class="delivery-action">Start Delivery</button></td>
+                </tr>
+                <tr>
+                    <td>#2002</td>
+                    <td>Ananya Verma</td>
+                    <td>Sector 18, Noida</td>
+                    <td>₹180</td>
+                    <td><span class="order-status preparing">Picked Up</span></td>
+                    <td><button class="delivery-action">Mark Delivered</button></td>
+                </tr>
+                <tr>
+                    <td>#2003</td>
+                    <td>Arjun Mehta</td>
+                    <td>Sector 128, Noida</td>
+                    <td>₹220</td>
+                    <td><span class="order-status completed">Delivered</span></td>
+                    <td><button class="delivery-action" disabled>Completed</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<div class="sales-overview" id="earnings"></div>
+    <div class="sales-heading">
+        <span class="eyebrow">YOUR PERFORMANCE</span>
+        <h2>Delivery Earnings</h2>
+        <p>Your sample delivery performance.</p>
+    </div>
+
+    <div class="sales-cards">
+        <div class="sales-card">
+            <span>💰 Total Earnings</span>
+            <h3>₹4,850</h3>
+            <p>Sample earnings</p>
+        </div>
+
+        <div class="sales-card">
+            <span>📦 Total Deliveries</span>
+            <h3>35</h3>
+            <p>Orders delivered</p>
+        </div>
+
+        <div class="sales-card">
+            <span>🚴 Active Deliveries</span>
+            <h3>2</h3>
+            <p>Currently assigned</p>
+        </div>
+
+        <div class="sales-card">
+            <span>⭐ Delivery Rating</span>
+            <h3>4.8/5</h3>
+            <p>Sample rating</p>
+        </div>
+    </div>
+</div>
+
+</section>
+
+    </main>
+
+
+<script>
+document.getElementById("deliveryOrders").addEventListener("click", function(event) {
+    if (!event.target.classList.contains("delivery-action")) return;
+
+    const button = event.target;
+    const row = button.closest("tr");
+    const status = row.querySelector(".order-status");
+
+    if (button.textContent.trim() === "Start Delivery") {
+        status.textContent = "Picked Up";
+        status.className = "order-status preparing";
+        button.textContent = "Mark Delivered";
+    } 
+    else if (button.textContent.trim() === "Mark Delivered") {
+        status.textContent = "Delivered";
+        status.className = "order-status completed";
+        button.textContent = "Completed";
+        button.disabled = true;
+    }
+});
+</script>
+
+</body>
+</html>
