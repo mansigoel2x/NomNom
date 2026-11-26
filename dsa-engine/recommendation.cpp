@@ -13,9 +13,7 @@ using namespace std;
 using json = nlohmann::json;
 
 
-// ==========================================
-// 1. FOOD STRUCTURE
-// ==========================================
+// FOOD STRUCTURE
 
 struct Food {
 
@@ -60,9 +58,9 @@ struct Food {
 };
 
 
-// ==========================================
+
 // 2. CUSTOMIZATION STRUCTURE
-// ==========================================
+
 
 struct Customization {
 
@@ -74,9 +72,9 @@ struct Customization {
 };
 
 
-// ==========================================
+
 // 3. USER PREFERENCE STRUCTURE
-// ==========================================
+
 
 struct UserPreference {
 
@@ -116,9 +114,9 @@ void saveCustomization(int userId, Customization c) {
 }
 
 
-// ==========================================
+
 // 4. PRIORITY QUEUE COMPARATOR
-// ==========================================
+
 
 struct CompareFood {
 
@@ -135,9 +133,9 @@ struct CompareFood {
 };
 
 
-// ==========================================
+
 // 5. SAFE JSON NUMBER CONVERSION
-// ==========================================
+
 
 double getNumber(const json& item, const string& key) {
 
@@ -172,9 +170,9 @@ double getNumber(const json& item, const string& key) {
 }
 
 
-// ==========================================
+
 // 6. SAFE JSON STRING CONVERSION
-// ==========================================
+
 
 string getString(const json& item, const string& key) {
 
@@ -195,9 +193,9 @@ string getString(const json& item, const string& key) {
 }
 
 
-// ==========================================
+
 // 7. LOAD JSON ARRAY INTO NORMAL C++ ARRAY
-// ==========================================
+
 
 void loadStringArray(
     const json& item,
@@ -227,9 +225,8 @@ void loadStringArray(
 }
 
 
-// ==========================================
+
 // 8. LINEAR SEARCH FOR CUSTOMIZATION
-// ==========================================
 
 bool checkOption(
     const string options[],
@@ -250,9 +247,8 @@ bool checkOption(
 }
 
 
-// ==========================================
+
 // 9. CALCULATE CUSTOMIZATION SCORE
-// ==========================================
 
 double calculateCustomizationScore(
     const Food& food,
@@ -544,9 +540,8 @@ int main() {
         }
 
 
-        // ==================================
+       
         // READ USER PREFERENCES
-        // ==================================
 
         string mode = getString(preferences, "mode");
 
@@ -580,9 +575,9 @@ int main() {
             getString(preferences, "diet");
 
 
-        // ==================================
+       
         // READ CUSTOMIZATION PREFERENCES
-        // ==================================
+    
 
         int userId = static_cast<int>(
             getNumber(request, "userId")
@@ -652,9 +647,8 @@ int main() {
         double maxDelivery = numeric_limits<double>::lowest();
 
 
-        // ==================================
         // PROCESS FOOD RECORDS
-        // ==================================
+    
 
         for (const auto& item : foods) {
 
@@ -750,9 +744,9 @@ int main() {
                 food.price + food.delivery_charge;
 
 
-            // ==================================
+           
             // APPLY FILTERS
-            // ==================================
+           
 
 
             // Budget filter
@@ -832,9 +826,8 @@ int main() {
         }
 
 
-        // ==================================
         // CALCULATE SCORES
-        // ==================================
+        
 
         for (Food& food : eligibleFoods) {
 
@@ -860,9 +853,9 @@ int main() {
         }
 
 
-        // ==================================
+       
         // PREPARE JSON RESPONSE
-        // ==================================
+
 
         json result = json::array();
 
@@ -927,10 +920,9 @@ int main() {
         }
 
 
-        // ==================================
+    
         // RETURN JSON TO NODE.JS
-        // ==================================
-
+      
         cout << result.dump() << endl;
 
     }

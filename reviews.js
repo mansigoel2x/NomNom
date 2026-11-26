@@ -6,9 +6,16 @@ const API_BASE = "http://localhost:5000";
 // =====================================
 
 async function loadReviews() {
+
     const reviewsList = document.getElementById("reviewsList");
 
+    if (!reviewsList) {
+        console.error("Reviews section not found!");
+        return;
+    }
+
     try {
+
         const response = await fetch(`${API_BASE}/reviews`);
         const data = await response.json();
 
@@ -17,30 +24,41 @@ async function loadReviews() {
         }
 
         if (data.reviews.length === 0) {
-            reviewsList.innerHTML = "<p>No reviews yet. Be the first to review!</p>";
+
+            reviewsList.innerHTML =
+                "<p>No reviews yet. Be the first to review!</p>";
+
             return;
         }
 
         reviewsList.innerHTML = data.reviews.map(review => `
             <div class="review-card">
                 <h4>${escapeHTML(review.customer_name)}</h4>
-                <p>${"⭐".repeat(review.rating)}</p>
+                <p>${"⭐".repeat(Number(review.rating))}</p>
                 <p>${escapeHTML(review.review_text)}</p>
-                <small>Food ID: ${review.food_id}</small>
+                <small>Food ID: ${escapeHTML(review.food_id)}</small>
             </div>
         `).join("");
 
-    } catch (error) {
+    }
+
+    catch (error) {
+
         console.error("Reviews loading error:", error);
-        reviewsList.textContent = "Unable to load reviews. Please try again.";
+
+        reviewsList.textContent =
+            "Unable to load reviews. Please try again.";
+
     }
 }
+
 
 // =====================================
 // SAFE HTML TEXT
 // =====================================
 
 function escapeHTML(value) {
+
     return String(value).replace(/[&<>"']/g, character => ({
         "&": "&amp;",
         "<": "&lt;",
@@ -48,57 +66,94 @@ function escapeHTML(value) {
         '"': "&quot;",
         "'": "&#39;"
     })[character]);
+
 }
+
 
 // =====================================
 // SUBMIT CUSTOMER REVIEW
 // =====================================
 
-document.getElementById("reviewForm").addEventListener("submit", async function(event) {
-    event.preventDefault();
+const reviewForm = document.getElementById("reviewForm");
 
-    const message = document.getElementById("reviewMessage");
+if (reviewForm) {
 
-    const review = {
-        customer_name: document.getElementById("customerName").value.trim(),
-        food_id: Number(document.getElementById("foodId").value),
-        rating: Number(document.getElementById("rating").value),
-        review_text: document.getElementById("reviewText").value.trim()
-    };
+    reviewForm.addEventListener("submit", async function(event) {
 
-    if (!review.customer_name || !review.food_id || !review.rating || !review.review_text) {
-        message.textContent = "Please fill in all fields.";
-        return;
-    }
+        event.preventDefault();
 
-    message.textContent = "Submitting your review...";
+        const message = document.getElementById("reviewMessage");
 
-    try {
-        const response = await fetch(`${API_BASE}/reviews`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(review)
-        });
+        const review = {
 
-        const data = await response.json();
+            customer_name: document.getElementById("customerName").value.trim(),
 
-        if (!response.ok || !data.success) {
-            throw new Error(data.message || "Review submission failed");
+            food_id: Number(document.getElementById("foodId").value),
+
+            rating: Number(document.getElementById("rating").value),
+
+            review_text: document.getElementById("reviewText").value.trim()
+
+        };
+
+        if (
+            !review.customer_name ||
+            !review.food_id ||
+            !review.rating ||
+            !review.review_text
+        ) {
+
+            message.textContent = "Please fill in all fields.";
+            return;
+
         }
 
-        message.textContent = "Your review was submitted successfully!";
+        message.textContent = "Submitting your review...";
 
-        document.getElementById("reviewForm").reset();
+        try {
 
-        loadReviews();
+            const response = await fetch(`${API_BASE}/reviews`, {
 
-    } catch (error) {
-        console.error("Review submission error:", error);
-        message.textContent = error.message;
-    }
-});
+                method: "POST",
 
-// Load reviews when the page opens
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(review)
+
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Review submission failed");
+            }
+
+            message.textContent =
+                "Your review was submitted successfully!";
+
+            reviewForm.reset();
+
+            loadReviews();
+
+        }
+
+        catch (error) {
+
+            console.error("Review submission error:", error);
+
+            message.textContent = error.message;
+
+        }
+
+    });
+
+}
+
+
+// =====================================
+// LOAD REVIEWS WHEN PAGE OPENS
+// =====================================
+console.log("REVIEWS JS FILE LOADED");
 loadReviews();

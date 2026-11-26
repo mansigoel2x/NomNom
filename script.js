@@ -582,28 +582,50 @@ function displayResults(results) {
 
         // Food image
 
-        const imageContent = food.image
+        // Food image
 
-            ? `
-                <img
-                    src="${escapeHTML(food.image)}"
-                    alt="${escapeHTML(food.name)}"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                >
+// Food image
 
-                <div class="food-fallback" style="display:none">
-                    🍽️
-                </div>
-              `
+// Food image
 
-            : `
-                <div class="food-fallback">
-                    🍽️
-                </div>
-              `;
+const foodName = String(food.name || "")
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, " ");
 
+const imageAliases = {
+    "chicken momo": "chicken momo",
+    "veg spring roll": "veg spring roll",
+    "vegetable spring roll": "veg spring roll",
+    "steamed vegetable momo": "steamed vegetable momo",
+    "vegetable clear soup": "vegetable clear soup",
+    "cheese garlic bread": "cheese garlic bread"
+};
 
-        card.innerHTML = `
+const imageKey = imageAliases[foodName] || foodName;
+
+const imageUrl = foodImages[imageKey] || food.image || "";
+console.log("Food:", food.name, "| Image URL:", imageUrl);
+
+const imageContent = imageUrl
+    ? `
+        <img
+            src="${escapeHTML(imageUrl)}"
+            alt="${escapeHTML(food.name)}"
+            style="width:100%; height:200px; object-fit:cover;"
+            onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        >
+        <div class="food-fallback" style="display:none">
+            🍽️
+        </div>
+      `
+    : `
+        <div class="food-fallback">
+            🍽️
+        </div>
+      `;
+
+card.innerHTML = `
 
             <div class="food-image">
 
@@ -1707,22 +1729,118 @@ const moodKeywords = {
     ]
 };
 
+
+const foodImages = {
+    "paneer tikka": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNxPb0yJVtWi2nm1c5NrbWA1uOVfrB21uK0fXtQ1GDHw&s=10",
+
+    "butter chicken": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpx8daqbsJDr--Nmw5xDtqQEsCnD3SfA36xm3-JutAKg&s=10",
+
+    "gulab jamun": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRg2z8LVIFsbDZVl6pSBhqnnRMNcJT_7UwbT2zNF3vS7w&s=10",
+
+    "grilled paneer salad": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSov3cKJD854UJSZVSRSstZhIGus271Hl8wkVQpyggeWQ&s=10",
+
+    "fresh fruit bowl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLaeSJPu4AwibYJLIFol9iKUlkRUmLOC-1_fgmvXMd9wS69pnghY1vucY&s=10",
+
+    "spicy chicken tikka": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCDXZDXKyR7xN1Y25dpKNv4HZHskFjvI6oAFF4XABeUQ&s=10",
+
+    "pepper chicken": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQclWu1CDRDyXVmJh_2xcZGywXdOhspWh6JNECZIjaOlg&s=10",
+
+    "veg biryani": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQ9hsCts-SApRbK11UnJozGMMmzr0z3EVwNUE0fbVDZg&s=10",
+
+    "chicken biryani": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAGb4GlhonJ7KfUeJ_xEd2nEx9BJwmtQVeXysB-9weBg&s=10",
+
+    "dal makhani": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpw7uSocm8OMJjZKEcwdGubqejrQDDEujfRv_VdutwLA&s=10",
+
+    "chole bhature": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiML600uMcEgtj4gV8HcI_6pciCpadbYZSSGuNIeoSAQ&s=10",
+
+    "punjabi samosa": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRiXQ4XfB1nyRN8_LmhiHJLpDUjmZ_YeDyg-T-GVaQIA&s=10",
+
+    "margherita pizza": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsNNYBxMAOIsRqJzkwfkNeK-LWn-7Ca2ckGitWxNhY5A&s=10",
+
+    "white sauce pasta": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCyo0SUTwjpRQYmh9eXH9N6dElXegR9JRJi6e2rB2tYg&s=10",
+
+    "chocolate brownie": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTN7iQoh7Ez8MjOzZNPjX5F8mk8hcAiXQNtllt4l3evrg&s=10",
+
+    "chocolate lava cake": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRH0BF9joTxB42Vt6pwri3xVdQluKEOkikaZajsWH3Nng&s=10",
+
+    "chocolate cheesecake": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwv_b3E3qE88THUBKqtjrds7o2WdEZMJmVe4BMlfVQ2Q&s=10",
+
+    "quinoa vegetable bowl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPM31K4CEOsMmVcDuVz145I3unaTYPdC2DdD_B-CxAZA&s=10",
+
+    "cheese pizza": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSa1mn92chRjtcPFVqpgQZCzhJ22OniH82M3jMoywN_Dg&s=10",
+
+    "alfredo pasta": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYc7-xIBuvxDCO8cYO5KTJNYb2FIgkhtpxpuQaFRwdxA&s=10",
+
+    "chinese garlic bread": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBUkZOUwJkEWa-1o8fb3qnBnCPmi2ESOC8FXxHiexUwg&s=10",
+
+    "veg manchurian": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuR383Bm3FRCd6Pm7-yRSEh0F2lFUCqDHBgHwMglS6Cw&s=10",
+
+    "chicken noodles": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9I7GfquMlIr5gNGTqGuJ1-EvJeI0pfL0Cl7AinncWiQ&s=10",
+
+    "vegetable soup": "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=900",
+
+    "vegetable steamed momos": "https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?w=900",
+
+    "chilli potato": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnBtDhsx7SUPjGtsVioeqcx3gF7digWYLZmDVd62EH_A&s=10",
+
+    "schezwan noodles": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRySWNcT-4vlxTQA66Cvf9XAe4yjLPjZ3pWePOnzPXBXA&s=10",
+
+    "spicy veg manchurian": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqq86ahOGTExuo6Jv2towe0l-4s9Z2GS52Eriu9u4EKg&s=10",
+
+    "spicy veg spring rolls": "https://images.unsplash.com/photo-1544025162-d76694265947?w=900",
+
+    "classic burger": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShXDlga8VNVAC0iicWK4ku0N0M97jKVLL7yGG-Hwro4Q&s=10",
+
+    "chicken burger": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSa3JWd5Wiyro9a5VHZcFCezzF2hOYXyemv_8JSJoOGLQ&s=10",
+
+"chicken momo": "https://images.unsplash.com/photo-1563245372-f21724e3856d?w=900",
+    "vanilla icecream": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_nadGEkN0KwJkOG7Df4n9pHFX73SPoVgQyOzu9UvSzA&s=10",
+
+    "red sauce pasta": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxMDUmbovhpaoxIdJC4eTGI8f1xypd0HaptzZp-fdwqA&s=10",
+
+    "healthy veg salad": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3Z1kV3zsHqDaTUmJayccAeyo7AyRBcy4vuG-Ury9jHA&s=10",
+
+    "paneer rice bowl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJMKe_52x8PdBex-_1Eb66twLud_NMcQfBbXLqvqIE7w&s=10",
+
+    "classic veg burger": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8HysQoThOXdB5a5II-oqZbaYwyQ9MdU-t895zx4Yk7A&s=10",
+
+    "grilled chicken salad": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyiOf-4BjIP9zJWtoTH6F3bIJoHeGBNaglvwlcJgltvg&s=10",
+
+    "peri peri fries": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNOkWM-pNkznXxUK1W3V4ABGnwwrHgEhLY1hC_nJ9LFQ&s=10",
+
+"vanilla ice cream": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiSMnxF0wjKFCrleLPshfASbu9-UQfDnZFLoK1YLjHWA&s=10",
+
+"rasmalai": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQq7b2k4DdGbdvGXecTy8MrpruS7EPsej6QoR5iu7K9-A&s=10",
+
+    "farmhouse pizza": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-Q7a9w-sEbEkDriXGMGPsa_fq_0U6sBbkR96L8GpMPA&s=10"
+
+    
+};
+
 //CREATE FOOD CARDS
+
 function featureFoodCard(food) {
 
     const id = Number(food.food_id);
+
+    const foodName = (food.name || "").trim().toLowerCase();
+
+    const imageUrl = foodImages[foodName] ||
+        "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=900";
 
     return `
         <article class="food-card feature-food-card">
 
             <div class="food-image">
-                ${food.image
-                    ? `<img src="${escapeHTML(food.image)}"
-                         alt="${escapeHTML(food.name)}"
-                         onerror="this.style.display='none'">`
-                    : `<div class="food-fallback">🍽️</div>`
-                }
+                <img
+                    src="${imageUrl}"
+                    alt="${escapeHTML(food.name || 'Food item')}"
+                    style="width:100%; height:200px; object-fit:cover; display:block;"
+                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1513104890138-7c749659a591?w=900';"
+                >
             </div>
+
+           
 
             <h3>${escapeHTML(food.name || "Food item")}</h3>
 
@@ -1737,46 +1855,36 @@ function featureFoodCard(food) {
 
             <div class="feature-card-actions">
 
-                <button class="details-btn"
-                    type="button"
-                    data-action="details"
-                    data-id="${id}">
+                <button class="details-btn" type="button"
+                    data-action="details" data-id="${id}">
                     VIEW DETAILS
                 </button>
 
-                <button class="customize-btn"
-                    type="button"
-                    data-action="customize"
-                    data-id="${id}">
+                <button class="customize-btn" type="button"
+                    data-action="customize" data-id="${id}">
                     ✨ CUSTOMIZE
                 </button>
 
-                <button class="cart-btn"
-                    type="button"
-                    data-action="cart"
-                    data-id="${id}">
+                <button class="cart-btn" type="button"
+                    data-action="cart" data-id="${id}">
                     🛒 ADD TO CART
                 </button>
 
-                <button class="wishlist-btn"
-                    type="button"
-                    data-action="wishlist"
-                    data-id="${id}">
+                <button class="wishlist-btn" type="button"
+                    data-action="wishlist" data-id="${id}">
                     ❤️ WISHLIST
                 </button>
 
-                <button class="order-btn"
-                    type="button"
-                    data-action="order"
-                    data-id="${id}">
+                <button class="order-btn" type="button"
+                    data-action="order" data-id="${id}">
                     ORDER NOW
                 </button>
 
             </div>
-
         </article>
     `;
 }
+
 
 
 // DISPLAY FEATURE RESULTS

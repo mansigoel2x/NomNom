@@ -886,6 +886,30 @@ app.get("/reviews", async (req, res) => {
         });
     }
 });
+// =====================================
+// GET CUSTOMER REVIEWS
+// =====================================
+
+app.get("/reviews", async (req, res) => {
+    try {
+        const [reviews] = await db.execute(
+            `SELECT * FROM reviews ORDER BY review_id DESC`
+        );
+
+        res.json({
+            success: true,
+            reviews: reviews
+        });
+
+    } catch (error) {
+        console.error("Reviews loading error:", error);
+
+        res.status(500).json({
+            success: false,
+            message: "Could not load reviews"
+        });
+    }
+});
 
 
 // =====================================
